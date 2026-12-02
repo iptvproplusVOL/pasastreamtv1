@@ -22,7 +22,7 @@ jobs:
 
       - name: Create project files
         run: |
-          mkdir -p app/src/main/java/com/pasastream/player app/src/main/res/layout app/src/main/res/values
+          mkdir -p app/src/main/java/com/pasastream/player app/src/main/res/layout app/src/main/res/values app/src/main/res/drawable
 
           cat << 'EOF' > settings.gradle.kts
           pluginManagement {
@@ -101,6 +101,18 @@ jobs:
           </resources>
           EOF
 
+          cat << 'EOF' > app/src/main/res/drawable/bg_card_dark.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#121212" />
+              <corners android:radius="12dp" />
+              <stroke
+                  android:width="2dp"
+                  android:color="#4F7CFF" />
+          </shape>
+          EOF
+
           cat << 'EOF' > app/src/main/res/layout/activity_splash.xml
           <?xml version="1.0" encoding="utf-8"?>
           <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -108,71 +120,71 @@ jobs:
               android:layout_height="match_parent"
               android:background="#060614">
 
-              <TextView
-                  android:id="@+id/tvSplashBrand"
+              <LinearLayout
+                  android:id="@+id/layoutSplashCenter"
                   android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
                   android:layout_gravity="center"
-                  android:text="PASASTREAM"
-                  android:textColor="#00E5FF"
-                  android:textSize="30sp"
-                  android:textStyle="bold" />
+                  android:gravity="center"
+                  android:orientation="vertical">
+
+                  <TextView
+                      android:id="@+id/tvSplashBrand"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:letterSpacing="0.16"
+                      android:text="PASASTREAM"
+                      android:textColor="#00E5FF"
+                      android:textSize="32sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/tvSplashWelcome"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="8dp"
+                      android:letterSpacing="0.12"
+                      android:text="PASASTREAM'E HOŞ GELDİNİZ"
+                      android:textColor="#C04CFF"
+                      android:textSize="14sp"
+                      android:textStyle="bold" />
+
+                  <ProgressBar
+                      android:id="@+id/progressSplash"
+                      style="?android:attr/progressBarStyleHorizontal"
+                      android:layout_width="220dp"
+                      android:layout_height="4dp"
+                      android:layout_marginTop="24dp"
+                      android:indeterminate="true"
+                      android:indeterminateTint="#00E5FF" />
+
+              </LinearLayout>
 
           </FrameLayout>
           EOF
 
-          cat << 'EOF' > app/src/main/java/com/pasastream/player/SplashActivity.kt
-          package com.pasastream.player
-
-          import android.os.Bundle
-          import androidx.appcompat.app.AppCompatActivity
-          import com.pasastream.player.databinding.ActivitySplashBinding
-
-          class SplashActivity : AppCompatActivity() {
-
-              private lateinit var binding: ActivitySplashBinding
-
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  binding = ActivitySplashBinding.inflate(layoutInflater)
-                  setContentView(binding.root)
-              }
-          }
-          EOF
-
-          cat << 'EOF' > app/src/main/AndroidManifest.xml
+          cat << 'EOF' > app/src/main/res/layout/activity_main.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="#0A0A0A"
+              android:orientation="vertical"
+              android:padding="24dp">
 
-              <uses-permission android:name="android.permission.INTERNET" />
+              <TextView
+                  android:id="@+id/tvHeaderTitle"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="PASASTREAM TV"
+                  android:textColor="#00E5FF"
+                  android:textSize="26sp"
+                  android:textStyle="bold" />
 
-              <application
-                  android:allowBackup="true"
-                  android:label="@string/app_name"
-                  android:supportsRtl="true"
-                  android:theme="@style/Theme.AppCompat.NoActionBar"
-                  android:usesCleartextTraffic="true">
-
-                  <activity
-                      android:name=".SplashActivity"
-                      android:exported="true"
-                      android:screenOrientation="sensorLandscape">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                          <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-
-              </application>
-
-          </manifest>
-          EOF
-
-      - name: Build Debug APK
-        run: gradle assembleDebug
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pasastream-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+              <TextView
+                  android:id="@+id/tvHeaderSubtitle"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="4dp"
+                  android:text="Canlı Yayın • Filmler • Diziler"
+                  android:textColor="#FFB
