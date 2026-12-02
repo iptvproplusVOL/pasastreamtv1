@@ -328,137 +328,296 @@ jobs:
 
           cat << 'EOF' > app/src/main/res/layout/activity_main.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+          <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
               android:background="#0A0A0A"
-              android:orientation="vertical"
-              android:padding="20dp">
+              android:fillViewport="true">
               <LinearLayout
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
-                  android:gravity="center_vertical"
-                  android:orientation="horizontal">
-                  <ImageView
-                      android:id="@+id/ivMainLogo"
-                      android:layout_width="48dp"
-                      android:layout_height="48dp"
-                      android:layout_marginEnd="12dp"
-                      android:contentDescription="Pasastream Logo"
-                      android:src="@drawable/ic_pasastream_logo" />
+                  android:orientation="vertical"
+                  android:padding="18dp">
                   <LinearLayout
-                      android:layout_width="0dp"
+                      android:layout_width="match_parent"
                       android:layout_height="wrap_content"
-                      android:layout_weight="1"
-                      android:orientation="vertical">
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal">
+                      <ImageView
+                          android:id="@+id/ivMainLogo"
+                          android:layout_width="46dp"
+                          android:layout_height="46dp"
+                          android:layout_marginEnd="12dp"
+                          android:contentDescription="Pasastream Logo"
+                          android:src="@drawable/ic_pasastream_logo" />
+                      <LinearLayout
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_weight="1"
+                          android:orientation="vertical">
+                          <TextView
+                              android:id="@+id/tvHeaderTitle"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:text="PASASTREAM TV"
+                              android:textColor="#00E5FF"
+                              android:textSize="22sp"
+                              android:textStyle="bold" />
+                          <TextView
+                              android:id="@+id/tvAccountBadge"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:text="Hesap: Varsayılan - TR • Sunucu: pasatvapp.com"
+                              android:textColor="#FFB800"
+                              android:textSize="12sp" />
+                      </LinearLayout>
+                      <Button
+                          android:id="@+id/btnOpenLogin"
+                          android:layout_width="wrap_content"
+                          android:layout_height="44dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:paddingHorizontal="14dp"
+                          android:text="HESAP / DİL"
+                          android:textColor="#00E5FF"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="14dp"
+                      android:orientation="horizontal">
+                      <Button
+                          android:id="@+id/btnLiveTv"
+                          android:layout_width="0dp"
+                          android:layout_height="56dp"
+                          android:layout_marginEnd="8dp"
+                          android:layout_weight="1"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:focusableInTouchMode="true"
+                          android:text="CANLI TV"
+                          android:textColor="#FFFFFF"
+                          android:textSize="14sp"
+                          android:textStyle="bold" />
+                      <Button
+                          android:id="@+id/btnMovies"
+                          android:layout_width="0dp"
+                          android:layout_height="56dp"
+                          android:layout_marginEnd="8dp"
+                          android:layout_weight="1"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:focusableInTouchMode="true"
+                          android:text="FİLMLER"
+                          android:textColor="#FFFFFF"
+                          android:textSize="14sp"
+                          android:textStyle="bold" />
+                      <Button
+                          android:id="@+id/btnSeries"
+                          android:layout_width="0dp"
+                          android:layout_height="56dp"
+                          android:layout_marginEnd="8dp"
+                          android:layout_weight="1"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:focusableInTouchMode="true"
+                          android:text="DİZİLER"
+                          android:textColor="#FFFFFF"
+                          android:textSize="14sp"
+                          android:textStyle="bold" />
+                      <Button
+                          android:id="@+id/btnFavoritesFilter"
+                          android:layout_width="0dp"
+                          android:layout_height="56dp"
+                          android:layout_weight="1"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:focusableInTouchMode="true"
+                          android:text="FAVORİLER"
+                          android:textColor="#FFB800"
+                          android:textSize="14sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="14dp"
+                      android:background="@drawable/bg_card_dark"
+                      android:orientation="vertical"
+                      android:padding="14dp">
                       <TextView
-                          android:id="@+id/tvHeaderTitle"
+                          android:id="@+id/tvSectionTitle"
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
-                          android:text="PASASTREAM TV"
+                          android:text="Öne Çıkan Yayınlar (10 İçerik - Seçmek İçin Basın)"
                           android:textColor="#00E5FF"
-                          android:textSize="24sp"
+                          android:textSize="15sp"
+                          android:textStyle="bold" />
+                      <Button
+                          android:id="@+id/btnItem1"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="8dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:gravity="start|center_vertical"
+                          android:paddingHorizontal="12dp"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp" />
+                      <Button
+                          android:id="@+id/btnItem2"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="5dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:gravity="start|center_vertical"
+                          android:paddingHorizontal="12dp"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp" />
+                      <Button
+                          android:id="@+id/btnItem3"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="5dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:gravity="start|center_vertical"
+                          android:paddingHorizontal="12dp"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp" />
+                      <Button
+                          android:id="@+id/btnItem4"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="5dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:gravity="start|center_vertical"
+                          android:paddingHorizontal="12dp"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp" />
+                      <Button
+                          android:id="@+id/btnItem5"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="5dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:gravity="start|center_vertical"
+                          android:paddingHorizontal="12dp"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp" />
+                      <Button
+                          android:id="@+id/btnItem6"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="5dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:gravity="start|center_vertical"
+                          android:paddingHorizontal="12dp"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp" />
+                      <Button
+                          android:id="@+id/btnItem7"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="5dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:gravity="start|center_vertical"
+                          android:paddingHorizontal="12dp"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp" />
+                      <Button
+                          android:id="@+id/btnItem8"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="5dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:gravity="start|center_vertical"
+                          android:paddingHorizontal="12dp"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp" />
+                      <Button
+                          android:id="@+id/btnItem9"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="5dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:gravity="start|center_vertical"
+                          android:paddingHorizontal="12dp"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp" />
+                      <Button
+                          android:id="@+id/btnItem10"
+                          android:layout_width="match_parent"
+                          android:layout_height="44dp"
+                          android:layout_marginTop="5dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:gravity="start|center_vertical"
+                          android:paddingHorizontal="12dp"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp" />
+                      <LinearLayout
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="12dp"
+                          android:orientation="horizontal">
+                          <Button
+                              android:id="@+id/btnToggleFavMain"
+                              android:layout_width="0dp"
+                              android:layout_height="48dp"
+                              android:layout_marginEnd="8dp"
+                              android:layout_weight="1"
+                              android:background="@drawable/bg_card_dark"
+                              android:focusable="true"
+                              android:text="FAVORİYE EKLE"
+                              android:textColor="#00E5FF"
+                              android:textStyle="bold" />
+                          <Button
+                              android:id="@+id/btnOpenPlayer"
+                              android:layout_width="0dp"
+                              android:layout_height="48dp"
+                              android:layout_weight="1.4"
+                              android:background="@drawable/bg_card_dark"
+                              android:focusable="true"
+                              android:text="SEÇİLİ YAYINI OYNAT"
+                              android:textColor="#FFB800"
+                              android:textStyle="bold" />
+                      </LinearLayout>
+                  </LinearLayout>
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="12dp"
+                      android:background="@drawable/bg_overlay_bar"
+                      android:orientation="vertical"
+                      android:padding="12dp">
+                      <TextView
+                          android:id="@+id/tvSelectedSummary"
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:text="Seçili Yayın: TRT Spor HD • Durum: Hazır"
+                          android:textColor="#FFFFFF"
+                          android:textSize="13sp"
                           android:textStyle="bold" />
                       <TextView
-                          android:id="@+id/tvAccountBadge"
-                          android:layout_width="wrap_content"
+                          android:id="@+id/tvSupportFooter"
+                          android:layout_width="match_parent"
                           android:layout_height="wrap_content"
-                          android:text="Hesap: Varsayılan • TR"
-                          android:textColor="#FFB800"
-                          android:textSize="13sp" />
+                          android:layout_marginTop="4dp"
+                          android:text="Portal: pasatvapp.com • Destek: WhatsApp / Telegram • D-Pad Kumanda Uyumlu"
+                          android:textColor="#B0B8D4"
+                          android:textSize="12sp" />
                   </LinearLayout>
-                  <Button
-                      android:id="@+id/btnOpenLogin"
-                      android:layout_width="wrap_content"
-                      android:layout_height="46dp"
-                      android:background="@drawable/bg_card_dark"
-                      android:focusable="true"
-                      android:paddingHorizontal="16dp"
-                      android:text="Hesap / Dil"
-                      android:textColor="#00E5FF"
-                      android:textStyle="bold" />
               </LinearLayout>
-              <LinearLayout
-                  android:layout_width="match_parent"
-                  android:layout_height="wrap_content"
-                  android:layout_marginTop="20dp"
-                  android:orientation="horizontal">
-                  <Button
-                      android:id="@+id/btnLiveTv"
-                      android:layout_width="0dp"
-                      android:layout_height="68dp"
-                      android:layout_marginEnd="10dp"
-                      android:layout_weight="1"
-                      android:background="@drawable/bg_card_dark"
-                      android:focusable="true"
-                      android:focusableInTouchMode="true"
-                      android:text="Canlı TV"
-                      android:textColor="#FFFFFF"
-                      android:textSize="16sp"
-                      android:textStyle="bold" />
-                  <Button
-                      android:id="@+id/btnMovies"
-                      android:layout_width="0dp"
-                      android:layout_height="68dp"
-                      android:layout_marginEnd="10dp"
-                      android:layout_weight="1"
-                      android:background="@drawable/bg_card_dark"
-                      android:focusable="true"
-                      android:focusableInTouchMode="true"
-                      android:text="Filmler"
-                      android:textColor="#FFFFFF"
-                      android:textSize="16sp"
-                      android:textStyle="bold" />
-                  <Button
-                      android:id="@+id/btnSeries"
-                      android:layout_width="0dp"
-                      android:layout_height="68dp"
-                      android:layout_weight="1"
-                      android:background="@drawable/bg_card_dark"
-                      android:focusable="true"
-                      android:focusableInTouchMode="true"
-                      android:text="Diziler"
-                      android:textColor="#FFFFFF"
-                      android:textSize="16sp"
-                      android:textStyle="bold" />
-              </LinearLayout>
-              <LinearLayout
-                  android:layout_width="match_parent"
-                  android:layout_height="0dp"
-                  android:layout_marginTop="18dp"
-                  android:layout_weight="1"
-                  android:background="@drawable/bg_card_dark"
-                  android:orientation="vertical"
-                  android:padding="16dp">
-                  <TextView
-                      android:id="@+id/tvSectionTitle"
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      android:text="Öne Çıkan İçerikler (10 Yayın)"
-                      android:textColor="#00E5FF"
-                      android:textSize="16sp"
-                      android:textStyle="bold" />
-                  <TextView
-                      android:id="@+id/tvChannelList"
-                      android:layout_width="match_parent"
-                      android:layout_height="0dp"
-                      android:layout_marginTop="8dp"
-                      android:layout_weight="1"
-                      android:text="1. TRT Spor HD - Canlı EPG: Süper Lig Özel\n2. BeIN Sports 1 FHD - Canlı EPG: Maç Önü\n3. TV8 HD - Canlı EPG: Gündüz Kuşağı\n4. Kanal D HD - Canlı EPG: Ana Haber\n5. Show TV HD - Canlı EPG: Akşam Kuşağı"
-                      android:textColor="#E2E8F0"
-                      android:textSize="14sp" />
-                  <Button
-                      android:id="@+id/btnOpenPlayer"
-                      android:layout_width="match_parent"
-                      android:layout_height="50dp"
-                      android:layout_marginTop="10dp"
-                      android:background="@drawable/bg_card_dark"
-                      android:focusable="true"
-                      android:text="Seçili Yayını Oynat"
-                      android:textColor="#FFB800"
-                      android:textStyle="bold" />
-              </LinearLayout>
-          </LinearLayout>
+          </ScrollView>
           EOF
 
           cat << 'EOF' > app/src/main/res/layout/activity_player.xml
@@ -497,7 +656,7 @@ jobs:
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
                       android:layout_marginTop="2dp"
-                      android:text="EPG: Canlı Yayın - Konum: 00:00"
+                      android:text="EPG: Canlı Yayın - Konum: 0 sn"
                       android:textColor="#FFB800"
                       android:textSize="13sp" />
               </LinearLayout>
@@ -733,6 +892,46 @@ jobs:
 
               private lateinit var binding: ActivityMainBinding
               private var selectedChannel = "TRT Spor HD"
+              private var currentItems: List<String> = emptyList()
+
+              private val liveTvItems = listOf(
+                  "1. TRT Spor HD - Canlı EPG: Süper Lig Özel",
+                  "2. BeIN Sports 1 FHD - Canlı EPG: Maç Önü",
+                  "3. TV8 HD - Canlı EPG: Gündüz Kuşağı",
+                  "4. Kanal D HD - Canlı EPG: Ana Haber",
+                  "5. Show TV HD - Canlı EPG: Akşam Kuşağı",
+                  "6. ATV HD - Canlı EPG: Gündem Özel",
+                  "7. Star TV HD - Canlı EPG: Dizi Kuşağı",
+                  "8. NOW HD - Canlı EPG: Ana Haber Bülteni",
+                  "9. TRT 1 HD - Canlı EPG: Belgesel Kuşağı",
+                  "10. A Spor HD - Canlı EPG: Spor Gündemi"
+              )
+
+              private val movieItems = listOf(
+                  "1. Vizyon Seçkisi 1 (1080p FHD)",
+                  "2. Aksiyon & Macera Özel Seçki",
+                  "3. Komedi Klasikleri (TR Dublaj)",
+                  "4. Bilim Kurgu Koleksiyonu",
+                  "5. Türk Sineması Seçkisi",
+                  "6. Gerilim & Gizem Filmleri",
+                  "7. Aile & Animasyon Seçkisi",
+                  "8. Gişe Rekortmenleri 4K",
+                  "9. Dram & Festival Filmleri",
+                  "10. Haftanın Yeni Eklenen Filmleri"
+              )
+
+              private val seriesItems = listOf(
+                  "1. Sezon 1 - Bölüm 1 (HD)",
+                  "2. Sezon 1 - Bölüm 2 (HD)",
+                  "3. Sezon 2 - Bölüm 1 (HD)",
+                  "4. Haftanın Yeni Bölümleri",
+                  "5. Tamamlanan Sezonlar",
+                  "6. Türk Dizileri Arşivi",
+                  "7. Yabancı Diziler (TR Altyazılı)",
+                  "8. Mini Diziler Seçkisi",
+                  "9. Polisiye & Suç Dizileri",
+                  "10. Devam Edilen Bölümler"
+              )
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
@@ -742,26 +941,53 @@ jobs:
                   val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
                   val user = prefs.getString("username", "") ?: ""
                   val lang = prefs.getString("lang", "TR") ?: "TR"
-                  binding.tvAccountBadge.text = "Hesap: ${if (user.isEmpty()) "Varsayılan" else user} - $lang"
+                  val portal = prefs.getString("portal_url", "pasatvapp.com") ?: "pasatvapp.com"
+                  binding.tvAccountBadge.text = "Hesap: ${if (user.isEmpty()) "Varsayılan" else user} - $lang • Sunucu: $portal"
 
+                  currentItems = liveTvItems
+                  renderItems(currentItems)
                   binding.btnLiveTv.requestFocus()
 
                   binding.btnLiveTv.setOnClickListener {
-                      selectedChannel = "TRT Spor HD"
-                      binding.tvSectionTitle.text = "Canlı TV Kanalları"
-                      binding.tvChannelList.text = "1. TRT Spor HD - Canlı EPG: Süper Lig Özel\n2. BeIN Sports 1 FHD - Canlı EPG: Maç Önü\n3. TV8 HD - Canlı EPG: Gündüz Kuşağı\n4. Kanal D HD - Canlı EPG: Ana Haber\n5. Show TV HD - Canlı EPG: Akşam Kuşağı"
+                      binding.tvSectionTitle.text = "Canlı TV Kanalları (10 Yayın)"
+                      currentItems = liveTvItems
+                      renderItems(currentItems)
                   }
 
                   binding.btnMovies.setOnClickListener {
-                      selectedChannel = "Pasastream VOD - Sinema"
-                      binding.tvSectionTitle.text = "Öne Çıkan Filmler"
-                      binding.tvChannelList.text = "1. Vizyon Seçkisi 1 (1080p)\n2. Aksiyon & Macera Özel\n3. Komedi Klasikleri\n4. Bilim Kurgu Koleksiyonu\n5. Türk Sineması Seçkisi"
+                      binding.tvSectionTitle.text = "Öne Çıkan Filmler (10 İçerik)"
+                      currentItems = movieItems
+                      renderItems(currentItems)
                   }
 
                   binding.btnSeries.setOnClickListener {
-                      selectedChannel = "Pasastream VOD - Diziler"
-                      binding.tvSectionTitle.text = "Popüler Diziler"
-                      binding.tvChannelList.text = "1. Sezon 1 - Bölüm 1 (HD)\n2. Sezon 1 - Bölüm 2 (HD)\n3. Sezon 2 - Bölüm 1 (HD)\n4. Haftanın Yeni Bölümleri\n5. Tamamlanan Sezonlar"
+                      binding.tvSectionTitle.text = "Popüler Diziler (10 İçerik)"
+                      currentItems = seriesItems
+                      renderItems(currentItems)
+                  }
+
+                  binding.btnFavoritesFilter.setOnClickListener {
+                      val favSet = prefs.getStringSet("favorites", setOf(liveTvItems[0])) ?: emptySet()
+                      binding.tvSectionTitle.text = "Favori Yayınlar (${favSet.size})"
+                      currentItems = if (favSet.isEmpty()) {
+                          listOf("Henüz favori eklenmedi. Bir yayın seçip FAVORİYE EKLE butonuna basın.")
+                      } else {
+                          favSet.toList().take(10)
+                      }
+                      renderItems(currentItems)
+                  }
+
+                  binding.btnToggleFavMain.setOnClickListener {
+                      val favSet = (prefs.getStringSet("favorites", mutableSetOf()) ?: emptySet()).toMutableSet()
+                      val activeRow = currentItems.firstOrNull { it.contains(selectedChannel) } ?: selectedChannel
+                      if (favSet.contains(activeRow)) {
+                          favSet.remove(activeRow)
+                          binding.tvSelectedSummary.text = "Favoriden çıkarıldı: $selectedChannel"
+                      } else {
+                          favSet.add(activeRow)
+                          binding.tvSelectedSummary.text = "Favoriye eklendi ★: $selectedChannel"
+                      }
+                      prefs.edit().putStringSet("favorites", favSet).apply()
                   }
 
                   binding.btnOpenLogin.setOnClickListener {
@@ -772,6 +998,27 @@ jobs:
                       val intent = Intent(this, PlayerActivity::class.java)
                       intent.putExtra("channel_name", selectedChannel)
                       startActivity(intent)
+                  }
+              }
+
+              private fun renderItems(items: List<String>) {
+                  val buttons = listOf(
+                      binding.btnItem1, binding.btnItem2, binding.btnItem3, binding.btnItem4, binding.btnItem5,
+                      binding.btnItem6, binding.btnItem7, binding.btnItem8, binding.btnItem9, binding.btnItem10
+                  )
+                  buttons.forEachIndexed { index, button ->
+                      val text = items.getOrNull(index) ?: ""
+                      button.text = text
+                      button.setOnClickListener {
+                          if (text.isNotEmpty()) {
+                              selectedChannel = text.substringAfter(". ").substringBefore(" - ")
+                              binding.tvSelectedSummary.text = "Seçili Yayın: $selectedChannel • Durum: Oynatmaya Hazır"
+                          }
+                      }
+                  }
+                  if (items.isNotEmpty()) {
+                      selectedChannel = items[0].substringAfter(". ").substringBefore(" - ")
+                      binding.tvSelectedSummary.text = "Seçili Yayın: $selectedChannel • Durum: Oynatmaya Hazır"
                   }
               }
           }
