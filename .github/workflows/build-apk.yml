@@ -109,15 +109,58 @@ jobs:
           </resources>
           """)
 
+          write_file("app/src/main/res/drawable/ic_pasastream_logo.xml", """
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp"
+              android:height="108dp"
+              android:viewportWidth="108"
+              android:viewportHeight="108">
+
+              <path
+                  android:fillColor="#060614"
+                  android:pathData="M0,0h108v108h-108z" />
+
+              <path
+                  android:fillColor="#121212"
+                  android:strokeColor="#00E5FF"
+                  android:strokeWidth="3"
+                  android:pathData="M54,14 A40,40 0 1,1 53.9,14 Z" />
+
+              <path
+                  android:fillColor="#00E5FF"
+                  android:pathData="M43,36 L74,54 L43,72 Z" />
+
+          </vector>
+          """)
+
           write_file("app/src/main/res/drawable/bg_card_dark.xml", """
+          <?xml version="1.0" encoding="utf-8"?>
+          <selector xmlns:android="http://schemas.android.com/apk/res/android">
+              <item android:state_focused="true">
+                  <shape android:shape="rectangle">
+                      <solid android:color="#1A1A2E" />
+                      <corners android:radius="12dp" />
+                      <stroke android:width="3dp" android:color="#00E5FF" />
+                  </shape>
+              </item>
+              <item>
+                  <shape android:shape="rectangle">
+                      <solid android:color="#121212" />
+                      <corners android:radius="12dp" />
+                      <stroke android:width="2dp" android:color="#4F7CFF" />
+                  </shape>
+              </item>
+          </selector>
+          """)
+
+          write_file("app/src/main/res/drawable/bg_overlay_bar.xml", """
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android"
               android:shape="rectangle">
-              <solid android:color="#121212" />
-              <corners android:radius="12dp" />
-              <stroke
-                  android:width="2dp"
-                  android:color="#4F7CFF" />
+              <solid android:color="#B3060614" />
+              <corners android:radius="10dp" />
+              <stroke android:width="1dp" android:color="#4F7CFF" />
           </shape>
           """)
 
@@ -135,6 +178,14 @@ jobs:
                   android:layout_gravity="center"
                   android:gravity="center"
                   android:orientation="vertical">
+
+                  <ImageView
+                      android:id="@+id/ivSplashLogo"
+                      android:layout_width="92dp"
+                      android:layout_height="92dp"
+                      android:layout_marginBottom="12dp"
+                      android:contentDescription="Pasastream Logo"
+                      android:src="@drawable/ic_pasastream_logo" />
 
                   <TextView
                       android:id="@+id/tvSplashBrand"
@@ -171,251 +222,19 @@ jobs:
           </FrameLayout>
           """)
 
-          write_file("app/src/main/res/layout/activity_main.xml", """
+          write_file("app/src/main/res/layout/activity_login.xml", """
           <?xml version="1.0" encoding="utf-8"?>
-          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+          <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
               android:background="#0A0A0A"
-              android:orientation="vertical"
-              android:padding="24dp">
-
-              <TextView
-                  android:id="@+id/tvHeaderTitle"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:text="PASASTREAM TV"
-                  android:textColor="#00E5FF"
-                  android:textSize="26sp"
-                  android:textStyle="bold" />
-
-              <TextView
-                  android:id="@+id/tvHeaderSubtitle"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_marginTop="4dp"
-                  android:text="Canlı Yayın • Filmler • Diziler"
-                  android:textColor="#FFB800"
-                  android:textSize="14sp" />
+              android:fillViewport="true">
 
               <LinearLayout
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
-                  android:layout_marginTop="28dp"
-                  android:orientation="horizontal">
+                  android:orientation="vertical"
+                  android:padding="24dp">
 
-                  <Button
-                      android:id="@+id/btnLiveTv"
-                      android:layout_width="0dp"
-                      android:layout_height="72dp"
-                      android:layout_marginEnd="12dp"
-                      android:layout_weight="1"
-                      android:background="@drawable/bg_card_dark"
-                      android:focusable="true"
-                      android:focusableInTouchMode="true"
-                      android:text="Canlı TV"
-                      android:textColor="#FFFFFF"
-                      android:textSize="16sp"
-                      android:textStyle="bold" />
-
-                  <Button
-                      android:id="@+id/btnMovies"
-                      android:layout_width="0dp"
-                      android:layout_height="72dp"
-                      android:layout_marginEnd="12dp"
-                      android:layout_weight="1"
-                      android:background="@drawable/bg_card_dark"
-                      android:focusable="true"
-                      android:focusableInTouchMode="true"
-                      android:text="Filmler"
-                      android:textColor="#FFFFFF"
-                      android:textSize="16sp"
-                      android:textStyle="bold" />
-
-                  <Button
-                      android:id="@+id/btnSeries"
-                      android:layout_width="0dp"
-                      android:layout_height="72dp"
-                      android:layout_weight="1"
-                      android:background="@drawable/bg_card_dark"
-                      android:focusable="true"
-                      android:focusableInTouchMode="true"
-                      android:text="Diziler"
-                      android:textColor="#FFFFFF"
-                      android:textSize="16sp"
-                      android:textStyle="bold" />
-
-              </LinearLayout>
-
-              <TextView
-                  android:id="@+id/tvStatusInfo"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_marginTop="24dp"
-                  android:text="Bir kategori seçin ve başlatın."
-                  android:textColor="#B0B8D4"
-                  android:textSize="14sp" />
-
-          </LinearLayout>
-          """)
-
-          write_file("app/src/main/java/com/pasastream/player/SplashActivity.kt", """
-          package com.pasastream.player
-
-          import android.animation.AnimatorSet
-          import android.animation.ObjectAnimator
-          import android.content.Intent
-          import android.graphics.Color
-          import android.graphics.LinearGradient
-          import android.graphics.Shader
-          import android.os.Bundle
-          import android.os.Handler
-          import android.os.Looper
-          import android.view.View
-          import android.view.animation.OvershootInterpolator
-          import android.widget.TextView
-          import androidx.appcompat.app.AppCompatActivity
-          import com.pasastream.player.databinding.ActivitySplashBinding
-
-          class SplashActivity : AppCompatActivity() {
-
-              private lateinit var binding: ActivitySplashBinding
-              private val handler = Handler(Looper.getMainLooper())
-              private val navigateRunnable = Runnable {
-                  startActivity(Intent(this, MainActivity::class.java))
-                  finish()
-              }
-
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  binding = ActivitySplashBinding.inflate(layoutInflater)
-                  setContentView(binding.root)
-
-                  binding.tvSplashWelcome.text = "PASASTREAM'E HOŞ GELDİNİZ"
-                  applyNeonGradient(binding.tvSplashBrand)
-                  applyNeonGradient(binding.tvSplashWelcome)
-
-                  val target: View = binding.layoutSplashCenter
-                  val fadeIn = ObjectAnimator.ofFloat(target, View.ALPHA, 0f, 1f).apply {
-                      duration = 600L
-                  }
-                  val scaleX = ObjectAnimator.ofFloat(target, View.SCALE_X, 0.88f, 1.03f, 1.0f).apply {
-                      duration = 750L
-                      interpolator = OvershootInterpolator(1.2f)
-                  }
-                  val scaleY = ObjectAnimator.ofFloat(target, View.SCALE_Y, 0.88f, 1.03f, 1.0f).apply {
-                      duration = 750L
-                      interpolator = OvershootInterpolator(1.2f)
-                  }
-
-                  AnimatorSet().apply {
-                      playTogether(fadeIn, scaleX, scaleY)
-                      start()
-                  }
-
-                  handler.postDelayed(navigateRunnable, 2000L)
-              }
-
-              private fun applyNeonGradient(textView: TextView) {
-                  textView.post {
-                      val width = textView.paint.measureText(textView.text.toString()).coerceAtLeast(1f)
-                      val shader = LinearGradient(
-                          0f,
-                          0f,
-                          width,
-                          0f,
-                          intArrayOf(
-                              Color.parseColor("#00E5FF"),
-                              Color.parseColor("#7C6BFF"),
-                              Color.parseColor("#C04CFF")
-                          ),
-                          null,
-                          Shader.TileMode.CLAMP
-                      )
-                      textView.paint.shader = shader
-                      textView.invalidate()
-                  }
-              }
-
-              override fun onDestroy() {
-                  handler.removeCallbacks(navigateRunnable)
-                  super.onDestroy()
-              }
-          }
-          """)
-
-          write_file("app/src/main/java/com/pasastream/player/MainActivity.kt", """
-          package com.pasastream.player
-
-          import android.os.Bundle
-          import androidx.appcompat.app.AppCompatActivity
-          import com.pasastream.player.databinding.ActivityMainBinding
-
-          class MainActivity : AppCompatActivity() {
-
-              private lateinit var binding: ActivityMainBinding
-
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  binding = ActivityMainBinding.inflate(layoutInflater)
-                  setContentView(binding.root)
-
-                  binding.btnLiveTv.requestFocus()
-
-                  binding.btnLiveTv.setOnClickListener {
-                      binding.tvStatusInfo.text = "Canlı TV modülü seçildi."
-                  }
-                  binding.btnMovies.setOnClickListener {
-                      binding.tvStatusInfo.text = "Filmler modülü seçildi."
-                  }
-                  binding.btnSeries.setOnClickListener {
-                      binding.tvStatusInfo.text = "Diziler modülü seçildi."
-                  }
-              }
-          }
-          """)
-
-          write_file("app/src/main/AndroidManifest.xml", """
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
-              <uses-permission android:name="android.permission.INTERNET" />
-              <uses-feature android:name="android.software.leanback" android:required="false" />
-              <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
-
-              <application
-                  android:allowBackup="true"
-                  android:label="@string/app_name"
-                  android:supportsRtl="true"
-                  android:theme="@style/Theme.AppCompat.NoActionBar"
-                  android:usesCleartextTraffic="true">
-
-                  <activity
-                      android:name=".SplashActivity"
-                      android:exported="true"
-                      android:screenOrientation="sensorLandscape">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                          <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="false"
-                      android:screenOrientation="sensorLandscape" />
-
-              </application>
-
-          </manifest>
-          """)
-          PYEOF
-
-      - name: Build Debug APK
-        run: gradle assembleDebug
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pasastream-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+                  <LinearLayout
+                      android:layout_width="
