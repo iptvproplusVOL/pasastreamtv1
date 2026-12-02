@@ -24,11 +24,8 @@ jobs:
         run: |
           mkdir -p app/src/main/java/com/pasastream/player app/src/main/res/layout app/src/main/res/values app/src/main/res/drawable
 
-          python3 - << 'PYEOF'
-          import base64, os
-
-          files = {
-              "settings.gradle.kts": """pluginManagement {
+          cat << 'EOF' > settings.gradle.kts
+          pluginManagement {
               repositories {
                   google()
                   mavenCentral()
@@ -44,16 +41,22 @@ jobs:
           }
           rootProject.name = "Pasastream"
           include(":app")
-          """,
-              "gradle.properties": """org.gradle.jvmargs=-Xmx2048m
+          EOF
+
+          cat << 'EOF' > gradle.properties
+          org.gradle.jvmargs=-Xmx2048m
           android.useAndroidX=true
-          """,
-              "build.gradle.kts": """plugins {
+          EOF
+
+          cat << 'EOF' > build.gradle.kts
+          plugins {
               id("com.android.application") version "8.6.0" apply false
               id("org.jetbrains.kotlin.android") version "2.0.21" apply false
           }
-          """,
-              "app/build.gradle.kts": """plugins {
+          EOF
+
+          cat << 'EOF' > app/build.gradle.kts
+          plugins {
               id("com.android.application")
               id("org.jetbrains.kotlin.android")
           }
@@ -89,13 +92,17 @@ jobs:
               implementation("androidx.appcompat:appcompat:1.7.0")
               implementation("com.google.android.material:material:1.12.0")
           }
-          """,
-              "app/src/main/res/values/strings.xml": """<?xml version="1.0" encoding="utf-8"?>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/values/strings.xml
+          <?xml version="1.0" encoding="utf-8"?>
           <resources>
               <string name="app_name">Pasastream</string>
           </resources>
-          """,
-              "app/src/main/res/drawable/ic_pasastream_logo.xml": """<?xml version="1.0" encoding="utf-8"?>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_pasastream_logo.xml
+          <?xml version="1.0" encoding="utf-8"?>
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp"
               android:height="108dp"
@@ -105,8 +112,10 @@ jobs:
               <path android:fillColor="#121212" android:strokeColor="#00E5FF" android:strokeWidth="3" android:pathData="M54,14 A40,40 0 1,1 53.9,14 Z" />
               <path android:fillColor="#00E5FF" android:pathData="M43,36 L74,54 L43,72 Z" />
           </vector>
-          """,
-              "app/src/main/res/drawable/bg_card_dark.xml": """<?xml version="1.0" encoding="utf-8"?>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_card_dark.xml
+          <?xml version="1.0" encoding="utf-8"?>
           <selector xmlns:android="http://schemas.android.com/apk/res/android">
               <item android:state_focused="true">
                   <shape android:shape="rectangle">
@@ -123,16 +132,20 @@ jobs:
                   </shape>
               </item>
           </selector>
-          """,
-              "app/src/main/res/drawable/bg_overlay_bar.xml": """<?xml version="1.0" encoding="utf-8"?>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_overlay_bar.xml
+          <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android"
               android:shape="rectangle">
               <solid android:color="#B3060614" />
               <corners android:radius="10dp" />
               <stroke android:width="1dp" android:color="#4F7CFF" />
           </shape>
-          """,
-              "app/src/main/res/layout/activity_splash.xml": """<?xml version="1.0" encoding="utf-8"?>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/activity_splash.xml
+          <?xml version="1.0" encoding="utf-8"?>
           <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
@@ -158,197 +171,4 @@ jobs:
                       android:letterSpacing="0.16"
                       android:text="PASASTREAM"
                       android:textColor="#00E5FF"
-                      android:textSize="32sp"
-                      android:textStyle="bold" />
-                  <TextView
-                      android:id="@+id/tvSplashWelcome"
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="8dp"
-                      android:letterSpacing="0.12"
-                      android:text="PASASTREAM'E HOŞ GELDİNİZ"
-                      android:textColor="#C04CFF"
-                      android:textSize="14sp"
-                      android:textStyle="bold" />
-                  <ProgressBar
-                      android:id="@+id/progressSplash"
-                      style="?android:attr/progressBarStyleHorizontal"
-                      android:layout_width="220dp"
-                      android:layout_height="4dp"
-                      android:layout_marginTop="24dp"
-                      android:indeterminate="true"
-                      android:indeterminateTint="#00E5FF" />
-              </LinearLayout>
-          </FrameLayout>
-          """,
-              "app/src/main/res/layout/activity_login.xml": """<?xml version="1.0" encoding="utf-8"?>
-          <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:background="#0A0A0A"
-              android:fillViewport="true">
-              <LinearLayout
-                  android:layout_width="match_parent"
-                  android:layout_height="wrap_content"
-                  android:orientation="vertical"
-                  android:padding="24dp">
-                  <LinearLayout
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:gravity="center_vertical"
-                      android:orientation="horizontal">
-                      <ImageView
-                          android:layout_width="44dp"
-                          android:layout_height="44dp"
-                          android:layout_marginEnd="12dp"
-                          android:contentDescription="Logo"
-                          android:src="@drawable/ic_pasastream_logo" />
-                      <TextView
-                          android:id="@+id/tvLoginTitle"
-                          android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:layout_weight="1"
-                          android:text="PASASTREAM GİRİŞ"
-                          android:textColor="#00E5FF"
-                          android:textSize="22sp"
-                          android:textStyle="bold" />
-                      <Button
-                          android:id="@+id/btnLangTr"
-                          android:layout_width="52dp"
-                          android:layout_height="40dp"
-                          android:layout_marginEnd="6dp"
-                          android:background="@drawable/bg_card_dark"
-                          android:focusable="true"
-                          android:text="TR"
-                          android:textColor="#FFFFFF" />
-                      <Button
-                          android:id="@+id/btnLangDe"
-                          android:layout_width="52dp"
-                          android:layout_height="40dp"
-                          android:layout_marginEnd="6dp"
-                          android:background="@drawable/bg_card_dark"
-                          android:focusable="true"
-                          android:text="DE"
-                          android:textColor="#FFFFFF" />
-                      <Button
-                          android:id="@+id/btnLangEn"
-                          android:layout_width="52dp"
-                          android:layout_height="40dp"
-                          android:background="@drawable/bg_card_dark"
-                          android:focusable="true"
-                          android:text="EN"
-                          android:textColor="#FFFFFF" />
-                  </LinearLayout>
-                  <EditText
-                      android:id="@+id/etPortalUrl"
-                      android:layout_width="match_parent"
-                      android:layout_height="48dp"
-                      android:layout_marginTop="20dp"
-                      android:background="@drawable/bg_card_dark"
-                      android:hint="Portal URL (pasatvapp.com)"
-                      android:inputType="textUri"
-                      android:paddingHorizontal="14dp"
-                      android:textColor="#FFFFFF"
-                      android:textColorHint="#7A84A6" />
-                  <EditText
-                      android:id="@+id/etUsername"
-                      android:layout_width="match_parent"
-                      android:layout_height="48dp"
-                      android:layout_marginTop="12dp"
-                      android:background="@drawable/bg_card_dark"
-                      android:hint="Kullanıcı Adı"
-                      android:inputType="text"
-                      android:paddingHorizontal="14dp"
-                      android:textColor="#FFFFFF"
-                      android:textColorHint="#7A84A6" />
-                  <EditText
-                      android:id="@+id/etPassword"
-                      android:layout_width="match_parent"
-                      android:layout_height="48dp"
-                      android:layout_marginTop="12dp"
-                      android:background="@drawable/bg_card_dark"
-                      android:hint="Şifre"
-                      android:inputType="textPassword"
-                      android:paddingHorizontal="14dp"
-                      android:textColor="#FFFFFF"
-                      android:textColorHint="#7A84A6" />
-                  <LinearLayout
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="20dp"
-                      android:orientation="horizontal">
-                      <Button
-                          android:id="@+id/btnSaveLogin"
-                          android:layout_width="0dp"
-                          android:layout_height="52dp"
-                          android:layout_marginEnd="12dp"
-                          android:layout_weight="1"
-                          android:background="@drawable/bg_card_dark"
-                          android:focusable="true"
-                          android:text="Kaydet ve Devam Et"
-                          android:textColor="#00E5FF"
-                          android:textStyle="bold" />
-                      <Button
-                          android:id="@+id/btnBackMain"
-                          android:layout_width="0dp"
-                          android:layout_height="52dp"
-                          android:layout_weight="1"
-                          android:background="@drawable/bg_card_dark"
-                          android:focusable="true"
-                          android:text="Ana Menü"
-                          android:textColor="#FFB800"
-                          android:textStyle="bold" />
-                  </LinearLayout>
-                  <TextView
-                      android:id="@+id/tvLoginStatus"
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="16dp"
-                      android:text="Bilgiler cihazda kalıcı olarak saklanır."
-                      android:textColor="#B0B8D4"
-                      android:textSize="13sp" />
-              </LinearLayout>
-          </ScrollView>
-          """,
-              "app/src/main/res/layout/activity_main.xml": """<?xml version="1.0" encoding="utf-8"?>
-          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:background="#0A0A0A"
-              android:orientation="vertical"
-              android:padding="20dp">
-              <LinearLayout
-                  android:layout_width="match_parent"
-                  android:layout_height="wrap_content"
-                  android:gravity="center_vertical"
-                  android:orientation="horizontal">
-                  <ImageView
-                      android:id="@+id/ivMainLogo"
-                      android:layout_width="48dp"
-                      android:layout_height="48dp"
-                      android:layout_marginEnd="12dp"
-                      android:contentDescription="Pasastream Logo"
-                      android:src="@drawable/ic_pasastream_logo" />
-                  <LinearLayout
-                      android:layout_width="0dp"
-                      android:layout_height="wrap_content"
-                      android:layout_weight="1"
-                      android:orientation="vertical">
-                      <TextView
-                          android:id="@+id/tvHeaderTitle"
-                          android:layout_width="wrap_content"
-                          android:layout_height="wrap_content"
-                          android:text="PASASTREAM TV"
-                          android:textColor="#00E5FF"
-                          android:textSize="24sp"
-                          android:textStyle="bold" />
-                      <TextView
-                          android:id="@+id/tvAccountBadge"
-                          android:layout_width="wrap_content"
-                          android:layout_height="wrap_content"
-                          android:text="Hesap: Varsayılan • TR"
-                          android:textColor="#FFB800"
-                          android:textSize="13sp" />
-                  </LinearLayout>
-                  <Button
-                      android:
+                      android:textSize="
