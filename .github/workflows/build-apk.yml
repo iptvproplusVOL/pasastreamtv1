@@ -171,4 +171,726 @@ jobs:
                       android:letterSpacing="0.16"
                       android:text="PASASTREAM"
                       android:textColor="#00E5FF"
-                      android:textSize="
+                      android:textSize="32sp"
+                      android:textStyle="bold" />
+                  <TextView
+                      android:id="@+id/tvSplashWelcome"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="8dp"
+                      android:letterSpacing="0.12"
+                      android:text="PASASTREAM'E HOŞ GELDİNİZ"
+                      android:textColor="#C04CFF"
+                      android:textSize="14sp"
+                      android:textStyle="bold" />
+                  <ProgressBar
+                      android:id="@+id/progressSplash"
+                      style="?android:attr/progressBarStyleHorizontal"
+                      android:layout_width="220dp"
+                      android:layout_height="4dp"
+                      android:layout_marginTop="24dp"
+                      android:indeterminate="true"
+                      android:indeterminateTint="#00E5FF" />
+              </LinearLayout>
+          </FrameLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/activity_login.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="#0A0A0A"
+              android:fillViewport="true">
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:orientation="vertical"
+                  android:padding="24dp">
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal">
+                      <ImageView
+                          android:layout_width="44dp"
+                          android:layout_height="44dp"
+                          android:layout_marginEnd="12dp"
+                          android:contentDescription="Logo"
+                          android:src="@drawable/ic_pasastream_logo" />
+                      <TextView
+                          android:id="@+id/tvLoginTitle"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_weight="1"
+                          android:text="PASASTREAM GİRİŞ"
+                          android:textColor="#00E5FF"
+                          android:textSize="22sp"
+                          android:textStyle="bold" />
+                      <Button
+                          android:id="@+id/btnLangTr"
+                          android:layout_width="52dp"
+                          android:layout_height="40dp"
+                          android:layout_marginEnd="6dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:text="TR"
+                          android:textColor="#FFFFFF" />
+                      <Button
+                          android:id="@+id/btnLangDe"
+                          android:layout_width="52dp"
+                          android:layout_height="40dp"
+                          android:layout_marginEnd="6dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:text="DE"
+                          android:textColor="#FFFFFF" />
+                      <Button
+                          android:id="@+id/btnLangEn"
+                          android:layout_width="52dp"
+                          android:layout_height="40dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:text="EN"
+                          android:textColor="#FFFFFF" />
+                  </LinearLayout>
+                  <EditText
+                      android:id="@+id/etPortalUrl"
+                      android:layout_width="match_parent"
+                      android:layout_height="48dp"
+                      android:layout_marginTop="20dp"
+                      android:background="@drawable/bg_card_dark"
+                      android:hint="Portal URL (pasatvapp.com)"
+                      android:inputType="textUri"
+                      android:paddingHorizontal="14dp"
+                      android:textColor="#FFFFFF"
+                      android:textColorHint="#7A84A6" />
+                  <EditText
+                      android:id="@+id/etUsername"
+                      android:layout_width="match_parent"
+                      android:layout_height="48dp"
+                      android:layout_marginTop="12dp"
+                      android:background="@drawable/bg_card_dark"
+                      android:hint="Kullanıcı Adı"
+                      android:inputType="text"
+                      android:paddingHorizontal="14dp"
+                      android:textColor="#FFFFFF"
+                      android:textColorHint="#7A84A6" />
+                  <EditText
+                      android:id="@+id/etPassword"
+                      android:layout_width="match_parent"
+                      android:layout_height="48dp"
+                      android:layout_marginTop="12dp"
+                      android:background="@drawable/bg_card_dark"
+                      android:hint="Şifre"
+                      android:inputType="textPassword"
+                      android:paddingHorizontal="14dp"
+                      android:textColor="#FFFFFF"
+                      android:textColorHint="#7A84A6" />
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="20dp"
+                      android:orientation="horizontal">
+                      <Button
+                          android:id="@+id/btnSaveLogin"
+                          android:layout_width="0dp"
+                          android:layout_height="52dp"
+                          android:layout_marginEnd="12dp"
+                          android:layout_weight="1"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:text="Kaydet ve Devam Et"
+                          android:textColor="#00E5FF"
+                          android:textStyle="bold" />
+                      <Button
+                          android:id="@+id/btnBackMain"
+                          android:layout_width="0dp"
+                          android:layout_height="52dp"
+                          android:layout_weight="1"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:text="Ana Menü"
+                          android:textColor="#FFB800"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+                  <TextView
+                      android:id="@+id/tvLoginStatus"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="16dp"
+                      android:text="Bilgiler cihazda kalıcı olarak saklanır."
+                      android:textColor="#B0B8D4"
+                      android:textSize="13sp" />
+              </LinearLayout>
+          </ScrollView>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/activity_main.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="#0A0A0A"
+              android:orientation="vertical"
+              android:padding="20dp">
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal">
+                  <ImageView
+                      android:id="@+id/ivMainLogo"
+                      android:layout_width="48dp"
+                      android:layout_height="48dp"
+                      android:layout_marginEnd="12dp"
+                      android:contentDescription="Pasastream Logo"
+                      android:src="@drawable/ic_pasastream_logo" />
+                  <LinearLayout
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:orientation="vertical">
+                      <TextView
+                          android:id="@+id/tvHeaderTitle"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="PASASTREAM TV"
+                          android:textColor="#00E5FF"
+                          android:textSize="24sp"
+                          android:textStyle="bold" />
+                      <TextView
+                          android:id="@+id/tvAccountBadge"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="Hesap: Varsayılan • TR"
+                          android:textColor="#FFB800"
+                          android:textSize="13sp" />
+                  </LinearLayout>
+                  <Button
+                      android:id="@+id/btnOpenLogin"
+                      android:layout_width="wrap_content"
+                      android:layout_height="46dp"
+                      android:background="@drawable/bg_card_dark"
+                      android:focusable="true"
+                      android:paddingHorizontal="16dp"
+                      android:text="Hesap / Dil"
+                      android:textColor="#00E5FF"
+                      android:textStyle="bold" />
+              </LinearLayout>
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="20dp"
+                  android:orientation="horizontal">
+                  <Button
+                      android:id="@+id/btnLiveTv"
+                      android:layout_width="0dp"
+                      android:layout_height="68dp"
+                      android:layout_marginEnd="10dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/bg_card_dark"
+                      android:focusable="true"
+                      android:focusableInTouchMode="true"
+                      android:text="Canlı TV"
+                      android:textColor="#FFFFFF"
+                      android:textSize="16sp"
+                      android:textStyle="bold" />
+                  <Button
+                      android:id="@+id/btnMovies"
+                      android:layout_width="0dp"
+                      android:layout_height="68dp"
+                      android:layout_marginEnd="10dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/bg_card_dark"
+                      android:focusable="true"
+                      android:focusableInTouchMode="true"
+                      android:text="Filmler"
+                      android:textColor="#FFFFFF"
+                      android:textSize="16sp"
+                      android:textStyle="bold" />
+                  <Button
+                      android:id="@+id/btnSeries"
+                      android:layout_width="0dp"
+                      android:layout_height="68dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/bg_card_dark"
+                      android:focusable="true"
+                      android:focusableInTouchMode="true"
+                      android:text="Diziler"
+                      android:textColor="#FFFFFF"
+                      android:textSize="16sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="0dp"
+                  android:layout_marginTop="18dp"
+                  android:layout_weight="1"
+                  android:background="@drawable/bg_card_dark"
+                  android:orientation="vertical"
+                  android:padding="16dp">
+                  <TextView
+                      android:id="@+id/tvSectionTitle"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="Öne Çıkan İçerikler (10 Yayın)"
+                      android:textColor="#00E5FF"
+                      android:textSize="16sp"
+                      android:textStyle="bold" />
+                  <TextView
+                      android:id="@+id/tvChannelList"
+                      android:layout_width="match_parent"
+                      android:layout_height="0dp"
+                      android:layout_marginTop="8dp"
+                      android:layout_weight="1"
+                      android:text="1. TRT Spor HD - Canlı EPG: Süper Lig Özel\n2. BeIN Sports 1 FHD - Canlı EPG: Maç Önü\n3. TV8 HD - Canlı EPG: Gündüz Kuşağı\n4. Kanal D HD - Canlı EPG: Ana Haber\n5. Show TV HD - Canlı EPG: Akşam Kuşağı"
+                      android:textColor="#E2E8F0"
+                      android:textSize="14sp" />
+                  <Button
+                      android:id="@+id/btnOpenPlayer"
+                      android:layout_width="match_parent"
+                      android:layout_height="50dp"
+                      android:layout_marginTop="10dp"
+                      android:background="@drawable/bg_card_dark"
+                      android:focusable="true"
+                      android:text="Seçili Yayını Oynat"
+                      android:textColor="#FFB800"
+                      android:textStyle="bold" />
+              </LinearLayout>
+          </LinearLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/activity_player.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="#05050C">
+              <TextView
+                  android:id="@+id/tvPlayerCenterStage"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_gravity="center"
+                  android:text="YAYIN OYNATICI AKTİF"
+                  android:textColor="#00E5FF"
+                  android:textSize="24sp"
+                  android:textStyle="bold" />
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_gravity="top"
+                  android:layout_margin="16dp"
+                  android:background="@drawable/bg_overlay_bar"
+                  android:orientation="vertical"
+                  android:padding="12dp">
+                  <TextView
+                      android:id="@+id/tvNowPlayingTitle"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="TRT Spor HD"
+                      android:textColor="#FFFFFF"
+                      android:textSize="18sp"
+                      android:textStyle="bold" />
+                  <TextView
+                      android:id="@+id/tvEpgInfo"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="2dp"
+                      android:text="EPG: Canlı Yayın - Konum: 00:00"
+                      android:textColor="#FFB800"
+                      android:textSize="13sp" />
+              </LinearLayout>
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_gravity="bottom"
+                  android:layout_margin="16dp"
+                  android:background="@drawable/bg_overlay_bar"
+                  android:gravity="center"
+                  android:orientation="horizontal"
+                  android:padding="10dp">
+                  <Button
+                      android:id="@+id/btnRewind10"
+                      android:layout_width="0dp"
+                      android:layout_height="48dp"
+                      android:layout_marginEnd="8dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/bg_card_dark"
+                      android:focusable="true"
+                      android:text="-10 sn"
+                      android:textColor="#FFFFFF"
+                      android:textStyle="bold" />
+                  <Button
+                      android:id="@+id/btnTogglePlay"
+                      android:layout_width="0dp"
+                      android:layout_height="48dp"
+                      android:layout_marginEnd="8dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/bg_card_dark"
+                      android:focusable="true"
+                      android:text="Duraklat"
+                      android:textColor="#00E5FF"
+                      android:textStyle="bold" />
+                  <Button
+                      android:id="@+id/btnForward10"
+                      android:layout_width="0dp"
+                      android:layout_height="48dp"
+                      android:layout_marginEnd="8dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/bg_card_dark"
+                      android:focusable="true"
+                      android:text="+10 sn"
+                      android:textColor="#FFFFFF"
+                      android:textStyle="bold" />
+                  <Button
+                      android:id="@+id/btnFavorite"
+                      android:layout_width="0dp"
+                      android:layout_height="48dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/bg_card_dark"
+                      android:focusable="true"
+                      android:text="Favori"
+                      android:textColor="#FFB800"
+                      android:textStyle="bold" />
+              </LinearLayout>
+          </FrameLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/pasastream/player/SplashActivity.kt
+          package com.pasastream.player
+
+          import android.animation.AnimatorSet
+          import android.animation.ObjectAnimator
+          import android.content.Intent
+          import android.graphics.Color
+          import android.graphics.LinearGradient
+          import android.graphics.Shader
+          import android.os.Bundle
+          import android.os.Handler
+          import android.os.Looper
+          import android.view.View
+          import android.view.animation.OvershootInterpolator
+          import android.widget.TextView
+          import androidx.appcompat.app.AppCompatActivity
+          import com.pasastream.player.databinding.ActivitySplashBinding
+
+          class SplashActivity : AppCompatActivity() {
+
+              private lateinit var binding: ActivitySplashBinding
+              private val handler = Handler(Looper.getMainLooper())
+              private val navigateRunnable = Runnable {
+                  startActivity(Intent(this, MainActivity::class.java))
+                  finish()
+              }
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  binding = ActivitySplashBinding.inflate(layoutInflater)
+                  setContentView(binding.root)
+
+                  binding.tvSplashWelcome.text = "PASASTREAM'E HOŞ GELDİNİZ"
+                  applyNeonGradient(binding.tvSplashBrand)
+                  applyNeonGradient(binding.tvSplashWelcome)
+
+                  val target: View = binding.layoutSplashCenter
+                  val fadeIn = ObjectAnimator.ofFloat(target, View.ALPHA, 0f, 1f).apply {
+                      duration = 600L
+                  }
+                  val scaleX = ObjectAnimator.ofFloat(target, View.SCALE_X, 0.88f, 1.03f, 1.0f).apply {
+                      duration = 750L
+                      interpolator = OvershootInterpolator(1.2f)
+                  }
+                  val scaleY = ObjectAnimator.ofFloat(target, View.SCALE_Y, 0.88f, 1.03f, 1.0f).apply {
+                      duration = 750L
+                      interpolator = OvershootInterpolator(1.2f)
+                  }
+
+                  AnimatorSet().apply {
+                      playTogether(fadeIn, scaleX, scaleY)
+                      start()
+                  }
+
+                  handler.postDelayed(navigateRunnable, 2000L)
+              }
+
+              private fun applyNeonGradient(textView: TextView) {
+                  textView.post {
+                      val width = textView.paint.measureText(textView.text.toString()).coerceAtLeast(1f)
+                      val shader = LinearGradient(
+                          0f, 0f, width, 0f,
+                          intArrayOf(
+                              Color.parseColor("#00E5FF"),
+                              Color.parseColor("#7C6BFF"),
+                              Color.parseColor("#C04CFF")
+                          ),
+                          null, Shader.TileMode.CLAMP
+                      )
+                      textView.paint.shader = shader
+                      textView.invalidate()
+                  }
+              }
+
+              override fun onDestroy() {
+                  handler.removeCallbacks(navigateRunnable)
+                  super.onDestroy()
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/pasastream/player/LoginActivity.kt
+          package com.pasastream.player
+
+          import android.content.Context
+          import android.content.Intent
+          import android.os.Bundle
+          import androidx.appcompat.app.AppCompatActivity
+          import com.pasastream.player.databinding.ActivityLoginBinding
+
+          class LoginActivity : AppCompatActivity() {
+
+              private lateinit var binding: ActivityLoginBinding
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  binding = ActivityLoginBinding.inflate(layoutInflater)
+                  setContentView(binding.root)
+
+                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
+                  binding.etPortalUrl.setText(prefs.getString("portal_url", "pasatvapp.com"))
+                  binding.etUsername.setText(prefs.getString("username", ""))
+                  binding.etPassword.setText(prefs.getString("password", ""))
+
+                  var lang = prefs.getString("lang", "TR") ?: "TR"
+                  updateLangTexts(lang)
+
+                  binding.btnLangTr.setOnClickListener {
+                      lang = "TR"
+                      prefs.edit().putString("lang", lang).apply()
+                      updateLangTexts(lang)
+                  }
+                  binding.btnLangDe.setOnClickListener {
+                      lang = "DE"
+                      prefs.edit().putString("lang", lang).apply()
+                      updateLangTexts(lang)
+                  }
+                  binding.btnLangEn.setOnClickListener {
+                      lang = "EN"
+                      prefs.edit().putString("lang", lang).apply()
+                      updateLangTexts(lang)
+                  }
+
+                  binding.btnSaveLogin.setOnClickListener {
+                      val url = binding.etPortalUrl.text.toString().trim()
+                      val user = binding.etUsername.text.toString().trim()
+                      val pass = binding.etPassword.text.toString().trim()
+                      prefs.edit()
+                          .putString("portal_url", url)
+                          .putString("username", user)
+                          .putString("password", pass)
+                          .apply()
+                      binding.tvLoginStatus.text = "Kaydedildi: $url (${if (user.isEmpty()) "Misafir" else user})"
+                  }
+
+                  binding.btnBackMain.setOnClickListener {
+                      startActivity(Intent(this, MainActivity::class.java))
+                      finish()
+                  }
+              }
+
+              private fun updateLangTexts(lang: String) {
+                  when (lang) {
+                      "DE" -> {
+                          binding.tvLoginTitle.text = "PASASTREAM LOGIN"
+                          binding.btnSaveLogin.text = "Speichern & Weiter"
+                          binding.btnBackMain.text = "Hauptmenü"
+                      }
+                      "EN" -> {
+                          binding.tvLoginTitle.text = "PASASTREAM LOGIN"
+                          binding.btnSaveLogin.text = "Save & Continue"
+                          binding.btnBackMain.text = "Main Menu"
+                      }
+                      else -> {
+                          binding.tvLoginTitle.text = "PASASTREAM GİRİŞ"
+                          binding.btnSaveLogin.text = "Kaydet ve Devam Et"
+                          binding.btnBackMain.text = "Ana Menü"
+                      }
+                  }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/pasastream/player/MainActivity.kt
+          package com.pasastream.player
+
+          import android.content.Context
+          import android.content.Intent
+          import android.os.Bundle
+          import androidx.appcompat.app.AppCompatActivity
+          import com.pasastream.player.databinding.ActivityMainBinding
+
+          class MainActivity : AppCompatActivity() {
+
+              private lateinit var binding: ActivityMainBinding
+              private var selectedChannel = "TRT Spor HD"
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  binding = ActivityMainBinding.inflate(layoutInflater)
+                  setContentView(binding.root)
+
+                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
+                  val user = prefs.getString("username", "") ?: ""
+                  val lang = prefs.getString("lang", "TR") ?: "TR"
+                  binding.tvAccountBadge.text = "Hesap: ${if (user.isEmpty()) "Varsayılan" else user} - $lang"
+
+                  binding.btnLiveTv.requestFocus()
+
+                  binding.btnLiveTv.setOnClickListener {
+                      selectedChannel = "TRT Spor HD"
+                      binding.tvSectionTitle.text = "Canlı TV Kanalları"
+                      binding.tvChannelList.text = "1. TRT Spor HD - Canlı EPG: Süper Lig Özel\n2. BeIN Sports 1 FHD - Canlı EPG: Maç Önü\n3. TV8 HD - Canlı EPG: Gündüz Kuşağı\n4. Kanal D HD - Canlı EPG: Ana Haber\n5. Show TV HD - Canlı EPG: Akşam Kuşağı"
+                  }
+
+                  binding.btnMovies.setOnClickListener {
+                      selectedChannel = "Pasastream VOD - Sinema"
+                      binding.tvSectionTitle.text = "Öne Çıkan Filmler"
+                      binding.tvChannelList.text = "1. Vizyon Seçkisi 1 (1080p)\n2. Aksiyon & Macera Özel\n3. Komedi Klasikleri\n4. Bilim Kurgu Koleksiyonu\n5. Türk Sineması Seçkisi"
+                  }
+
+                  binding.btnSeries.setOnClickListener {
+                      selectedChannel = "Pasastream VOD - Diziler"
+                      binding.tvSectionTitle.text = "Popüler Diziler"
+                      binding.tvChannelList.text = "1. Sezon 1 - Bölüm 1 (HD)\n2. Sezon 1 - Bölüm 2 (HD)\n3. Sezon 2 - Bölüm 1 (HD)\n4. Haftanın Yeni Bölümleri\n5. Tamamlanan Sezonlar"
+                  }
+
+                  binding.btnOpenLogin.setOnClickListener {
+                      startActivity(Intent(this, LoginActivity::class.java))
+                  }
+
+                  binding.btnOpenPlayer.setOnClickListener {
+                      val intent = Intent(this, PlayerActivity::class.java)
+                      intent.putExtra("channel_name", selectedChannel)
+                      startActivity(intent)
+                  }
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/pasastream/player/PlayerActivity.kt
+          package com.pasastream.player
+
+          import android.os.Bundle
+          import android.view.KeyEvent
+          import androidx.appcompat.app.AppCompatActivity
+          import com.pasastream.player.databinding.ActivityPlayerBinding
+
+          class PlayerActivity : AppCompatActivity() {
+
+              private lateinit var binding: ActivityPlayerBinding
+              private var seekSeconds = 0
+              private var isPlaying = true
+              private var isFavorite = false
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  binding = ActivityPlayerBinding.inflate(layoutInflater)
+                  setContentView(binding.root)
+
+                  val channel = intent.getStringExtra("channel_name") ?: "TRT Spor HD"
+                  binding.tvNowPlayingTitle.text = channel
+                  updateOverlayText()
+
+                  binding.btnRewind10.setOnClickListener {
+                      seekSeconds = (seekSeconds - 10).coerceAtLeast(0)
+                      updateOverlayText()
+                  }
+
+                  binding.btnForward10.setOnClickListener {
+                      seekSeconds += 10
+                      updateOverlayText()
+                  }
+
+                  binding.btnTogglePlay.setOnClickListener {
+                      isPlaying = !isPlaying
+                      binding.btnTogglePlay.text = if (isPlaying) "Duraklat" else "Oynat"
+                      binding.tvPlayerCenterStage.text = if (isPlaying) "YAYIN OYNATICI AKTİF" else "DURAKLATILDI"
+                      updateOverlayText()
+                  }
+
+                  binding.btnFavorite.setOnClickListener {
+                      isFavorite = !isFavorite
+                      binding.btnFavorite.text = if (isFavorite) "Favoride ★" else "Favori"
+                  }
+              }
+
+              override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+                  return when (keyCode) {
+                      KeyEvent.KEYCODE_DPAD_LEFT -> {
+                          seekSeconds = (seekSeconds - 10).coerceAtLeast(0)
+                          updateOverlayText()
+                          true
+                      }
+                      KeyEvent.KEYCODE_DPAD_RIGHT -> {
+                          seekSeconds += 10
+                          updateOverlayText()
+                          true
+                      }
+                      else -> super.onKeyDown(keyCode, event)
+                  }
+              }
+
+              private fun updateOverlayText() {
+                  val stateLabel = if (isPlaying) "Canlı / Aktif" else "Duraklatıldı"
+                  binding.tvEpgInfo.text = "EPG: $stateLabel - Konum: ${seekSeconds} sn"
+              }
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-feature android:name="android.software.leanback" android:required="false" />
+              <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+              <application
+                  android:allowBackup="true"
+                  android:icon="@drawable/ic_pasastream_logo"
+                  android:label="@string/app_name"
+                  android:roundIcon="@drawable/ic_pasastream_logo"
+                  android:supportsRtl="true"
+                  android:theme="@style/Theme.AppCompat.NoActionBar"
+                  android:usesCleartextTraffic="true">
+                  <activity
+                      android:name=".SplashActivity"
+                      android:exported="true"
+                      android:screenOrientation="sensorLandscape">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                          <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="false"
+                      android:screenOrientation="sensorLandscape" />
+                  <activity
+                      android:name=".LoginActivity"
+                      android:exported="false"
+                      android:screenOrientation="sensorLandscape" />
+                  <activity
+                      android:name=".PlayerActivity"
+                      android:exported="false"
+                      android:screenOrientation="sensorLandscape" />
+              </application>
+          </manifest>
+          EOF
+
+      - name: Build Debug APK
+        run: gradle assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pasastream-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
