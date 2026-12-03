@@ -69,8 +69,8 @@ jobs:
                   applicationId = "com.pasastream.player"
                   minSdk = 24
                   targetSdk = 35
-                  versionCode = 3
-                  versionName = "3.0.0"
+                  versionCode = 4
+                  versionName = "4.0.0"
               }
 
               compileOptions {
@@ -121,20 +121,9 @@ jobs:
                       </intent-filter>
                   </activity>
 
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="false"
-                      android:theme="@style/Theme.PasastreamApp" />
-
-                  <activity
-                      android:name=".LoginActivity"
-                      android:exported="false"
-                      android:theme="@style/Theme.PasastreamApp" />
-
-                  <activity
-                      android:name=".PlayerActivity"
-                      android:exported="false"
-                      android:theme="@style/Theme.PasastreamApp" />
+                  <activity android:name=".MainActivity" android:exported="false" android:theme="@style/Theme.PasastreamApp" />
+                  <activity android:name=".LoginActivity" android:exported="false" android:theme="@style/Theme.PasastreamApp" />
+                  <activity android:name=".PlayerActivity" android:exported="false" android:theme="@style/Theme.PasastreamApp" />
 
               </application>
           </manifest>
@@ -143,7 +132,7 @@ jobs:
           cat << 'EOF' > app/src/main/res/values/strings.xml
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <string name="app_name">Pasastreamtv</string>
+              <string name="app_name">PASA TV</string>
           </resources>
           EOF
 
@@ -151,31 +140,29 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
               <style name="Theme.PasastreamApp" parent="Theme.AppCompat.NoActionBar">
-                  <item name="colorPrimary">#7C3AED</item>
-                  <item name="colorAccent">#38BDF8</item>
+                  <item name="colorPrimary">#1A1612</item>
+                  <item name="colorAccent">#D4AF37</item>
+                  <item name="android:windowBackground">@color/black_bg</item>
               </style>
+              <color name="black_bg">#0D0D0D</color>
+              <color name="gold">#D4AF37</color>
+              <color name="dark_gray">#1A1A1A</color>
           </resources>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/bg_pasastream_screen.xml
+          cat << 'EOF' > app/src/main/res/drawable/bg_main_screen.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <shape xmlns:android="http://schemas.android.com/apk/res/android"
-              android:shape="rectangle">
-              <gradient
-                  android:angle="315"
-                  android:centerColor="#141118"
-                  android:endColor="#1D142B"
-                  android:startColor="#0E0D12" />
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#0D0D0D" />
           </shape>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/bg_sidebar_panel.xml
+          cat << 'EOF' > app/src/main/res/drawable/bg_sidebar.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <shape xmlns:android="http://schemas.android.com/apk/res/android"
-              android:shape="rectangle">
-              <solid android:color="#19161E" />
-              <corners android:bottomRightRadius="16dp" android:topRightRadius="16dp" />
-              <stroke android:width="1dp" android:color="#3B2E54" />
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#1A1A1A" />
+              <corners android:topRightRadius="20dp" android:bottomRightRadius="20dp" />
+              <stroke android:width="1dp" android:color="#333333" />
           </shape>
           EOF
 
@@ -184,61 +171,52 @@ jobs:
           <selector xmlns:android="http://schemas.android.com/apk/res/android">
               <item android:state_focused="true">
                   <shape android:shape="rectangle">
-                      <solid android:color="#2E1B4E" />
-                      <corners android:radius="10dp" />
-                      <stroke android:width="2dp" android:color="#38BDF8" />
+                      <solid android:color="#332B1F" />
+                      <corners android:radius="12dp" />
+                      <stroke android:width="1.5dp" android:color="#D4AF37" />
                   </shape>
               </item>
               <item android:state_selected="true">
                   <shape android:shape="rectangle">
-                      <solid android:color="#24163D" />
-                      <corners android:radius="10dp" />
-                      <stroke android:width="1.5dp" android:color="#C084FC" />
+                      <solid android:color="#262015" />
+                      <corners android:radius="12dp" />
+                      <stroke android:width="1.5dp" android:color="#D4AF37" />
                   </shape>
               </item>
               <item>
                   <shape android:shape="rectangle">
-                      <solid android:color="#211D28" />
-                      <corners android:radius="10dp" />
-                      <stroke android:width="1dp" android:color="#342E42" />
+                      <solid android:color="#00000000" />
+                      <corners android:radius="12dp" />
                   </shape>
               </item>
           </selector>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/bg_hero_card.xml
+          cat << 'EOF' > app/src/main/res/drawable/bg_gradient_bottom.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <gradient android:angle="135" android:centerColor="#1E1338" android:endColor="#0F233A" android:startColor="#2C1347" />
-              <corners android:radius="16dp" />
-              <stroke android:width="1.5dp" android:color="#6D28D9" />
+              <gradient
+                  android:angle="90"
+                  android:startColor="#00000000"
+                  android:centerColor="#AA000000"
+                  android:endColor="#EE000000" />
           </shape>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/bg_glass_overlay.xml
+          cat << 'EOF' > app/src/main/res/drawable/btn_action_dark.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <solid android:color="#CC14111D" />
-              <corners android:radius="14dp" />
-              <stroke android:width="1dp" android:color="#80A855F7" />
+              <solid android:color="#262626" />
+              <corners android:radius="20dp" />
+              <stroke android:width="1dp" android:color="#333333" />
           </shape>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/bg_alert_banner.xml
+          cat << 'EOF' > app/src/main/res/drawable/btn_action_gold.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <solid android:color="#F22A0A12" />
-              <corners android:radius="16dp" />
-              <stroke android:width="2dp" android:color="#F87171" />
-          </shape>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/bg_qr_placeholder.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <solid android:color="#FFFFFF" />
-              <corners android:radius="8dp" />
-              <stroke android:width="2dp" android:color="#38BDF8" />
+              <solid android:color="#E5C158" />
+              <corners android:radius="20dp" />
           </shape>
           EOF
 
@@ -247,130 +225,25 @@ jobs:
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp" android:height="108dp"
               android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#050512" android:pathData="M0,0h108v108h-108z" />
-              <path android:fillColor="#9B30FF" android:strokeColor="#38BDF8" android:strokeWidth="2.5"
-                  android:pathData="M28,18 L66,18 C79,18 86,26 86,38 C86,50 79,58 66,58 L44,58 L44,90 L28,90 Z" />
-              <path android:fillColor="#050512" android:pathData="M44,30 L64,30 C69,30 72,33 72,38 C72,43 69,46 64,46 L44,46 Z" />
-              <path android:fillColor="#E9D5FF" android:pathData="M49,31 L65,38 L49,45 Z" />
+              <path android:fillColor="#1A1612" android:pathData="M0,0h108v108h-108z" />
+              <path android:fillColor="#D4AF37" android:strokeColor="#F3E5AB" android:strokeWidth="2"
+                  android:pathData="M54,10 L65,35 L92,35 L70,52 L78,78 L54,62 L30,78 L38,52 L16,35 L43,35 Z" />
+              <path android:fillColor="#1A1612" android:pathData="M40,40 L68,40 L68,70 L40,70 Z" />
+              <path android:fillColor="#D4AF37" android:pathData="M46,45 L62,55 L46,65 Z" />
           </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/tv_banner_pasastream.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="320dp" android:height="180dp"
-              android:viewportWidth="320" android:viewportHeight="180">
-              <path android:fillColor="#060516" android:pathData="M0,0h320v180h-320z" />
-              <path android:fillColor="#160D33" android:strokeColor="#8B5CF6" android:strokeWidth="3"
-                  android:pathData="M14,14 L306,14 L306,166 L14,166 Z" />
-              <path android:fillColor="#9B30FF" android:strokeColor="#38BDF8" android:strokeWidth="2.5"
-                  android:pathData="M126,34 L164,34 C177,34 184,42 184,54 C184,66 177,74 164,74 L142,74 L142,106 L126,106 Z" />
-              <path android:fillColor="#060516" android:pathData="M142,46 L162,46 C167,46 170,49 170,54 C170,59 167,62 162,62 L142,62 Z" />
-              <path android:fillColor="#F3E8FF" android:pathData="M147,47 L163,54 L147,61 Z" />
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/bg_card_dark.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <selector xmlns:android="http://schemas.android.com/apk/res/android">
-              <item android:state_focused="true">
-                  <shape android:shape="rectangle">
-                      <solid android:color="#241542" />
-                      <corners android:radius="10dp" />
-                      <stroke android:width="3dp" android:color="#38BDF8" />
-                  </shape>
-              </item>
-              <item android:state_selected="true">
-                  <shape android:shape="rectangle">
-                      <solid android:color="#191030" />
-                      <corners android:radius="10dp" />
-                      <stroke android:width="2dp" android:color="#C084FC" />
-                  </shape>
-              </item>
-              <item>
-                  <shape android:shape="rectangle">
-                      <solid android:color="#12141E" />
-                      <corners android:radius="10dp" />
-                      <stroke android:width="1.5dp" android:color="#4C1D95" />
-                  </shape>
-              </item>
-          </selector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/bg_settings_tile.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <selector xmlns:android="http://schemas.android.com/apk/res/android">
-              <item android:state_focused="true">
-                  <shape android:shape="rectangle">
-                      <solid android:color="#173445" />
-                      <corners android:radius="12dp" />
-                      <stroke android:width="2.5dp" android:color="#38BDF8" />
-                  </shape>
-              </item>
-              <item android:state_selected="true">
-                  <shape android:shape="rectangle">
-                      <solid android:color="#152B3B" />
-                      <corners android:radius="12dp" />
-                      <stroke android:width="2dp" android:color="#C084FC" />
-                  </shape>
-              </item>
-              <item>
-                  <shape android:shape="rectangle">
-                      <solid android:color="#0A1E28" />
-                      <corners android:radius="12dp" />
-                      <stroke android:width="1dp" android:color="#1B3B4B" />
-                  </shape>
-              </item>
-          </selector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/bg_login_field_active.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <solid android:color="#08141E" />
-              <corners android:radius="10dp" />
-              <stroke android:width="2dp" android:color="#38BDF8" />
-          </shape>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/bg_login_field_idle.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <solid android:color="#0B111C" />
-              <corners android:radius="10dp" />
-              <stroke android:width="1.5dp" android:color="#475569" />
-          </shape>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/bg_login_submit_btn.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <gradient android:angle="0" android:endColor="#9333EA" android:startColor="#38BDF8" />
-              <corners android:radius="26dp" />
-          </shape>
           EOF
 
           cat << 'EOF' > app/src/main/res/layout/activity_splash.xml
           <?xml version="1.0" encoding="utf-8"?>
           <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent" android:layout_height="match_parent"
-              android:background="@drawable/bg_pasastream_screen">
+              android:background="#0D0D0D">
               <LinearLayout android:id="@+id/layoutSplashCenter"
                   android:layout_width="wrap_content" android:layout_height="wrap_content"
                   android:layout_gravity="center" android:gravity="center" android:orientation="vertical">
-                  <ImageView android:id="@+id/ivSplashLogo"
-                      android:layout_width="112dp" android:layout_height="112dp" android:layout_marginBottom="12dp"
-                      android:src="@drawable/ic_pasastream_logo" />
-                  <TextView android:id="@+id/tvSplashBrand"
-                      android:layout_width="wrap_content" android:layout_height="wrap_content"
-                      android:text="Pasastreamtv" android:textColor="#E2E8F0" android:textSize="32sp" android:textStyle="bold" />
-                  <TextView android:id="@+id/tvSplashWelcome"
-                      android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
-                      android:text="PASASTREAMTV'E HOŞ GELDİNİZ" android:textColor="#C084FC" android:textSize="14sp" android:textStyle="bold" />
-                  <ProgressBar android:id="@+id/progressSplash"
-                      style="?android:attr/progressBarStyleHorizontal"
-                      android:layout_width="220dp" android:layout_height="4dp" android:layout_marginTop="24dp"
-                      android:indeterminate="true" android:indeterminateTint="#A855F7" />
+                  <ImageView android:layout_width="140dp" android:layout_height="140dp" android:src="@drawable/ic_pasastream_logo" />
+                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                      android:text="PASA TV" android:textColor="#D4AF37" android:textSize="36sp" android:textStyle="bold" android:letterSpacing="0.1" />
               </LinearLayout>
           </FrameLayout>
           EOF
@@ -379,141 +252,43 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent" android:layout_height="match_parent"
-              android:background="#061017" android:fillViewport="true">
+              android:background="#0D0D0D" android:fillViewport="true">
               <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                   android:gravity="center_horizontal" android:orientation="vertical"
-                  android:paddingHorizontal="28dp" android:paddingVertical="20dp">
+                  android:paddingHorizontal="40dp" android:paddingVertical="60dp">
 
-                  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                      android:gravity="end|center_vertical" android:orientation="horizontal">
-                      <Button android:id="@+id/btnModeMac" android:layout_width="wrap_content" android:layout_height="34dp"
-                          android:layout_marginEnd="6dp" android:background="@drawable/bg_card_dark" android:focusable="true"
-                          android:paddingHorizontal="10dp" android:text="MAC" android:textColor="#C084FC" android:textSize="11sp" android:textStyle="bold" />
-                      <Button android:id="@+id/btnModeXtream" android:layout_width="wrap_content" android:layout_height="34dp"
-                          android:layout_marginEnd="6dp" android:background="@drawable/bg_card_dark" android:focusable="true"
-                          android:paddingHorizontal="10dp" android:text="XTREAM" android:textColor="#38BDF8" android:textSize="11sp" android:textStyle="bold" />
-                      <Button android:id="@+id/btnModeM3u" android:layout_width="wrap_content" android:layout_height="34dp"
-                          android:layout_marginEnd="10dp" android:background="@drawable/bg_card_dark" android:focusable="true"
-                          android:paddingHorizontal="10dp" android:text="M3U" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
-                      <Button android:id="@+id/btnLangTr" android:layout_width="40dp" android:layout_height="34dp"
-                          android:layout_marginEnd="4dp" android:background="@drawable/bg_card_dark" android:focusable="true"
-                          android:text="TR" android:textColor="#FFFFFF" android:textSize="11sp" />
-                      <Button android:id="@+id/btnLangDe" android:layout_width="40dp" android:layout_height="34dp"
-                          android:layout_marginEnd="4dp" android:background="@drawable/bg_card_dark" android:focusable="true"
-                          android:text="DE" android:textColor="#FFFFFF" android:textSize="11sp" />
-                      <Button android:id="@+id/btnLangEn" android:layout_width="40dp" android:layout_height="34dp"
-                          android:background="@drawable/bg_card_dark" android:focusable="true"
-                          android:text="EN" android:textColor="#FFFFFF" android:textSize="11sp" />
-                  </LinearLayout>
+                  <ImageView android:layout_width="120dp" android:layout_height="120dp" android:src="@drawable/ic_pasastream_logo" />
+                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp"
+                      android:text="PASA TV" android:textColor="#D4AF37" android:textSize="32sp" android:textStyle="bold" />
+                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="40dp"
+                      android:text="Lütfen hesap bilgilerinizi girin" android:textColor="#AAAAAA" android:textSize="14sp" />
 
-                  <ImageView android:id="@+id/ivLoginLogo"
-                      android:layout_width="84dp" android:layout_height="84dp" android:layout_marginTop="4dp"
-                      android:src="@drawable/ic_pasastream_logo" />
+                  <EditText android:id="@+id/etXtreamServer"
+                      android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginBottom="16dp"
+                      android:background="@drawable/btn_action_dark" android:hint="Sunucu URL (Örn: http://conimonitv.xyz:8080)"
+                      android:textColor="#FFFFFF" android:textColorHint="#777777" android:paddingHorizontal="20dp" android:inputType="textUri" />
 
-                  <TextView android:id="@+id/tvLoginTitle"
-                      android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
-                      android:text="Pasastreamtv" android:textColor="#FFFFFF" android:textSize="26sp" android:textStyle="bold" />
+                  <EditText android:id="@+id/etXtreamUser"
+                      android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginBottom="16dp"
+                      android:background="@drawable/btn_action_dark" android:hint="Kullanıcı Adı"
+                      android:textColor="#FFFFFF" android:textColorHint="#777777" android:paddingHorizontal="20dp" android:inputType="text" />
 
-                  <TextView android:id="@+id/tvLoginSubtitle"
-                      android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"
-                      android:text="Hesap bilgilerinizi girin" android:textColor="#94A3B8" android:textSize="12sp" />
-
-                  <LinearLayout android:id="@+id/panelXtream"
-                      android:layout_width="match_parent" android:layout_height="wrap_content"
-                      android:layout_marginTop="16dp" android:orientation="vertical">
-
-                      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                          android:layout_marginBottom="4dp" android:text="Sunucu URL (Xtream Codes)"
-                          android:textColor="#38BDF8" android:textSize="11sp" android:textStyle="bold" />
-
-                      <EditText android:id="@+id/etXtreamServer"
-                          android:layout_width="match_parent" android:layout_height="52dp"
-                          android:background="@drawable/bg_login_field_active" android:focusable="true"
-                          android:focusableInTouchMode="true" android:hint="http://sunucunuz.com:8080"
-                          android:inputType="textUri" android:paddingHorizontal="14dp"
-                          android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="13sp" />
-
-                      <FrameLayout android:layout_width="match_parent" android:layout_height="62dp">
-                          <LinearLayout android:id="@+id/boxUsernameField"
-                              android:layout_width="match_parent" android:layout_height="52dp" android:layout_gravity="bottom"
-                              android:background="@drawable/bg_login_field_active" android:gravity="center_vertical"
-                              android:orientation="horizontal" android:paddingHorizontal="14dp">
-                              <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                  android:layout_marginEnd="10dp" android:text="👤" android:textSize="16sp" />
-                              <EditText android:id="@+id/etXtreamUser"
-                                  android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
-                                  android:background="@android:color/transparent" android:focusable="true"
-                                  android:focusableInTouchMode="true" android:hint="Kullanıcı Adı" android:inputType="text"
-                                  android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="14sp" />
-                          </LinearLayout>
-                          <TextView android:id="@+id/tvFloatingUserLabel"
-                              android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="14dp"
-                              android:background="#061017" android:paddingHorizontal="6dp" android:text="Kullanıcı Adı"
-                              android:textColor="#38BDF8" android:textSize="11sp" android:textStyle="bold" />
-                      </FrameLayout>
-
-                      <LinearLayout android:id="@+id/boxPasswordField"
-                          android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="12dp"
-                          android:background="@drawable/bg_login_field_idle" android:gravity="center_vertical"
-                          android:orientation="horizontal" android:paddingHorizontal="14dp">
-                          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                              android:layout_marginEnd="10dp" android:text="🔒" android:textSize="15sp" />
-                          <EditText android:id="@+id/etXtreamPass"
-                              android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
-                              android:background="@android:color/transparent" android:focusable="true"
-                              android:focusableInTouchMode="true" android:hint="Şifre" android:inputType="textPassword"
-                              android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="14sp" />
-                          <TextView android:id="@+id/btnTogglePasswordVisibility"
-                              android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/bg_card_dark"
-                              android:clickable="true" android:focusable="true" android:gravity="center"
-                              android:text="👁" android:textSize="14sp" />
-                      </LinearLayout>
-                  </LinearLayout>
-
-                  <LinearLayout android:id="@+id/panelMac"
-                      android:layout_width="match_parent" android:layout_height="wrap_content"
-                      android:layout_marginTop="16dp" android:orientation="vertical" android:visibility="gone">
-                      <TextView android:id="@+id/tvMacAssignedLabel"
-                          android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp"
-                          android:text="Cihaza Atanan MAC Kodu" android:textColor="#38BDF8" android:textSize="12sp" android:textStyle="bold" />
-                      <EditText android:id="@+id/etMacAddress"
-                          android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_login_field_active"
-                          android:focusable="true" android:focusableInTouchMode="true" android:hint="00:1A:79:XX:XX:XX"
-                          android:inputType="textCapCharacters" android:paddingHorizontal="14dp"
-                          android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="15sp" android:textStyle="bold" />
-                  </LinearLayout>
-
-                  <LinearLayout android:id="@+id/panelM3u"
-                      android:layout_width="match_parent" android:layout_height="wrap_content"
-                      android:layout_marginTop="16dp" android:orientation="vertical" android:visibility="gone">
-                      <EditText android:id="@+id/etM3uUrl"
-                          android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_login_field_active"
-                          android:focusable="true" android:focusableInTouchMode="true" android:hint="M3U / M3U8 Playlist URL"
-                          android:inputType="textUri" android:paddingHorizontal="14dp"
-                          android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="14sp" />
-                  </LinearLayout>
-
-                  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                      android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal">
-                      <CheckBox android:id="@+id/cbRememberMe"
-                          android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                          android:buttonTint="#38BDF8" android:checked="true" android:focusable="true"
-                          android:text="Beni hatırla" android:textColor="#E2E8F0" android:textSize="13sp" />
-                      <Button android:id="@+id/btnBackMain"
-                          android:layout_width="wrap_content" android:layout_height="34dp" android:background="@drawable/bg_card_dark"
-                          android:focusable="true" android:paddingHorizontal="12dp" android:text="Ana Menü"
-                          android:textColor="#C084FC" android:textSize="11sp" android:textStyle="bold" />
-                  </LinearLayout>
+                  <EditText android:id="@+id/etXtreamPass"
+                      android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginBottom="24dp"
+                      android:background="@drawable/btn_action_dark" android:hint="Şifre"
+                      android:textColor="#FFFFFF" android:textColorHint="#777777" android:paddingHorizontal="20dp" android:inputType="textPassword" />
 
                   <Button android:id="@+id/btnSaveLogin"
-                      android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="14dp"
-                      android:background="@drawable/bg_login_submit_btn" android:focusable="true"
-                      android:text="Giriş Yap" android:textColor="#061017" android:textSize="15sp" android:textStyle="bold" />
+                      android:layout_width="match_parent" android:layout_height="55dp"
+                      android:background="@drawable/btn_action_gold" android:text="GİRİŞ YAP"
+                      android:textColor="#000000" android:textSize="16sp" android:textStyle="bold" />
 
                   <TextView android:id="@+id/tvLoginStatus"
-                      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
-                      android:gravity="center" android:text="Pasastreamtv • Hesap bilgileri hazır"
-                      android:textColor="#94A3B8" android:textSize="12sp" />
+                      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
+                      android:gravity="center" android:textColor="#FF5555" android:textSize="13sp" />
+
+                  <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:layout_marginTop="20dp" android:visibility="gone" android:indeterminateTint="#D4AF37" />
               </LinearLayout>
           </ScrollView>
           EOF
@@ -521,274 +296,168 @@ jobs:
           cat << 'EOF' > app/src/main/res/layout/activity_main.xml
           <?xml version="1.0" encoding="utf-8"?>
           <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:id="@+id/rootMainLayout"
               android:layout_width="match_parent" android:layout_height="match_parent"
-              android:background="@drawable/bg_pasastream_screen" android:orientation="horizontal">
+              android:background="#0D0D0D" android:orientation="horizontal">
 
-              <ScrollView android:id="@+id/sidebarScrollView"
-                  android:layout_width="176dp" android:layout_height="match_parent"
-                  android:background="@drawable/bg_sidebar_panel" android:fillViewport="true">
-                  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                      android:gravity="center_horizontal" android:orientation="vertical" android:padding="10dp">
-                      <LinearLayout android:id="@+id/brandHeaderBox"
-                          android:layout_width="match_parent" android:layout_height="68dp" android:layout_marginBottom="10dp"
-                          android:background="@drawable/bg_hero_card" android:gravity="center"
-                          android:orientation="horizontal" android:padding="6dp">
-                          <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_pasastream_logo" />
-                          <TextView android:id="@+id/tvBrandSidebarTitle"
-                              android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"
-                              android:text="Pasastreamtv" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
-                      </LinearLayout>
-                      <Button android:id="@+id/navHome" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_nav_item" android:focusable="true" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="🏠  Ana Sayfa" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
-                      <Button android:id="@+id/navLiveTv" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_nav_item" android:focusable="true" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="📺  Canlı TV" android:textColor="#E2E8F0" android:textSize="12sp" />
-                      <Button android:id="@+id/navMovies" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_nav_item" android:focusable="true" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="🎬  Filmler" android:textColor="#E2E8F0" android:textSize="12sp" />
-                      <Button android:id="@+id/navSeries" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_nav_item" android:focusable="true" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="🎞  Diziler" android:textColor="#E2E8F0" android:textSize="12sp" />
-                      <Button android:id="@+id/navSettings" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_nav_item" android:focusable="true" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="⚙  Ayarlar" android:textColor="#E2E8F0" android:textSize="12sp" />
-                      <Button android:id="@+id/navHelp" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_nav_item" android:focusable="true" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="💬  İletişim ve Yardım" android:textColor="#E2E8F0" android:textSize="11sp" />
-                      <Button android:id="@+id/navThemes" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_nav_item" android:focusable="true" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="🎨  Temalar" android:textColor="#E2E8F0" android:textSize="12sp" />
-                      <Button android:id="@+id/navRefresh" android:layout_width="match_parent" android:layout_height="44dp" android:background="@drawable/bg_nav_item" android:focusable="true" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="🔄  Yayını Yenile" android:textColor="#C084FC" android:textSize="12sp" android:textStyle="bold" />
-                  </LinearLayout>
-              </ScrollView>
+              <!-- Sol Menü -->
+              <LinearLayout android:layout_width="240dp" android:layout_height="match_parent"
+                  android:background="@drawable/bg_sidebar" android:orientation="vertical" android:padding="16dp">
+                  
+                  <ImageView android:layout_width="90dp" android:layout_height="90dp" android:layout_gravity="center_horizontal"
+                      android:layout_marginBottom="30dp" android:layout_marginTop="10dp" android:src="@drawable/ic_pasastream_logo" />
 
-              <FrameLayout android:id="@+id/mainContentContainer"
-                  android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:padding="14dp">
+                  <Button android:id="@+id/navHome" style="@style/NavButton" android:text="🏠  Ana Sayfa" />
+                  <Button android:id="@+id/navLive" style="@style/NavButton" android:text="📺  Canlı TV" />
+                  <Button android:id="@+id/navMovies" style="@style/NavButton" android:text="🎬  Filmler" />
+                  <Button android:id="@+id/navSeries" style="@style/NavButton" android:text="🎞  Diziler" />
+                  <Button android:id="@+id/navSettings" style="@style/NavButton" android:text="⚙  Ayarlar" />
+                  <Button android:id="@+id/navHelp" style="@style/NavButton" android:text="💬  İletişim ve Yardım" />
+                  <Button android:id="@+id/navThemes" style="@style/NavButton" android:text="🎨  Temalar" />
+                  <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+                  <Button android:id="@+id/navRefresh" style="@style/NavButton" android:text="🔄  Yayını Yenile" android:textColor="#D4AF37" />
+              </LinearLayout>
 
-                  <LinearLayout android:id="@+id/layoutExclusiveErrorScreen"
-                      android:layout_width="match_parent" android:layout_height="match_parent"
-                      android:background="@drawable/bg_alert_banner" android:gravity="center"
-                      android:orientation="vertical" android:padding="28dp" android:visibility="gone">
-                      <TextView android:id="@+id/tvExclusiveErrorTitle"
-                          android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center"
-                          android:text="SUNUCU YANIT VERMEDİ VEYA BİLGİLER HATALI"
-                          android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
-                      <TextView android:id="@+id/tvAccountAlertBanner"
-                          android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
-                          android:gravity="center" android:text="Sunucuya bağlanılamadı veya kullanıcı adı/şifre hatalı."
-                          android:textColor="#FECACA" android:textSize="14sp" />
-                      <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
-                          android:layout_marginTop="22dp" android:orientation="horizontal">
-                          <Button android:id="@+id/btnErrorGoLogin" android:layout_width="wrap_content" android:layout_height="44dp"
-                              android:layout_marginEnd="12dp" android:background="@drawable/bg_login_submit_btn" android:focusable="true"
-                              android:paddingHorizontal="20dp" android:text="Giriş Bilgilerini Düzenle" android:textColor="#061017" android:textSize="13sp" android:textStyle="bold" />
-                          <Button android:id="@+id/btnErrorRetry" android:layout_width="wrap_content" android:layout_height="44dp"
-                              android:background="@drawable/bg_card_dark" android:focusable="true" android:paddingHorizontal="20dp"
-                              android:text="Tekrar Dene" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
-                      </LinearLayout>
-                  </LinearLayout>
+              <!-- Sağ İçerik Alanı -->
+              <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
 
-                  <FrameLayout android:id="@+id/viewHomeShowcase"
-                      android:layout_width="match_parent" android:layout_height="match_parent"
-                      android:background="@drawable/bg_hero_card" android:padding="16dp">
-                      <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
-                          android:layout_gravity="top|end" android:gravity="end" android:orientation="vertical">
-                          <Button android:id="@+id/btnHomeAccountBadge" android:layout_width="wrap_content" android:layout_height="34dp"
-                              android:background="@drawable/bg_card_dark" android:focusable="true" android:paddingHorizontal="12dp"
-                              android:text="Hesap" android:textColor="#38BDF8" android:textSize="11sp" android:textStyle="bold" />
+                  <!-- ANA SAYFA (SLAYT) -->
+                  <FrameLayout android:id="@+id/viewHome" android:layout_width="match_parent" android:layout_height="match_parent">
+                      
+                      <!-- Arkaplan Görseli -->
+                      <ImageView android:id="@+id/ivHeroImage" android:layout_width="match_parent" android:layout_height="match_parent"
+                          android:scaleType="centerCrop" android:src="@drawable/ic_pasastream_logo" />
+
+                      <!-- Karartma (Gradient) -->
+                      <View android:layout_width="match_parent" android:layout_height="match_parent"
+                          android:background="@drawable/bg_gradient_bottom" />
+
+                      <!-- İçerik Bilgileri -->
+                      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                          android:layout_gravity="bottom" android:orientation="vertical" android:padding="40dp">
+
                           <TextView android:id="@+id/tvHeroTag" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                              android:layout_marginTop="8dp" android:text="Son Eklenenler" android:textColor="#E2E8F0"
-                              android:textSize="14sp" android:textStyle="bold" />
-                      </LinearLayout>
-                      <LinearLayout android:id="@+id/cardHeroInfoOverlay"
-                          android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:layout_gravity="bottom" android:background="@drawable/bg_glass_overlay"
-                          android:orientation="vertical" android:padding="14dp">
+                              android:text="Son Eklenenler • YENİ" android:textColor="#D4AF37" android:textSize="14sp" android:textStyle="bold" />
+
                           <TextView android:id="@+id/tvHeroTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-                              android:text="Yükleniyor..." android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
+                              android:layout_marginTop="8dp" android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold" />
+
                           <TextView android:id="@+id/tvHeroMeta" android:layout_width="match_parent" android:layout_height="wrap_content"
-                              android:layout_marginTop="2dp" android:text="" android:textColor="#38BDF8" android:textSize="12sp" android:textStyle="bold" />
+                              android:layout_marginTop="8dp" android:textColor="#D4AF37" android:textSize="14sp" android:textStyle="bold" />
+
                           <TextView android:id="@+id/tvHeroDesc" android:layout_width="match_parent" android:layout_height="wrap_content"
-                              android:layout_marginTop="4dp" android:maxLines="2" android:text="" android:textColor="#CBD5E1" android:textSize="12sp" />
+                              android:layout_marginTop="8dp" android:maxLines="2" android:ellipsize="end"
+                              android:textColor="#CCCCCC" android:textSize="14sp" />
+
                           <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                              android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
-                              <Button android:id="@+id/btnHeroPlay" android:layout_width="wrap_content" android:layout_height="38dp"
-                                  android:layout_marginEnd="8dp" android:background="@drawable/bg_login_submit_btn" android:focusable="true"
-                                  android:paddingHorizontal="14dp" android:text="İzle" android:textColor="#061017" android:textSize="12sp" android:textStyle="bold" />
-                              <Button android:id="@+id/btnSlidePrev" android:layout_width="40dp" android:layout_height="38dp"
-                                  android:layout_marginEnd="6dp" android:background="@drawable/bg_card_dark" android:focusable="true"
-                                  android:text="◀" android:textColor="#FFFFFF" />
-                              <TextView android:id="@+id/tvSlideCounter" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                  android:layout_marginEnd="6dp" android:text="1 / 1" android:textColor="#E2E8F0" android:textSize="12sp" android:textStyle="bold" />
-                              <Button android:id="@+id/btnSlideNext" android:layout_width="40dp" android:layout_height="38dp"
-                                  android:background="@drawable/bg_card_dark" android:focusable="true" android:text="▶" android:textColor="#FFFFFF" />
+                              android:layout_marginTop="20dp" android:orientation="horizontal" android:gravity="center_vertical">
+
+                              <Button android:id="@+id/btnHeroPlay" android:layout_width="wrap_content" android:layout_height="45dp"
+                                  android:background="@drawable/btn_action_gold" android:text="Ayrıntılar" android:textColor="#000000" android:textStyle="bold" android:paddingHorizontal="20dp" />
+                              
+                              <Button android:layout_width="wrap_content" android:layout_height="45dp" android:layout_marginStart="12dp"
+                                  android:background="@drawable/btn_action_dark" android:text="Ara" android:textColor="#FFFFFF" android:paddingHorizontal="20dp" />
+
+                              <Button android:layout_width="wrap_content" android:layout_height="45dp" android:layout_marginStart="12dp"
+                                  android:background="@drawable/btn_action_dark" android:text="İzleme geçmişi" android:textColor="#FFFFFF" android:paddingHorizontal="20dp" />
+
+                              <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+                              <Button android:id="@+id/btnPrev" android:layout_width="45dp" android:layout_height="45dp"
+                                  android:background="@drawable/btn_action_dark" android:text="◀" android:textColor="#FFFFFF" />
+                              <TextView android:id="@+id/tvCounter" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                  android:layout_marginHorizontal="16dp" android:text="1 / 10" android:textColor="#FFFFFF" android:textSize="14sp" />
+                              <Button android:id="@+id/btnNext" android:layout_width="45dp" android:layout_height="45dp"
+                                  android:background="@drawable/btn_action_dark" android:text="▶" android:textColor="#FFFFFF" />
                           </LinearLayout>
                       </LinearLayout>
                   </FrameLayout>
 
-                  <LinearLayout android:id="@+id/viewLiveTv"
-                      android:layout_width="match_parent" android:layout_height="match_parent"
-                      android:orientation="vertical" android:visibility="gone">
-                      <TextView android:id="@+id/tvLiveSectionHeading" android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:text="Canlı TV" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" />
-                      <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
-                          android:layout_marginTop="10dp" android:layout_weight="1"
-                          android:background="@drawable/bg_card_dark" android:padding="8dp">
-                          <LinearLayout android:id="@+id/liveChannelColumn"
-                              android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
-                      </ScrollView>
-                      <Button android:id="@+id/btnLiveAddFav" android:layout_width="match_parent" android:layout_height="36dp"
-                          android:layout_marginTop="6dp" android:background="@drawable/bg_card_dark" android:focusable="true"
-                          android:text="Favorilere ekle" android:textColor="#C084FC" android:textSize="11sp" />
-                  </LinearLayout>
-
-                  <LinearLayout android:id="@+id/viewVodGrid"
-                      android:layout_width="match_parent" android:layout_height="match_parent"
-                      android:orientation="vertical" android:visibility="gone">
-                      <TextView android:id="@+id/tvVodGridHeading" android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:text="Filmler" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" />
-                      <LinearLayout android:id="@+id/layoutVodSearchBar"
-                          android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:layout_marginTop="8dp" android:background="@drawable/bg_glass_overlay"
-                          android:gravity="center_vertical" android:orientation="horizontal" android:padding="6dp" android:visibility="gone">
-                          <EditText android:id="@+id/etVodSearchInput" android:layout_width="0dp" android:layout_height="38dp"
-                              android:layout_marginEnd="8dp" android:layout_weight="1" android:background="@drawable/bg_login_field_active"
-                              android:focusable="true" android:focusableInTouchMode="true" android:hint="Ara..."
-                              android:inputType="text" android:paddingHorizontal="12dp" android:textColor="#FFFFFF"
-                              android:textColorHint="#64748B" android:textSize="12sp" />
-                          <Button android:id="@+id/btnVodSearchClear" android:layout_width="wrap_content" android:layout_height="38dp"
-                              android:background="@drawable/bg_card_dark" android:focusable="true" android:paddingHorizontal="12dp"
-                              android:text="Temizle" android:textColor="#C084FC" android:textSize="11sp" android:textStyle="bold" />
-                      </LinearLayout>
-                      <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
-                          android:layout_marginTop="10dp" android:layout_weight="1"
-                          android:background="@drawable/bg_card_dark" android:padding="8dp">
-                          <LinearLayout android:id="@+id/vodPosterGrid"
-                              android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                  <!-- CANLI TV -->
+                  <LinearLayout android:id="@+id/viewLive" android:layout_width="match_parent" android:layout_height="match_parent"
+                      android:orientation="vertical" android:padding="20dp" android:visibility="gone">
+                      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                          android:text="Canlı TV Kanalları" android:textColor="#FFFFFF" android:textSize="24sp" android:layout_marginBottom="16dp" />
+                      <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+                          <LinearLayout android:id="@+id/listLive" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                       </ScrollView>
                   </LinearLayout>
 
-                  <ScrollView android:id="@+id/viewSettingsPanel"
-                      android:layout_width="match_parent" android:layout_height="match_parent"
-                      android:background="@drawable/bg_pasastream_screen" android:padding="10dp" android:visibility="gone">
-                      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-                          <TextView android:id="@+id/tvSettingsHeaderStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
-                              android:layout_marginBottom="8dp" android:background="@drawable/bg_glass_overlay" android:padding="10dp"
-                              android:text="Ayarlar" android:textColor="#38BDF8" android:textSize="12sp" android:textStyle="bold" />
-                          <LinearLayout android:id="@+id/settingsListContainer"
-                              android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
-                      </LinearLayout>
-                  </ScrollView>
-
-                  <LinearLayout android:id="@+id/viewHelpPanel"
-                      android:layout_width="match_parent" android:layout_height="match_parent"
-                      android:background="@drawable/bg_card_dark" android:gravity="center"
-                      android:orientation="vertical" android:padding="16dp" android:visibility="gone">
-                      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="14dp"
-                          android:text="İletişim ve Yardım" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" />
-                      <TextView android:id="@+id/tvHelpMacCode" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                          android:text="00:1A:79:..." android:textColor="#38BDF8" android:textSize="13sp" />
+                  <!-- FİLMLER / DİZİLER -->
+                  <LinearLayout android:id="@+id/viewVod" android:layout_width="match_parent" android:layout_height="match_parent"
+                      android:orientation="vertical" android:padding="20dp" android:visibility="gone">
+                      <TextView android:id="@+id/tvVodTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                          android:text="Filmler" android:textColor="#FFFFFF" android:textSize="24sp" android:layout_marginBottom="16dp" />
+                      <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+                          <LinearLayout android:id="@+id/listVod" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                      </ScrollView>
                   </LinearLayout>
 
-                  <LinearLayout android:id="@+id/viewThemesPanel"
-                      android:layout_width="match_parent" android:layout_height="match_parent"
-                      android:background="@drawable/bg_card_dark" android:orientation="vertical" android:padding="16dp" android:visibility="gone">
-                      <TextView android:id="@+id/tvThemeHeader" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                          android:layout_marginBottom="12dp" android:text="Temalar" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" />
-                      <LinearLayout android:id="@+id/themeButtonsGrid"
-                          android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
-                  </LinearLayout>
+                  <!-- DİĞER SEKMELER (Basit Placeholder) -->
+                  <TextView android:id="@+id/viewPlaceholder" android:layout_width="match_parent" android:layout_height="match_parent"
+                      android:gravity="center" android:textColor="#FFFFFF" android:textSize="18sp" android:visibility="gone" />
 
-                  <TextView android:id="@+id/tvRefreshToastBanner"
-                      android:layout_width="wrap_content" android:layout_height="wrap_content"
-                      android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="14dp"
-                      android:background="@drawable/bg_glass_overlay" android:paddingHorizontal="20dp" android:paddingVertical="10dp"
-                      android:text="Yenileniyor..." android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:visibility="gone" />
               </FrameLayout>
           </LinearLayout>
           EOF
 
+          cat << 'EOF' > app/src/main/res/values/styles_nav.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="NavButton">
+                  <item name="android:layout_width">match_parent</item>
+                  <item name="android:layout_height">50dp</item>
+                  <item name="android:layout_marginBottom">4dp</item>
+                  <item name="android:background">@drawable/bg_nav_item</item>
+                  <item name="android:gravity">start|center_vertical</item>
+                  <item name="android:paddingStart">16dp</item>
+                  <item name="android:textColor">#DDDDDD</item>
+                  <item name="android:textSize">14sp</item>
+                  <item name="android:textAllCaps">false</item>
+                  <item name="android:stateListAnimator">@null</item>
+              </style>
+          </resources>
+          EOF
+
           cat << 'EOF' > app/src/main/res/layout/activity_player.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent" android:layout_height="match_parent"
-              android:background="#000000" android:gravity="center" android:orientation="vertical">
+          <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent" android:layout_height="match_parent" android:background="#000000">
               <TextView android:id="@+id/tvPlayerTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:padding="14dp" android:text="Pasastreamtv Oynatıcı" android:textColor="#FFFFFF"
-                  android:textSize="16sp" android:textStyle="bold" android:gravity="center" />
-              <TextView android:id="@+id/tvPlayerInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:padding="10dp" android:gravity="center" android:text="Yayın hazırlanıyor..."
-                  android:textColor="#38BDF8" android:textSize="13sp" />
-              <Button android:id="@+id/btnPlayerClose" android:layout_width="wrap_content" android:layout_height="44dp"
-                  android:layout_marginTop="16dp" android:background="@drawable/bg_card_dark" android:paddingHorizontal="20dp"
-                  android:text="Kapat" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
-          </LinearLayout>
+                  android:layout_gravity="top" android:padding="20dp" android:textColor="#FFFFFF" android:textSize="16sp" />
+              <TextView android:id="@+id/tvPlayerUrl" android:layout_width="match_parent" android:layout_height="wrap_content"
+                  android:layout_gravity="center" android:gravity="center" android:textColor="#AAAAAA" android:textSize="12sp" />
+              <Button android:id="@+id/btnPlayerClose" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                  android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="40dp"
+                  android:text="Kapat" android:background="@drawable/btn_action_gold" android:textColor="#000000" android:paddingHorizontal="30dp" />
+          </FrameLayout>
           EOF
 
           cat << 'EOF' > app/src/main/java/com/pasastream/player/SplashActivity.kt
           package com.pasastream.player
 
-          import android.animation.AnimatorSet
-          import android.animation.ObjectAnimator
           import android.content.Intent
           import android.os.Bundle
           import android.os.Handler
           import android.os.Looper
-          import android.view.View
-          import android.view.animation.OvershootInterpolator
           import androidx.fragment.app.FragmentActivity
           import com.pasastream.player.databinding.ActivitySplashBinding
 
           class SplashActivity : FragmentActivity() {
-
-              private lateinit var binding: ActivitySplashBinding
-              private val handler = Handler(Looper.getMainLooper())
-              private val navigateRunnable = Runnable {
-                  startActivity(Intent(this, MainActivity::class.java))
-                  finish()
-              }
-
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
-                  binding = ActivitySplashBinding.inflate(layoutInflater)
+                  val binding = ActivitySplashBinding.inflate(layoutInflater)
                   setContentView(binding.root)
 
-                  DeviceMacProvisioner.ensureServerAssignedMac(this)
-
-                  val target: View = binding.layoutSplashCenter
-                  val fadeIn = ObjectAnimator.ofFloat(target, View.ALPHA, 0f, 1f).apply { duration = 550L }
-                  val scaleX = ObjectAnimator.ofFloat(target, View.SCALE_X, 0.88f, 1.03f, 1.0f).apply {
-                      duration = 700L; interpolator = OvershootInterpolator(1.2f)
-                  }
-                  val scaleY = ObjectAnimator.ofFloat(target, View.SCALE_Y, 0.88f, 1.03f, 1.0f).apply {
-                      duration = 700L; interpolator = OvershootInterpolator(1.2f)
-                  }
-                  AnimatorSet().apply { playTogether(fadeIn, scaleX, scaleY); start() }
-
-                  handler.postDelayed(navigateRunnable, 1200L)
-              }
-
-              override fun onDestroy() {
-                  handler.removeCallbacks(navigateRunnable)
-                  super.onDestroy()
-              }
-          }
-          EOF
-
-          cat << 'EOF' > app/src/main/java/com/pasastream/player/DeviceMacProvisioner.kt
-          package com.pasastream.player
-
-          import android.content.Context
-          import android.provider.Settings
-          import java.security.MessageDigest
-
-          object DeviceMacProvisioner {
-
-              private const val KEY_DEVICE_MAC = "assigned_device_mac"
-
-              fun getOrCreateLocalMac(context: Context): String {
-                  val prefs = context.getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val existing = prefs.getString(KEY_DEVICE_MAC, null)
-                  if (!existing.isNullOrBlank()) return existing.uppercase()
-                  val androidId = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
-                      ?: "${context.packageName}:${System.currentTimeMillis()}"
-                  val digest = MessageDigest.getInstance("SHA-256").digest(androidId.toByteArray(Charsets.UTF_8))
-                  val mac = "00:1A:79:${String.format("%02X", digest[0])}:${String.format("%02X", digest[1])}:${String.format("%02X", digest[2])}"
-                  prefs.edit().putString(KEY_DEVICE_MAC, mac).apply()
-                  return mac
-              }
-
-              fun ensureServerAssignedMac(context: Context, onReady: ((String) -> Unit)? = null) {
-                  val mac = getOrCreateLocalMac(context)
-                  onReady?.invoke(mac)
+                  Handler(Looper.getMainLooper()).postDelayed({
+                      val prefs = getSharedPreferences("pasastream_prefs", MODE_PRIVATE)
+                      val isLoggedIn = prefs.getBoolean("is_logged_in", false)
+                      if (isLoggedIn) {
+                          startActivity(Intent(this, MainActivity::class.java))
+                      } else {
+                          startActivity(Intent(this, LoginActivity::class.java))
+                      }
+                      finish()
+                  }, 1500L)
               }
           }
           EOF
@@ -799,16 +468,17 @@ jobs:
           import android.content.Context
           import android.content.Intent
           import android.os.Bundle
-          import android.text.InputType
           import android.view.View
           import androidx.fragment.app.FragmentActivity
           import com.pasastream.player.databinding.ActivityLoginBinding
+          import org.json.JSONObject
+          import java.net.HttpURLConnection
+          import java.net.URL
+          import java.net.URLEncoder
+          import kotlin.concurrent.thread
 
           class LoginActivity : FragmentActivity() {
-
               private lateinit var binding: ActivityLoginBinding
-              private var currentMode = "XTREAM"
-              private var passwordVisible = false
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
@@ -816,129 +486,62 @@ jobs:
                   setContentView(binding.root)
 
                   val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  currentMode = prefs.getString("login_mode", "XTREAM") ?: "XTREAM"
-                  binding.cbRememberMe.isChecked = prefs.getBoolean("remember_login", true)
-
-                  val assignedMac = DeviceMacProvisioner.getOrCreateLocalMac(this)
-                  binding.etMacAddress.setText(prefs.getString("mac_address", assignedMac) ?: assignedMac)
-                  binding.etXtreamServer.setText(prefs.getString("xtream_server", "") ?: "")
-
-                  if (binding.cbRememberMe.isChecked) {
-                      binding.etXtreamUser.setText(prefs.getString("xtream_user", ""))
-                      binding.etXtreamPass.setText(prefs.getString("xtream_pass", ""))
-                      binding.etM3uUrl.setText(prefs.getString("m3u_url", ""))
-                  }
-
-                  switchMode(currentMode)
-                  updateLangTexts(prefs.getString("lang", "TR") ?: "TR")
-
-                  binding.etXtreamUser.setOnFocusChangeListener { _, hasFocus ->
-                      binding.boxUsernameField.setBackgroundResource(if (hasFocus) R.drawable.bg_login_field_active else R.drawable.bg_login_field_idle)
-                  }
-                  binding.etXtreamPass.setOnFocusChangeListener { _, hasFocus ->
-                      binding.boxPasswordField.setBackgroundResource(if (hasFocus) R.drawable.bg_login_field_active else R.drawable.bg_login_field_idle)
-                  }
-
-                  binding.btnTogglePasswordVisibility.setOnClickListener {
-                      passwordVisible = !passwordVisible
-                      binding.etXtreamPass.inputType = if (passwordVisible)
-                          InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                      else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-                      binding.btnTogglePasswordVisibility.text = if (passwordVisible) "🙈" else "👁"
-                      binding.etXtreamPass.setSelection(binding.etXtreamPass.text.length)
-                  }
-
-                  binding.btnModeMac.setOnClickListener { switchMode("MAC") }
-                  binding.btnModeXtream.setOnClickListener { switchMode("XTREAM") }
-                  binding.btnModeM3u.setOnClickListener { switchMode("M3U") }
-
-                  binding.btnLangTr.setOnClickListener { prefs.edit().putString("lang", "TR").apply(); updateLangTexts("TR") }
-                  binding.btnLangDe.setOnClickListener { prefs.edit().putString("lang", "DE").apply(); updateLangTexts("DE") }
-                  binding.btnLangEn.setOnClickListener { prefs.edit().putString("lang", "EN").apply(); updateLangTexts("EN") }
+                  binding.etXtreamServer.setText(prefs.getString("xtream_server", ""))
+                  binding.etXtreamUser.setText(prefs.getString("xtream_user", ""))
+                  binding.etXtreamPass.setText(prefs.getString("xtream_pass", ""))
 
                   binding.btnSaveLogin.setOnClickListener {
-                      val serverRaw = binding.etXtreamServer.text.toString().trim().trimEnd('/')
-                      val macAddr = binding.etMacAddress.text.toString().trim().uppercase().ifEmpty { assignedMac }
-                      val xUser = binding.etXtreamUser.text.toString().trim()
-                      val xPass = binding.etXtreamPass.text.toString().trim()
-                      val m3uUrl = binding.etM3uUrl.text.toString().trim()
-                      val keepSaved = binding.cbRememberMe.isChecked
+                      val server = binding.etXtreamServer.text.toString().trim().trimEnd('/')
+                      val user = binding.etXtreamUser.text.toString().trim()
+                      val pass = binding.etXtreamPass.text.toString().trim()
 
-                      if (currentMode == "XTREAM" && serverRaw.isEmpty()) {
-                          binding.tvLoginStatus.text = "Sunucu adresi boş olamaz. Örn: http://conimonitv.xyz:8080"
-                          return@setOnClickListener
-                      }
-                      if (currentMode == "XTREAM" && (xUser.isEmpty() || xPass.isEmpty())) {
-                          binding.tvLoginStatus.text = "Kullanıcı adı ve şifre boş olamaz."
+                      if (server.isEmpty() || user.isEmpty() || pass.isEmpty()) {
+                          binding.tvLoginStatus.text = "Lütfen tüm alanları doldurun."
                           return@setOnClickListener
                       }
 
-                      prefs.edit()
-                          .putString("login_mode", currentMode)
-                          .putBoolean("remember_login", keepSaved)
-                          .putString("xtream_server", serverRaw)
-                          .putString("assigned_device_mac", macAddr)
-                          .putString("mac_address", macAddr)
-                          .putString("xtream_user", if (keepSaved) xUser else "")
-                          .putString("xtream_pass", if (keepSaved) xPass else "")
-                          .putString("m3u_url", if (keepSaved) m3uUrl else "")
-                          .putString("username", when (currentMode) { "MAC" -> macAddr; "M3U" -> "M3U-Liste"; else -> xUser })
-                          .putBoolean("is_logged_in", true)
-                          .putBoolean("needs_catalog_sync", true)
-                          .apply()
+                      binding.progressBar.visibility = View.VISIBLE
+                      binding.tvLoginStatus.text = ""
+                      binding.btnSaveLogin.isEnabled = false
 
-                      startActivity(Intent(this, MainActivity::class.java))
-                      finish()
-                  }
-
-                  binding.btnBackMain.setOnClickListener { finish() }
-              }
-
-              private fun switchMode(mode: String) {
-                  currentMode = mode
-                  binding.panelXtream.visibility = if (mode == "XTREAM") View.VISIBLE else View.GONE
-                  binding.panelMac.visibility = if (mode == "MAC") View.VISIBLE else View.GONE
-                  binding.panelM3u.visibility = if (mode == "M3U") View.VISIBLE else View.GONE
-                  binding.btnModeXtream.isSelected = (mode == "XTREAM")
-                  binding.btnModeMac.isSelected = (mode == "MAC")
-                  binding.btnModeM3u.isSelected = (mode == "M3U")
-                  binding.tvLoginStatus.text = when (mode) {
-                      "MAC" -> "Pasastreamtv • MAC: ${binding.etMacAddress.text}"
-                      else -> "Pasastreamtv • Hesap bilgilerinizi girin"
-                  }
-              }
-
-              private fun updateLangTexts(lang: String) {
-                  when (lang) {
-                      "DE" -> {
-                          binding.tvLoginSubtitle.text = "Kontodaten eingeben"
-                          binding.tvFloatingUserLabel.text = "Benutzername"
-                          binding.etXtreamUser.hint = "Benutzername"
-                          binding.etXtreamPass.hint = "Passwort"
-                          binding.tvMacAssignedLabel.text = "Zugewiesener Geräte-MAC-Code"
-                          binding.cbRememberMe.text = "Angemeldet bleiben"
-                          binding.btnSaveLogin.text = "Anmelden"
-                          binding.btnBackMain.text = "Menü"
-                      }
-                      "EN" -> {
-                          binding.tvLoginSubtitle.text = "Enter your account details"
-                          binding.tvFloatingUserLabel.text = "Username"
-                          binding.etXtreamUser.hint = "Username"
-                          binding.etXtreamPass.hint = "Password"
-                          binding.tvMacAssignedLabel.text = "Assigned Device MAC Code"
-                          binding.cbRememberMe.text = "Remember me"
-                          binding.btnSaveLogin.text = "Sign In"
-                          binding.btnBackMain.text = "Menu"
-                      }
-                      else -> {
-                          binding.tvLoginSubtitle.text = "Hesap bilgilerinizi girin"
-                          binding.tvFloatingUserLabel.text = "Kullanıcı Adı"
-                          binding.etXtreamUser.hint = "Kullanıcı Adı"
-                          binding.etXtreamPass.hint = "Şifre"
-                          binding.tvMacAssignedLabel.text = "Cihaza Atanan MAC Kodu"
-                          binding.cbRememberMe.text = "Beni hatırla"
-                          binding.btnSaveLogin.text = "Giriş Yap"
-                          binding.btnBackMain.text = "Ana Menü"
+                      thread {
+                          try {
+                              val authUrl = "$server/player_api.php?username=${URLEncoder.encode(user, "UTF-8")}&password=${URLEncoder.encode(pass, "UTF-8")}"
+                              val conn = URL(authUrl).openConnection() as HttpURLConnection
+                              conn.connectTimeout = 5000
+                              conn.readTimeout = 5000
+                              
+                              if (conn.responseCode == 200) {
+                                  val json = conn.inputStream.bufferedReader().readText()
+                                  val root = JSONObject(json)
+                                  val auth = root.optJSONObject("user_info")?.optInt("auth", 0) ?: 0
+                                  
+                                  runOnUiThread {
+                                      if (auth == 1) {
+                                          prefs.edit()
+                                              .putString("xtream_server", server)
+                                              .putString("xtream_user", user)
+                                              .putString("xtream_pass", pass)
+                                              .putBoolean("is_logged_in", true)
+                                              .apply()
+                                          startActivity(Intent(this, MainActivity::class.java))
+                                          finish()
+                                      } else {
+                                          binding.progressBar.visibility = View.GONE
+                                          binding.btnSaveLogin.isEnabled = true
+                                          binding.tvLoginStatus.text = "Kullanıcı adı veya şifre hatalı!"
+                                      }
+                                  }
+                              } else {
+                                  throw Exception("Sunucu Hatası")
+                              }
+                          } catch (e: Exception) {
+                              runOnUiThread {
+                                  binding.progressBar.visibility = View.GONE
+                                  binding.btnSaveLogin.isEnabled = true
+                                  binding.tvLoginStatus.text = "Bağlantı başarısız. Sunucu adresini kontrol edin."
+                              }
+                          }
                       }
                   }
               }
@@ -956,32 +559,27 @@ jobs:
           import com.pasastream.player.databinding.ActivityPlayerBinding
 
           class PlayerActivity : FragmentActivity() {
-
-              private lateinit var binding: ActivityPlayerBinding
-
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
-                  binding = ActivityPlayerBinding.inflate(layoutInflater)
+                  val binding = ActivityPlayerBinding.inflate(layoutInflater)
                   setContentView(binding.root)
 
-                  val title = intent.getStringExtra("title") ?: "Pasastreamtv"
-                  val streamUrl = intent.getStringExtra("stream_url") ?: ""
-                  binding.tvPlayerTitle.text = title
-                  binding.tvPlayerInfo.text = if (streamUrl.isNotEmpty()) streamUrl else "Yayın URL alınamadı"
+                  val title = intent.getStringExtra("title") ?: "Yayın"
+                  val url = intent.getStringExtra("stream_url") ?: ""
 
+                  binding.tvPlayerTitle.text = title
+                  binding.tvPlayerUrl.text = url
                   binding.btnPlayerClose.setOnClickListener { finish() }
 
-                  if (streamUrl.isNotEmpty()) {
+                  if (url.isNotEmpty()) {
                       try {
-                          val playIntent = Intent(Intent.ACTION_VIEW, Uri.parse(streamUrl)).apply {
-                              setDataAndType(Uri.parse(streamUrl), "video/*")
-                          }
-                          startActivity(Intent.createChooser(playIntent, "Oynatıcı seç"))
+                          val playIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                          playIntent.setDataAndType(Uri.parse(url), "video/*")
+                          startActivity(Intent.createChooser(playIntent, "Oynatıcı Seçin"))
+                          finish()
                       } catch (e: Exception) {
-                          Toast.makeText(this, "Oynatıcı bulunamadı. VLC veya MX Player yükleyin.", Toast.LENGTH_LONG).show()
+                          Toast.makeText(this, "Uygun bir video oynatıcı bulunamadı. (VLC vs.)", Toast.LENGTH_LONG).show()
                       }
-                  } else {
-                      Toast.makeText(this, "Geçerli yayın adresi yok.", Toast.LENGTH_SHORT).show()
                   }
               }
           }
@@ -990,17 +588,11 @@ jobs:
           cat << 'EOF' > app/src/main/java/com/pasastream/player/MainActivity.kt
           package com.pasastream.player
 
-          import android.content.ClipData
-          import android.content.ClipboardManager
           import android.content.Context
-          import android.content.Intent
           import android.graphics.Color
-          import android.graphics.drawable.GradientDrawable
           import android.os.Bundle
           import android.os.Handler
           import android.os.Looper
-          import android.text.Editable
-          import android.text.TextWatcher
           import android.view.View
           import android.widget.Button
           import android.widget.LinearLayout
@@ -1008,51 +600,46 @@ jobs:
           import androidx.fragment.app.FragmentActivity
           import com.pasastream.player.databinding.ActivityMainBinding
           import org.json.JSONArray
-          import org.json.JSONObject
           import java.net.HttpURLConnection
           import java.net.URL
           import java.net.URLEncoder
           import kotlin.concurrent.thread
 
-          data class ShowcaseMedia(
-              val id: Int, val title: String, val category: String, val bouquet: String,
-              val rating: String, val description: String, val addedOrder: Long
+          data class MediaItem(
+              val id: Int,
+              val title: String,
+              val category: String,
+              val bouquet: String,
+              val rating: String,
+              val desc: String,
+              val added: Long
           )
 
-          private data class FetchResult(val text: String?, val unreachable: Boolean)
-
           class MainActivity : FragmentActivity() {
-
               private lateinit var binding: ActivityMainBinding
-              private val handler = Handler(Looper.getMainLooper())
+              private var serverUrl = ""
+              private var user = ""
+              private var pass = ""
               private var currentSection = "home"
-              private var exclusiveErrorActive = false
-              private var slideIdx = 0
-              private var selectedLiveChannel = ""
-              private var selectedLiveId = 0
-              private var activeVodCategory = "Tümü"
-              private var vodKind = "movie"
-              private var vodSearchQuery = ""
-              private var serverBase = ""
 
-              private var latestSlides: MutableList<ShowcaseMedia> = mutableListOf()
-              private var liveChannels: MutableList<Pair<Int, String>> = mutableListOf()
-              private var movieCatalog: MutableList<ShowcaseMedia> = mutableListOf()
-              private var seriesCatalog: MutableList<ShowcaseMedia> = mutableListOf()
+              // Slayt Verileri
+              private var recentItems: List<MediaItem> = emptyList()
+              private var slideIndex = 0
+              private val slideHandler = Handler(Looper.getMainLooper())
+              private val slideRunnable = object : Runnable {
+                  override fun run() {
+                      if (recentItems.isNotEmpty()) {
+                          slideIndex = (slideIndex + 1) % recentItems.size
+                          updateHeroUI()
+                          slideHandler.postDelayed(this, 5000) // 5 saniyede bir kayar
+                      }
+                  }
+              }
 
-              private val vodCategories = listOf("Tümü", "Yeni Eklenenler", "Aksiyon", "Bilim Kurgu", "Komedi", "Dram")
-              private val themePresets = listOf(
-                  "Pasastream Mor-Mavi" to "#7C3AED",
-                  "Neon Altın" to "#D97706",
-                  "Neon Turkuaz" to "#0891B2",
-                  "Elektrik Mavisi" to "#2563EB",
-                  "Neon Pembe" to "#DB2777",
-                  "Neon Yeşil" to "#059669"
-              )
-
-              private val hideRefreshToastRunnable = Runnable { binding.tvRefreshToastBanner.visibility = View.GONE }
-
-              private fun dpToPx(dp: Int): Int = (dp * resources.displayMetrics.density).toInt().coerceAtLeast(1)
+              // Kataloglar
+              private val liveChannels = mutableListOf<MediaItem>()
+              private val movies = mutableListOf<MediaItem>()
+              private val series = mutableListOf<MediaItem>()
 
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
@@ -1060,608 +647,202 @@ jobs:
                   setContentView(binding.root)
 
                   val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  serverBase = (prefs.getString("xtream_server", "") ?: "").trim().trimEnd('/')
+                  serverUrl = prefs.getString("xtream_server", "") ?: ""
+                  user = prefs.getString("xtream_user", "") ?: ""
+                  pass = prefs.getString("xtream_pass", "") ?: ""
 
-                  loadCachedCatalogs()
-                  setupSideNavigation()
-                  setupVodSearchBar()
-                  setupExclusiveErrorActions()
-                  applyActiveTheme()
-                  renderHomeShowcase()
-                  renderLiveView()
-                  renderVodGrid("movie")
-                  renderSettingsPanel()
-                  renderThemesPanel()
-                  switchSection("home")
-                  syncCatalogsFromAccount(forceRefresh = true)
+                  setupNavigation()
+                  loadDataFromAPI()
               }
 
-              override fun onResume() {
-                  super.onResume()
-                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  serverBase = (prefs.getString("xtream_server", "") ?: "").trim().trimEnd('/')
-                  applyActiveTheme()
-                  renderHomeShowcase()
-                  renderLiveView()
-                  renderVodGrid(vodKind)
-                  renderSettingsPanel()
-                  renderThemesPanel()
-                  if (prefs.getBoolean("needs_catalog_sync", false)) {
-                      prefs.edit().putBoolean("needs_catalog_sync", false).apply()
-                      syncCatalogsFromAccount(forceRefresh = true)
-                  }
-              }
-
-              private fun setupExclusiveErrorActions() {
-                  binding.btnErrorGoLogin.setOnClickListener {
-                      startActivity(Intent(this, LoginActivity::class.java))
-                  }
-                  binding.btnErrorRetry.setOnClickListener {
-                      syncCatalogsFromAccount(forceRefresh = true)
-                  }
-              }
-
-              private fun showExclusiveErrorOnly(title: String, message: String) {
-                  exclusiveErrorActive = true
-                  binding.tvExclusiveErrorTitle.text = title
-                  binding.tvAccountAlertBanner.text = message
-                  binding.tvRefreshToastBanner.visibility = View.GONE
-                  applySectionVisibility()
-              }
-
-              private fun clearExclusiveError() {
-                  if (!exclusiveErrorActive) return
-                  exclusiveErrorActive = false
-                  applySectionVisibility()
-              }
-
-              private fun applySectionVisibility() {
-                  if (exclusiveErrorActive) {
-                      binding.sidebarScrollView.visibility = View.GONE
-                      binding.layoutExclusiveErrorScreen.visibility = View.VISIBLE
-                      binding.viewHomeShowcase.visibility = View.GONE
-                      binding.viewLiveTv.visibility = View.GONE
-                      binding.viewVodGrid.visibility = View.GONE
-                      binding.viewSettingsPanel.visibility = View.GONE
-                      binding.viewHelpPanel.visibility = View.GONE
-                      binding.viewThemesPanel.visibility = View.GONE
-                      return
-                  }
-                  binding.sidebarScrollView.visibility = View.VISIBLE
-                  binding.layoutExclusiveErrorScreen.visibility = View.GONE
-                  binding.viewHomeShowcase.visibility = if (currentSection == "home") View.VISIBLE else View.GONE
-                  binding.viewLiveTv.visibility = if (currentSection == "live") View.VISIBLE else View.GONE
-                  binding.viewVodGrid.visibility = if (currentSection == "movies" || currentSection == "series") View.VISIBLE else View.GONE
-                  binding.viewSettingsPanel.visibility = if (currentSection == "settings") View.VISIBLE else View.GONE
-                  binding.viewHelpPanel.visibility = if (currentSection == "help") View.VISIBLE else View.GONE
-                  binding.viewThemesPanel.visibility = if (currentSection == "themes") View.VISIBLE else View.GONE
-              }
-
-              private fun applyActiveTheme() {
-                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val themeName = prefs.getString("selected_theme", "Pasastream Mor-Mavi") ?: "Pasastream Mor-Mavi"
-                  val primaryHex = themePresets.firstOrNull { it.first == themeName }?.second ?: "#7C3AED"
-                  val primaryColor = Color.parseColor(primaryHex)
-                  val accentColor = Color.parseColor("#38BDF8")
-                  binding.rootMainLayout.background = GradientDrawable(
-                      GradientDrawable.Orientation.BL_TR,
-                      intArrayOf(Color.parseColor("#0B0B14"), blendWithDark(primaryColor, 0.25f), Color.parseColor("#11101C"))
-                  )
-                  binding.tvHeroMeta.setTextColor(accentColor)
-                  binding.tvSettingsHeaderStatus.setTextColor(accentColor)
-                  binding.tvThemeHeader.setTextColor(accentColor)
-                  binding.navRefresh.setTextColor(accentColor)
-              }
-
-              private fun blendWithDark(color: Int, ratio: Float): Int {
-                  val clamped = ratio.coerceIn(0f, 1f)
-                  return Color.rgb((Color.red(color) * clamped).toInt(), (Color.green(color) * clamped).toInt(), (Color.blue(color) * clamped).toInt())
-              }
-
-              private fun syncCatalogsFromAccount(forceRefresh: Boolean) {
-                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val mode = prefs.getString("login_mode", "XTREAM") ?: "XTREAM"
-                  val user = prefs.getString("xtream_user", "")?.trim().orEmpty()
-                  val pass = prefs.getString("xtream_pass", "")?.trim().orEmpty()
-                  val m3uUrl = prefs.getString("m3u_url", "")?.trim().orEmpty()
-
-                  if (mode == "XTREAM" && (serverBase.isEmpty() || user.isEmpty() || pass.isEmpty())) {
-                      showExclusiveErrorOnly(
-                          "BİLGİLER EKSİK",
-                          "Sunucu adresi, kullanıcı adı ve şifre zorunludur. Lütfen giriş sayfasından doldurun."
-                      )
-                      return
-                  }
-                  if (mode == "M3U" && m3uUrl.isEmpty()) {
-                      showExclusiveErrorOnly("BİLGİLER EKSİK", "M3U adresi boş olamaz.")
-                      return
-                  }
-
-                  if (forceRefresh) showStatusMessage("Hesap ve sunucu kontrol ediliyor...")
-
-                  thread {
-                      try {
-                          var liveLoaded = false
-                          var movieLoaded = false
-                          var seriesLoaded = false
-                          var serverUnreachable = false
-                          var invalidCredentials = false
-
-                          if (mode == "M3U" && m3uUrl.isNotEmpty()) {
-                              val res = fetchText(m3uUrl)
-                              serverUnreachable = res.unreachable
-                              val m3uText = res.text
-                              if (!m3uText.isNullOrBlank() && m3uText.contains("#EXTINF", ignoreCase = true)) {
-                                  val parsedChannels = mutableListOf<Pair<Int, String>>()
-                                  val parsedMovies = mutableListOf<ShowcaseMedia>()
-                                  var currentTitle = ""
-                                  var idx = 1
-                                  m3uText.lineSequence().forEach { rawLine ->
-                                      val line = rawLine.trim()
-                                      if (line.startsWith("#EXTINF:")) {
-                                          currentTitle = line.substringAfterLast(",", "").trim().ifEmpty { "Yayın #$idx" }
-                                      } else if (line.isNotEmpty() && !line.startsWith("#")) {
-                                          val titleToUse = currentTitle.ifEmpty { "Yayın #$idx" }
-                                          parsedChannels.add((400 + idx) to titleToUse)
-                                          currentTitle = ""
-                                          idx++
-                                      }
-                                  }
-                                  if (parsedChannels.isNotEmpty()) {
-                                      liveChannels = parsedChannels.take(200).toMutableList()
-                                      selectedLiveChannel = liveChannels.first().second
-                                      selectedLiveId = liveChannels.first().first
-                                      liveLoaded = true
-                                  } else invalidCredentials = true
-                              } else if (!serverUnreachable) invalidCredentials = true
-                          } else if (mode == "XTREAM") {
-                              val encUser = URLEncoder.encode(user, "UTF-8")
-                              val encPass = URLEncoder.encode(pass, "UTF-8")
-                              var base = serverBase
-                              var authRes = fetchText("$base/player_api.php?username=$encUser&password=$encPass")
-
-                              // HTTPS başarısızsa HTTP dene
-                              if (authRes.unreachable && base.startsWith("https://")) {
-                                  val httpBase = base.replaceFirst("https://", "http://")
-                                  val retry = fetchText("$httpBase/player_api.php?username=$encUser&password=$encPass")
-                                  if (!retry.unreachable) {
-                                      base = httpBase
-                                      authRes = retry
-                                  }
-                              }
-                              // HTTP başarısızsa HTTPS dene
-                              if (authRes.unreachable && base.startsWith("http://")) {
-                                  val httpsBase = base.replaceFirst("http://", "https://")
-                                  val retry = fetchText("$httpsBase/player_api.php?username=$encUser&password=$encPass")
-                                  if (!retry.unreachable) {
-                                      base = httpsBase
-                                      authRes = retry
-                                  }
-                              }
-
-                              serverUnreachable = authRes.unreachable
-                              if (!serverUnreachable && !authRes.text.isNullOrBlank()) {
-                                  try {
-                                      val root = JSONObject(authRes.text)
-                                      val userInfo = root.optJSONObject("user_info")
-                                      val auth = userInfo?.optInt("auth", 0) ?: 0
-                                      if (auth != 1) invalidCredentials = true
-                                  } catch (e: Exception) {
-                                      invalidCredentials = true
-                                  }
-                              }
-
-                              if (!serverUnreachable && !invalidCredentials) {
-                                  val liveRes = fetchText("$base/player_api.php?username=$encUser&password=$encPass&action=get_live_streams")
-                                  val liveJson = liveRes.text
-                                  if (!liveJson.isNullOrBlank() && liveJson.trim().startsWith("[")) {
-                                      val arr = JSONArray(liveJson)
-                                      val list = mutableListOf<Pair<Int, String>>()
-                                      for (i in 0 until minOf(arr.length(), 200)) {
-                                          val obj = arr.getJSONObject(i)
-                                          list.add(obj.optInt("stream_id", 100 + i) to obj.optString("name", "Kanal ${i + 1}"))
-                                      }
-                                      if (list.isNotEmpty()) {
-                                          liveChannels = list
-                                          selectedLiveChannel = list.first().second
-                                          selectedLiveId = list.first().first
-                                          liveLoaded = true
-                                      }
-                                  }
-
-                                  val vodRes = fetchText("$base/player_api.php?username=$encUser&password=$encPass&action=get_vod_streams")
-                                  val vodJson = vodRes.text
-                                  if (!vodJson.isNullOrBlank() && vodJson.trim().startsWith("[")) {
-                                      val arr = JSONArray(vodJson)
-                                      val list = mutableListOf<ShowcaseMedia>()
-                                      for (i in 0 until minOf(arr.length(), 300)) {
-                                          val obj = arr.getJSONObject(i)
-                                          val sid = obj.optInt("stream_id", 200 + i)
-                                          val name = obj.optString("name", "Film ${i + 1}")
-                                          val added = obj.optString("added", "${3000 + i}").toLongOrNull() ?: (3000L + i)
-                                          val plot = obj.optString("plot", "Sunucudan yüklenen film.")
-                                          val cat = obj.optString("category_name", "Yeni Eklenenler")
-                                          val rating = obj.optString("rating", "8,0")
-                                          list.add(ShowcaseMedia(sid, name, "Filmler", cat, rating, plot, added))
-                                      }
-                                      if (list.isNotEmpty()) {
-                                          movieCatalog = list.sortedByDescending { it.addedOrder }.toMutableList()
-                                          movieLoaded = true
-                                      }
-                                  }
-
-                                  val seriesRes = fetchText("$base/player_api.php?username=$encUser&password=$encPass&action=get_series")
-                                  val seriesJson = seriesRes.text
-                                  if (!seriesJson.isNullOrBlank() && seriesJson.trim().startsWith("[")) {
-                                      val arr = JSONArray(seriesJson)
-                                      val list = mutableListOf<ShowcaseMedia>()
-                                      for (i in 0 until minOf(arr.length(), 300)) {
-                                          val obj = arr.getJSONObject(i)
-                                          val sid = obj.optInt("series_id", 300 + i)
-                                          val name = obj.optString("name", "Dizi ${i + 1}")
-                                          val added = obj.optString("last_modified", "${4000 + i}").toLongOrNull() ?: (4000L + i)
-                                          val plot = obj.optString("plot", "Sunucudan yüklenen dizi.")
-                                          val cat = obj.optString("category_name", "Yeni Bölümler")
-                                          val rating = obj.optString("rating", "8,1")
-                                          list.add(ShowcaseMedia(sid, name, "Diziler", cat, rating, plot, added))
-                                      }
-                                      if (list.isNotEmpty()) {
-                                          seriesCatalog = list.sortedByDescending { it.addedOrder }.toMutableList()
-                                          seriesLoaded = true
-                                      }
-                                  }
-                              }
-                          }
-
-                          if (liveLoaded || movieLoaded || seriesLoaded) {
-                              val combined = (
-                                  movieCatalog.take(5) +
-                                  seriesCatalog.take(3) +
-                                  liveChannels.take(2).mapIndexed { idx, (cid, cname) ->
-                                      ShowcaseMedia(cid, cname, "Canlı TV", "Canlı", "8,3", "Canlı yayın", 1000L + idx)
-                                  }
-                              ).sortedByDescending { it.addedOrder }.take(10)
-                              if (combined.isNotEmpty()) {
-                                  latestSlides = combined.toMutableList()
-                                  slideIdx = 0
-                              }
-                              persistCatalogs()
-                          }
-
-                          runOnUiThread {
-                              renderHomeShowcase()
-                              renderLiveView()
-                              renderVodGrid(vodKind)
-                              when {
-                                  invalidCredentials -> showExclusiveErrorOnly(
-                                      "GİRİŞ BAŞARISIZ",
-                                      "Kullanıcı adı veya şifre hatalı. Sunucu: $serverBase"
-                                  )
-                                  serverUnreachable -> showExclusiveErrorOnly(
-                                      "SUNUCUYA BAĞLANILAMADI",
-                                      "Sunucu yanıt vermiyor: $serverBase — Ağ veya adres doğruluğunu kontrol edin."
-                                  )
-                                  else -> {
-                                      clearExclusiveError()
-                                      if (forceRefresh) showStatusMessage(
-                                          "Güncel • Canlı: ${liveChannels.size}, Film: ${movieCatalog.size}, Dizi: ${seriesCatalog.size}"
-                                      )
-                                  }
-                              }
-                          }
-                      } catch (e: Exception) {
-                          runOnUiThread {
-                              showExclusiveErrorOnly(
-                                  "BEKLENMEYEN HATA",
-                                  e.message ?: "Bilinmeyen hata"
-                              )
-                          }
-                      }
-                  }
-              }
-
-              private fun fetchText(urlString: String): FetchResult {
-                  var conn: HttpURLConnection? = null
-                  return try {
-                      conn = (URL(urlString).openConnection() as HttpURLConnection).apply {
-                          requestMethod = "GET"
-                          connectTimeout = 7000
-                          readTimeout = 7000
-                          setRequestProperty("User-Agent", "Pasastreamtv/3.0")
-                      }
-                      val code = conn.responseCode
-                      if (code in 200..299) {
-                          FetchResult(conn.inputStream.bufferedReader().readText(), false)
-                      } else if (code in 400..499) {
-                          FetchResult(null, false)
-                      } else {
-                          FetchResult(null, true)
-                      }
-                  } catch (e: Exception) {
-                      FetchResult(null, true)
-                  } finally {
-                      conn?.disconnect()
-                  }
-              }
-
-              private fun persistCatalogs() {
-                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val liveArr = JSONArray()
-                  liveChannels.forEach { (id, name) -> liveArr.put(JSONObject().put("id", id).put("name", name)) }
-                  val movieArr = JSONArray()
-                  movieCatalog.forEach { m ->
-                      movieArr.put(JSONObject().put("id", m.id).put("title", m.title).put("bouquet", m.bouquet).put("rating", m.rating).put("desc", m.description).put("order", m.addedOrder))
-                  }
-                  val seriesArr = JSONArray()
-                  seriesCatalog.forEach { s ->
-                      seriesArr.put(JSONObject().put("id", s.id).put("title", s.title).put("bouquet", s.bouquet).put("rating", s.rating).put("desc", s.description).put("order", s.addedOrder))
-                  }
-                  prefs.edit()
-                      .putString("cached_live_json", liveArr.toString())
-                      .putString("cached_movies_json", movieArr.toString())
-                      .putString("cached_series_json", seriesArr.toString())
-                      .apply()
-              }
-
-              private fun loadCachedCatalogs() {
-                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  prefs.getString("cached_live_json", null)?.let { raw ->
-                      try {
-                          val arr = JSONArray(raw)
-                          val list = mutableListOf<Pair<Int, String>>()
-                          for (i in 0 until arr.length()) {
-                              val obj = arr.getJSONObject(i)
-                              list.add(obj.optInt("id", 100 + i) to obj.optString("name", ""))
-                          }
-                          if (list.isNotEmpty()) liveChannels = list
-                      } catch (_: Exception) {}
-                  }
-                  prefs.getString("cached_movies_json", null)?.let { raw ->
-                      try {
-                          val arr = JSONArray(raw)
-                          val list = mutableListOf<ShowcaseMedia>()
-                          for (i in 0 until arr.length()) {
-                              val obj = arr.getJSONObject(i)
-                              list.add(ShowcaseMedia(obj.optInt("id", 200 + i), obj.optString("title", ""), "Filmler", obj.optString("bouquet", "Filmler"), obj.optString("rating", "8,0"), obj.optString("desc", ""), obj.optLong("order", 0)))
-                          }
-                          if (list.isNotEmpty()) movieCatalog = list
-                      } catch (_: Exception) {}
-                  }
-                  prefs.getString("cached_series_json", null)?.let { raw ->
-                      try {
-                          val arr = JSONArray(raw)
-                          val list = mutableListOf<ShowcaseMedia>()
-                          for (i in 0 until arr.length()) {
-                              val obj = arr.getJSONObject(i)
-                              list.add(ShowcaseMedia(obj.optInt("id", 300 + i), obj.optString("title", ""), "Diziler", obj.optString("bouquet", "Diziler"), obj.optString("rating", "8,0"), obj.optString("desc", ""), obj.optLong("order", 0)))
-                          }
-                          if (list.isNotEmpty()) seriesCatalog = list
-                      } catch (_: Exception) {}
-                  }
-              }
-
-              private fun showStatusMessage(message: String) {
-                  binding.tvSettingsHeaderStatus.text = message
-                  binding.tvRefreshToastBanner.text = message
-                  binding.tvRefreshToastBanner.visibility = View.VISIBLE
-                  handler.removeCallbacks(hideRefreshToastRunnable)
-                  handler.postDelayed(hideRefreshToastRunnable, 2800L)
-              }
-
-              private fun setupVodSearchBar() {
-                  binding.etVodSearchInput.addTextChangedListener(object : TextWatcher {
-                      override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
-                      override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                          vodSearchQuery = s?.toString()?.trim().orEmpty()
-                          renderVodGrid(vodKind)
-                      }
-                      override fun afterTextChanged(s: Editable?) = Unit
-                  })
-                  binding.btnVodSearchClear.setOnClickListener {
-                      vodSearchQuery = ""
-                      binding.etVodSearchInput.setText("")
-                      renderVodGrid(vodKind)
-                  }
-              }
-
-              private fun setupSideNavigation() {
+              private fun setupNavigation() {
                   val navs = listOf(
-                      "home" to binding.navHome, "live" to binding.navLiveTv,
-                      "movies" to binding.navMovies, "series" to binding.navSeries,
-                      "settings" to binding.navSettings, "help" to binding.navHelp,
-                      "themes" to binding.navThemes
+                      binding.navHome to "home", binding.navLive to "live", binding.navMovies to "movie",
+                      binding.navSeries to "series", binding.navSettings to "settings",
+                      binding.navHelp to "help", binding.navThemes to "themes"
                   )
-                  navs.forEach { (key, btn) ->
+                  navs.forEach { (btn, section) ->
                       btn.setOnClickListener {
-                          navs.forEach { (_, b) -> b.isSelected = false }
+                          navs.forEach { (b, _) -> b.isSelected = false }
                           btn.isSelected = true
-                          switchSection(key)
+                          currentSection = section
+                          switchSection(section)
                       }
                   }
                   binding.navHome.isSelected = true
-                  binding.navRefresh.setOnClickListener { syncCatalogsFromAccount(forceRefresh = true) }
-                  binding.btnHomeAccountBadge.setOnClickListener {
-                      val mac = DeviceMacProvisioner.getOrCreateLocalMac(this)
-                      (getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)
-                          ?.setPrimaryClip(ClipData.newPlainText("MAC", mac))
-                      startActivity(Intent(this, LoginActivity::class.java))
-                  }
-                  binding.btnSlidePrev.setOnClickListener {
-                      if (latestSlides.isNotEmpty()) {
-                          slideIdx = (slideIdx - 1 + latestSlides.size) % latestSlides.size
-                          renderHomeShowcase()
+                  binding.navRefresh.setOnClickListener { loadDataFromAPI() }
+
+                  binding.btnPrev.setOnClickListener { 
+                      if(recentItems.isNotEmpty()) {
+                          slideIndex = if(slideIndex > 0) slideIndex - 1 else recentItems.size - 1
+                          updateHeroUI()
                       }
                   }
-                  binding.btnSlideNext.setOnClickListener {
-                      if (latestSlides.isNotEmpty()) {
-                          slideIdx = (slideIdx + 1) % latestSlides.size
-                          renderHomeShowcase()
+                  binding.btnNext.setOnClickListener { 
+                      if(recentItems.isNotEmpty()) {
+                          slideIndex = (slideIndex + 1) % recentItems.size
+                          updateHeroUI()
                       }
                   }
                   binding.btnHeroPlay.setOnClickListener {
-                      val item = latestSlides.getOrNull(slideIdx) ?: return@setOnClickListener
-                      openPlayer(item.title, item.id, item.category)
+                      val item = recentItems.getOrNull(slideIndex) ?: return@setOnClickListener
+                      openPlayer(item)
                   }
               }
 
               private fun switchSection(section: String) {
-                  currentSection = section
-                  if (section == "movies") { vodKind = "movie"; renderVodGrid("movie") }
-                  else if (section == "series") { vodKind = "series"; renderVodGrid("series") }
-                  else if (section == "settings") renderSettingsPanel()
-                  else if (section == "help") binding.tvHelpMacCode.text = DeviceMacProvisioner.getOrCreateLocalMac(this)
-                  else if (section == "themes") renderThemesPanel()
-                  applySectionVisibility()
+                  binding.viewHome.visibility = if (section == "home") View.VISIBLE else View.GONE
+                  binding.viewLive.visibility = if (section == "live") View.VISIBLE else View.GONE
+                  binding.viewVod.visibility = if (section == "movie" || section == "series") View.VISIBLE else View.GONE
+                  binding.viewPlaceholder.visibility = if (section == "settings" || section == "help" || section == "themes") View.VISIBLE else View.GONE
+
+                  if (section == "movie") {
+                      binding.tvVodTitle.text = "Filmler"
+                      renderList(binding.listVod, movies)
+                  } else if (section == "series") {
+                      binding.tvVodTitle.text = "Diziler"
+                      renderList(binding.listVod, series)
+                  } else if (section == "live") {
+                      renderList(binding.listLive, liveChannels)
+                  } else if (section == "settings" || section == "help" || section == "themes") {
+                      binding.viewPlaceholder.text = "Bu bölüm yapım aşamasındadır."
+                  }
               }
 
-              private fun renderHomeShowcase() {
-                  if (latestSlides.isEmpty()) {
-                      binding.tvHeroTitle.text = "Henüz içerik yüklenmedi"
-                      binding.tvHeroMeta.text = "Ayarlar > Yayını Yenile"
-                      binding.tvHeroDesc.text = "Sunucudan içerik çekmek için yenile butonunu kullanın."
-                      binding.tvSlideCounter.text = "0 / 0"
-                      return
+              private fun loadDataFromAPI() {
+                  thread {
+                      try {
+                          val encU = URLEncoder.encode(user, "UTF-8")
+                          val encP = URLEncoder.encode(pass, "UTF-8")
+
+                          // 1. Canlı TV
+                          val liveJson = fetch("$serverUrl/player_api.php?username=$encU&password=$encP&action=get_live_streams")
+                          if (liveJson != null) {
+                              val arr = JSONArray(liveJson)
+                              liveChannels.clear()
+                              for (i in 0 until arr.length()) {
+                                  val o = arr.getJSONObject(i)
+                                  liveChannels.add(MediaItem(o.getInt("stream_id"), o.getString("name"), "Canlı TV", "Kanal", "0", "", 0))
+                              }
+                          }
+
+                          // 2. Filmler (En son eklenen en üstte)
+                          val vodJson = fetch("$serverUrl/player_api.php?username=$encU&password=$encP&action=get_vod_streams")
+                          if (vodJson != null) {
+                              val arr = JSONArray(vodJson)
+                              movies.clear()
+                              for (i in 0 until arr.length()) {
+                                  val o = arr.getJSONObject(i)
+                                  movies.add(MediaItem(
+                                      o.getInt("stream_id"), o.getString("name"), "Filmler",
+                                      o.optString("category_name", "Genel"), o.optString("rating", "0"),
+                                      o.optString("plot", ""), o.optLong("added", 0)
+                                  ))
+                              }
+                              movies.sortByDescending { it.added }
+                          }
+
+                          // 3. Diziler (En son eklenen en üstte)
+                          val seriesJson = fetch("$serverUrl/player_api.php?username=$encU&password=$encP&action=get_series")
+                          if (seriesJson != null) {
+                              val arr = JSONArray(seriesJson)
+                              series.clear()
+                              for (i in 0 until arr.length()) {
+                                  val o = arr.getJSONObject(i)
+                                  series.add(MediaItem(
+                                      o.getInt("series_id"), o.getString("name"), "Diziler",
+                                      o.optString("category_name", "Genel"), o.optString("rating", "0"),
+                                      o.optString("plot", ""), o.optLong("last_modified", 0)
+                                  ))
+                              }
+                              series.sortByDescending { it.added }
+                          }
+
+                          // 4. Slayt İçin Son 10 İçeriği Birleştir
+                          val combined = mutableListOf<MediaItem>()
+                          combined.addAll(movies.take(5))
+                          combined.addAll(series.take(5))
+                          recentItems = combined.sortedByDescending { it.added }.take(10)
+
+                          runOnUiThread {
+                              if (currentSection == "home") updateHeroUI()
+                              if (currentSection == "movie") renderList(binding.listVod, movies)
+                              if (currentSection == "series") renderList(binding.listVod, series)
+                              if (currentSection == "live") renderList(binding.listLive, liveChannels)
+                              
+                              // Slaytı başlat
+                              slideHandler.removeCallbacks(slideRunnable)
+                              slideIndex = 0
+                              updateHeroUI()
+                              slideHandler.postDelayed(slideRunnable, 5000)
+                          }
+                      } catch (e: Exception) {
+                          runOnUiThread { 
+                              binding.tvHeroTitle.text = "Bağlantı Hatası"
+                              binding.tvHeroDesc.text = "Sunucuya bağlanılamadı. Lütfen ayarları kontrol edin."
+                          }
+                      }
                   }
-                  val item = latestSlides[slideIdx.coerceIn(0, latestSlides.lastIndex)]
-                  binding.btnHomeAccountBadge.text = "Hesap"
+              }
+
+              private fun updateHeroUI() {
+                  if (recentItems.isEmpty()) return
+                  val item = recentItems[slideIndex]
+                  
+                  binding.tvHeroTag.text = "Son Eklenenler • YENİ"
                   binding.tvHeroTitle.text = item.title
-                  binding.tvHeroMeta.text = "${item.category} ★ ${item.rating} • ${item.bouquet}"
-                  binding.tvHeroDesc.text = item.description
-                  binding.tvSlideCounter.text = "${slideIdx + 1} / ${latestSlides.size}"
+                  binding.tvHeroMeta.text = "Kategori: ${item.category}  •  ★ ${item.rating}  •  Buket: ${item.bouquet}"
+                  binding.tvHeroDesc.text = item.desc.ifEmpty { "Açıklama bulunmuyor." }
+                  binding.tvCounter.text = "${slideIndex + 1} / ${recentItems.size}"
+                  
+                  // Yumuşak geçiş animasyonu (Alpha)
+                  binding.ivHeroImage.alpha = 0f
+                  binding.ivHeroImage.animate().alpha(1f).setDuration(800).start()
               }
 
-              private fun renderLiveView() {
-                  binding.liveChannelColumn.removeAllViews()
-                  if (liveChannels.isEmpty()) {
-                      val empty = TextView(this).apply {
-                          text = "Henüz kanal yüklenmedi. Yenile butonuna basın."
-                          setTextColor(Color.parseColor("#94A3B8")); textSize = 13f; setPadding(16, 16, 16, 16)
-                      }
-                      binding.liveChannelColumn.addView(empty)
-                      return
-                  }
-                  liveChannels.forEachIndexed { idx, (chId, chName) ->
-                      val chBtn = Button(this).apply {
-                          layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dpToPx(48)).apply { bottomMargin = dpToPx(6) }
-                          background = getDrawable(R.drawable.bg_card_dark)
-                          isFocusable = true; maxLines = 1
-                          ellipsize = android.text.TextUtils.TruncateAt.END
-                          gravity = android.view.Gravity.START or android.view.Gravity.CENTER_VERTICAL
-                          setPadding(dpToPx(12), 0, dpToPx(12), 0)
-                          text = "${idx + 1}. $chName"
-                          textSize = 13f; setTextColor(Color.WHITE)
-                          isSelected = (chName == selectedLiveChannel)
-                          setOnClickListener {
-                              selectedLiveChannel = chName; selectedLiveId = chId
-                              openPlayer(chName, chId, "live")
-                          }
-                      }
-                      binding.liveChannelColumn.addView(chBtn)
-                  }
-              }
-
-              private fun renderVodGrid(kind: String) {
-                  binding.vodPosterGrid.removeAllViews()
-                  val sourceList = (if (kind == "series") seriesCatalog else movieCatalog)
-                      .sortedByDescending { it.addedOrder }
-                      .filter { item ->
-                          val q = vodSearchQuery.lowercase()
-                          activeVodCategory == "Tümü" ||
-                              item.bouquet.contains(activeVodCategory, ignoreCase = true) ||
-                              (q.isNotEmpty() && item.title.lowercase().contains(q))
-                      }
-
-                  val baseTitle = if (kind == "series") "Diziler" else "Filmler"
-                  binding.tvVodGridHeading.text = "$baseTitle (${sourceList.size})"
-
-                  if (sourceList.isEmpty()) {
-                      binding.vodPosterGrid.addView(TextView(this).apply {
-                          text = "İçerik bulunamadı."
-                          setTextColor(Color.parseColor("#94A3B8")); textSize = 13f; setPadding(16, 16, 16, 16)
-                      })
-                      return
-                  }
-
-                  sourceList.forEach { item ->
-                      val tile = LinearLayout(this).apply {
-                          orientation = LinearLayout.VERTICAL
-                          layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dpToPx(80)).apply { bottomMargin = dpToPx(6) }
-                          background = getDrawable(R.drawable.bg_card_dark)
-                          isFocusable = true; isClickable = true
-                          setPadding(dpToPx(12), dpToPx(8), dpToPx(12), dpToPx(8))
-                          setOnClickListener { openPlayer(item.title, item.id, kind) }
-                      }
-                      tile.addView(TextView(this).apply {
-                          text = item.title; setTextColor(Color.WHITE); textSize = 13f; maxLines = 1
-                          ellipsize = android.text.TextUtils.TruncateAt.END
-                      })
-                      tile.addView(TextView(this).apply {
-                          text = "${item.bouquet} ★ ${item.rating}"
-                          setTextColor(Color.parseColor("#38BDF8")); textSize = 11f
-                      })
-                      binding.vodPosterGrid.addView(tile)
-                  }
-              }
-
-              private fun renderSettingsPanel() {
-                  binding.settingsListContainer.removeAllViews()
-                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val labels = listOf(
-                      "Sunucu" to serverBase.ifEmpty { "Tanımsız" },
-                      "Kullanıcı" to (prefs.getString("username", "?") ?: "?"),
-                      "MAC" to DeviceMacProvisioner.getOrCreateLocalMac(this),
-                      "Canlı Kanal" to "${liveChannels.size}",
-                      "Film" to "${movieCatalog.size}",
-                      "Dizi" to "${seriesCatalog.size}"
-                  )
-                  labels.forEach { (label, value) ->
-                      val v = LinearLayout(this).apply {
-                          orientation = LinearLayout.VERTICAL
-                          layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dpToPx(6) }
-                          background = getDrawable(R.drawable.bg_settings_tile)
-                          setPadding(dpToPx(12), dpToPx(10), dpToPx(12), dpToPx(10))
-                      }
-                      v.addView(TextView(this).apply { text = label; setTextColor(Color.parseColor("#38BDF8")); textSize = 11f })
-                      v.addView(TextView(this).apply { text = value; setTextColor(Color.WHITE); textSize = 14f })
-                      binding.settingsListContainer.addView(v)
-                  }
-              }
-
-              private fun renderThemesPanel() {
-                  binding.themeButtonsGrid.removeAllViews()
-                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val selected = prefs.getString("selected_theme", "Pasastream Mor-Mavi")
-                  themePresets.forEach { (name, hex) ->
+              private fun renderList(container: LinearLayout, list: List<MediaItem>) {
+                  container.removeAllViews()
+                  list.forEach { item ->
                       val btn = Button(this).apply {
-                          layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dpToPx(48)).apply { bottomMargin = dpToPx(6) }
-                          background = GradientDrawable().apply {
-                              setColor(Color.parseColor(hex))
-                              cornerRadius = dpToPx(10).toFloat()
-                          }
-                          isFocusable = true; text = name; textSize = 13f; setTextColor(Color.WHITE)
-                          isSelected = (name == selected)
-                          setOnClickListener {
-                              prefs.edit().putString("selected_theme", name).apply()
-                              applyActiveTheme(); renderThemesPanel()
-                          }
+                          layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 80)
+                          background = getDrawable(R.drawable.bg_nav_item)
+                          text = "${item.title}\n(${item.bouquet})"
+                          setTextColor(Color.WHITE)
+                          gravity = android.view.Gravity.START or android.view.Gravity.CENTER_VERTICAL
+                          setPadding(20, 0, 20, 0)
+                          isAllCaps = false
+                          setOnClickListener { openPlayer(item) }
                       }
-                      binding.themeButtonsGrid.addView(btn)
+                      container.addView(btn)
+                      // Boşluk
+                      val space = View(this)
+                      space.layoutParams = LinearLayout.LayoutParams(1, 10)
+                      container.addView(space)
                   }
               }
 
-              private fun openPlayer(title: String, id: Int, kind: String) {
-                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val user = prefs.getString("xtream_user", "") ?: ""
-                  val pass = prefs.getString("xtream_pass", "") ?: ""
-                  val streamUrl = when (kind) {
-                      "live" -> "$serverBase/live/$user/$pass/$id.ts"
-                      "series" -> "$serverBase/series/$user/$pass/$id.mp4"
-                      else -> "$serverBase/movie/$user/$pass/$id.mp4"
-                  }
-                  startActivity(Intent(this, PlayerActivity::class.java).apply {
-                      putExtra("title", title)
-                      putExtra("stream_url", streamUrl)
-                  })
+              private fun openPlayer(item: MediaItem) {
+                  val ext = if (item.category == "Canlı TV") "ts" else "mp4"
+                  val path = if (item.category == "Canlı TV") "live" else if (item.category == "Diziler") "series" else "movie"
+                  val url = "$serverUrl/$path/$user/$pass/${item.id}.$ext"
+                  val intent = android.content.Intent(this, PlayerActivity::class.java)
+                  intent.putExtra("title", item.title)
+                  intent.putExtra("stream_url", url)
+                  startActivity(intent)
+              }
+
+              private fun fetch(urlStr: String): String? {
+                  return try {
+                      val conn = URL(urlStr).openConnection() as HttpURLConnection
+                      conn.connectTimeout = 8000
+                      conn.readTimeout = 8000
+                      if (conn.responseCode == 200) conn.inputStream.bufferedReader().readText() else null
+                  } catch (e: Exception) { null }
+              }
+              
+              override fun onDestroy() {
+                  super.onDestroy()
+                  slideHandler.removeCallbacks(slideRunnable)
               }
           }
           EOF
