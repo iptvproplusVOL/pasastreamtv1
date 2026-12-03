@@ -22,7 +22,7 @@ jobs:
 
       - name: Create project files
         run: |
-          mkdir -p app/src/main/java/com/pasastream/player app/src/main/res/layout app/src/main/res/values app/src/main/res/drawable
+          mkdir -p app/src/main/java/com/pasastream/player app/src/main/res/layout app/src/main/res/values app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26
 
           cat << 'EOF' > settings.gradle.kts
           pluginManagement {
@@ -94,6 +94,50 @@ jobs:
               implementation("androidx.leanback:leanback:1.0.0")
               implementation("com.google.android.material:material:1.12.0")
           }
+          EOF
+
+          cat << 'EOF' > app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+              <application
+                  android:allowBackup="true"
+                  android:icon="@drawable/ic_pasastream_logo"
+                  android:label="@string/app_name"
+                  android:supportsRtl="true"
+                  android:usesCleartextTraffic="true"
+                  android:theme="@style/Theme.PasastreamApp">
+
+                  <activity
+                      android:name=".SplashActivity"
+                      android:exported="true"
+                      android:theme="@style/Theme.PasastreamApp">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="false"
+                      android:theme="@style/Theme.PasastreamApp" />
+
+                  <activity
+                      android:name=".LoginActivity"
+                      android:exported="false"
+                      android:theme="@style/Theme.PasastreamApp" />
+
+                  <activity
+                      android:name=".PlayerActivity"
+                      android:exported="false"
+                      android:theme="@style/Theme.PasastreamApp" />
+
+              </application>
+          </manifest>
           EOF
 
           cat << 'EOF' > app/src/main/res/values/strings.xml
@@ -1278,6 +1322,50 @@ jobs:
           </LinearLayout>
           EOF
 
+          cat << 'EOF' > app/src/main/res/layout/activity_player.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="#000000"
+              android:gravity="center"
+              android:orientation="vertical">
+
+              <TextView
+                  android:id="@+id/tvPlayerTitle"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:padding="14dp"
+                  android:text="Pasastreamtv Oynatıcı"
+                  android:textColor="#FFFFFF"
+                  android:textSize="16sp"
+                  android:textStyle="bold"
+                  android:gravity="center" />
+
+              <TextView
+                  android:id="@+id/tvPlayerInfo"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:padding="10dp"
+                  android:gravity="center"
+                  android:text="Yayın hazırlanıyor..."
+                  android:textColor="#38BDF8"
+                  android:textSize="13sp" />
+
+              <Button
+                  android:id="@+id/btnPlayerClose"
+                  android:layout_width="wrap_content"
+                  android:layout_height="44dp"
+                  android:layout_marginTop="16dp"
+                  android:background="@drawable/bg_card_dark"
+                  android:paddingHorizontal="20dp"
+                  android:text="Kapat"
+                  android:textColor="#FFFFFF"
+                  android:textSize="13sp"
+                  android:textStyle="bold" />
+          </LinearLayout>
+          EOF
+
           cat << 'EOF' > app/src/main/java/com/pasastream/player/DeviceMacProvisioner.kt
           package com.pasastream.player
 
@@ -1655,6 +1743,34 @@ jobs:
           }
           EOF
 
+          cat << 'EOF' > app/src/main/java/com/pasastream/player/PlayerActivity.kt
+          package com.pasastream.player
+
+          import android.os.Bundle
+          import androidx.fragment.app.FragmentActivity
+          import com.pasastream.player.databinding.ActivityPlayerBinding
+
+          class PlayerActivity : FragmentActivity() {
+
+              private lateinit var binding: ActivityPlayerBinding
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  binding = ActivityPlayerBinding.inflate(layoutInflater)
+                  setContentView(binding.root)
+
+                  val title = intent.getStringExtra("title") ?: "Pasastreamtv Oynatıcı"
+                  val info = intent.getStringExtra("info") ?: "Yayın hazırlanıyor..."
+                  binding.tvPlayerTitle.text = title
+                  binding.tvPlayerInfo.text = info
+
+                  binding.btnPlayerClose.setOnClickListener {
+                      finish()
+                  }
+              }
+          }
+          EOF
+
           cat << 'EOF' > app/src/main/java/com/pasastream/player/MainActivity.kt
           package com.pasastream.player
 
@@ -1672,7 +1788,6 @@ jobs:
           import android.text.TextWatcher
           import android.view.View
           import android.widget.Button
-          import android.widget.GridLayout
           import android.widget.LinearLayout
           import android.widget.TextView
           import androidx.fragment.app.FragmentActivity
@@ -2576,616 +2691,126 @@ jobs:
                       }
 
                   val baseTitle = if (kind == "series") "Diziler" else "Filmler"
-                  binding.tvVodGridHeading.text = if (q.isEmpty()) {
-                      "$baseTitle • En Son Yüklenenler En Üstte"
-                  } else {
-                      "$baseTitle • Arama: \"$vodSearchQuery\" (${sourceList.size})"
-                  }
+                  binding.tvVodGridHeading.text = "$baseTitle • ${sourceList.size} içerik • En Son Yüklenenler En Üstte"
 
                   sourceList.forEach { item ->
-                      val card = LinearLayout(this).apply {
-                          layoutParams = GridLayout.LayoutParams().apply {
+                      val tile = LinearLayout(this).apply {
+                          orientation = LinearLayout.VERTICAL
+                          layoutParams = android.widget.GridLayout.LayoutParams().apply {
                               width = tileWidthPx
                               height = tileHeightPx
-                              setMargins(dpToPx(6), dpToPx(6), dpToPx(6), dpToPx(6))
+                              setMargins(dpToPx(4), dpToPx(4), dpToPx(4), dpToPx(4))
                           }
-                          background = getDrawable(R.drawable.bg_hero_card)
-                          orientation = LinearLayout.VERTICAL
-                          gravity = android.view.Gravity.CENTER
+                          background = getDrawable(R.drawable.bg_card_dark)
                           isFocusable = true
-                          isFocusableInTouchMode = true
+                          isClickable = true
                           setPadding(dpToPx(8), dpToPx(8), dpToPx(8), dpToPx(8))
                           setOnClickListener {
                               openPlayer(item.title, item.id, kind, item.bouquet, item.description)
                           }
                       }
-                      val logoView = android.widget.ImageView(this).apply {
-                          layoutParams = LinearLayout.LayoutParams(dpToPx(64), dpToPx(64))
-                          setImageResource(R.drawable.ic_pasastream_logo)
-                      }
                       val titleView = TextView(this).apply {
-                          layoutParams = LinearLayout.LayoutParams(
-                              LinearLayout.LayoutParams.MATCH_PARENT,
-                              LinearLayout.LayoutParams.WRAP_CONTENT
-                          ).apply {
-                              topMargin = dpToPx(6)
-                          }
-                          maxLines = 2
-                          ellipsize = android.text.TextUtils.TruncateAt.END
-                          gravity = android.view.Gravity.CENTER
                           text = item.title
-                          textSize = 11f
                           setTextColor(Color.WHITE)
-                          setTypeface(typeface, android.graphics.Typeface.BOLD)
+                          textSize = 12f
+                          maxLines = 3
+                          ellipsize = android.text.TextUtils.TruncateAt.END
                       }
-                      val rateView = TextView(this).apply {
-                          layoutParams = LinearLayout.LayoutParams(
-                              LinearLayout.LayoutParams.MATCH_PARENT,
-                              LinearLayout.LayoutParams.WRAP_CONTENT
-                          ).apply {
-                              topMargin = dpToPx(2)
-                          }
-                          gravity = android.view.Gravity.CENTER
-                          text = "Puan ${item.rating}"
-                          textSize = 10f
+                      val metaView = TextView(this).apply {
+                          text = "${item.bouquet} ★ ${item.rating}"
                           setTextColor(Color.parseColor("#38BDF8"))
+                          textSize = 10f
+                          maxLines = 1
                       }
-                      card.addView(logoView)
-                      card.addView(titleView)
-                      card.addView(rateView)
-                      binding.vodPosterGrid.addView(card)
+                      tile.addView(titleView)
+                      tile.addView(metaView)
+                      binding.vodPosterGrid.addView(tile)
                   }
               }
 
               private fun renderSettingsPanel() {
                   binding.settingsListContainer.removeAllViews()
+                  binding.settingsListContainer.columnCount = 4
                   val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val settingsEntries = listOf(
-                      Triple("📋", "oynatma listesi ekle", "playlist"),
-                      Triple("🔒", "Ebeveyn kontrolü", "parental_lock"),
-                      Triple("📝", "Kayıt listesini değiştir", "record_list"),
-                      Triple("🌐", "Dili değiştir", "lang"),
-                      Triple("🎛", "Düzeni değiştir", "ui_layout"),
-                      Triple("🙈", "Canlı kategorileri gizle", "hide_live"),
-                      Triple("🙈", "Vod kategorilerini gizle", "hide_vod"),
-                      Triple("🙈", "Seri kategorilerini gizle", "hide_series"),
-                      Triple("🗑", "Clear History Channels", "clear_ch"),
-                      Triple("🗑", "Geçmiş Filmleri Temizle", "clear_mv"),
-                      Triple("🗑", "Geçmiş Serisini Temizle", "clear_sr"),
-                      Triple("⇅", "Canlı yayın sıralama", "sort_mode"),
-                      Triple("📺", "Live Stream Format", "stream_format"),
-                      Triple("↻", "Change Player", "player_engine"),
-                      Triple("▶", "Harici oynaticilari seç", "external_player"),
-                      Triple("⚙", "Otomatik", "auto_mode"),
-                      Triple("🕒", "Zaman dilimi", "timezone"),
-                      Triple("💳", "Altyazı Ayarları", "subtitle_mode"),
-                      Triple("🖥", "Select Device Type", "device_type"),
-                      Triple("⬇", "ŞİMDİ GÜNCELLE", "update_now")
+                  val settingLabels = listOf(
+                      "Cihaz MAC", "Ebeveyn Kilidi", "Kayıt Listesi", "Dil",
+                      "Arayüz Düzeni", "Canlı TV Gizle", "Film Gizle", "Dizi Gizle",
+                      "Geçmişi Temizle", "Favorileri Temizle", "Önbelleği Temizle",
+                      "Sıralama Modu", "Yayın Formatı", "Oynatıcı Motoru",
+                      "Harici Oynatıcı", "Otomatik Mod", "Saat Dilimi",
+                      "Altyazı Konumu", "Cihaz Tipi", "Uygulama Sürümü"
                   )
-
-                  settingsEntries.forEachIndexed { index, (iconGlyph, label, actionKey) ->
-                      val currentVal = formatSettingValue(index, prefs)
-                      val tile = LinearLayout(this).apply {
-                          layoutParams = GridLayout.LayoutParams().apply {
+                  settingLabels.forEachIndexed { index, label ->
+                      val tile = Button(this).apply {
+                          layoutParams = android.widget.GridLayout.LayoutParams().apply {
                               width = 0
-                              columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
-                              height = dpToPx(72)
-                              setMargins(dpToPx(5), dpToPx(5), dpToPx(5), dpToPx(5))
+                              height = dpToPx(64)
+                              columnSpec = android.widget.GridLayout.spec(android.widget.GridLayout.UNDEFINED, 1f)
+                              setMargins(dpToPx(4), dpToPx(4), dpToPx(4), dpToPx(4))
                           }
                           background = getDrawable(R.drawable.bg_settings_tile)
-                          orientation = LinearLayout.HORIZONTAL
-                          gravity = android.view.Gravity.CENTER_VERTICAL
                           isFocusable = true
-                          isFocusableInTouchMode = true
-                          setPadding(dpToPx(12), dpToPx(8), dpToPx(12), dpToPx(8))
-                          setOnClickListener {
-                              val message = applySettingToggle(index, actionKey, label, prefs)
-                              showStatusMessage(message)
-                              renderSettingsPanel()
-                          }
-                      }
-
-                      val iconTv = TextView(this).apply {
-                          layoutParams = LinearLayout.LayoutParams(
-                              LinearLayout.LayoutParams.WRAP_CONTENT,
-                              LinearLayout.LayoutParams.WRAP_CONTENT
-                          ).apply {
-                              marginEnd = dpToPx(10)
-                          }
-                          text = iconGlyph
-                          textSize = 16f
-                          setTextColor(Color.parseColor("#E2E8F0"))
-                      }
-
-                      val textCol = LinearLayout(this).apply {
-                          layoutParams = LinearLayout.LayoutParams(
-                              0,
-                              LinearLayout.LayoutParams.WRAP_CONTENT,
-                              1f
-                          )
-                          orientation = LinearLayout.VERTICAL
-                      }
-
-                      val labelTv = TextView(this).apply {
-                          layoutParams = LinearLayout.LayoutParams(
-                              LinearLayout.LayoutParams.MATCH_PARENT,
-                              LinearLayout.LayoutParams.WRAP_CONTENT
-                          )
                           maxLines = 2
-                          text = label
-                          textSize = 12f
-                          setTextColor(if (index == 19) Color.parseColor("#38BDF8") else Color.WHITE)
-                          setTypeface(typeface, if (index == 19) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
-                      }
-
-                      val valTv = TextView(this).apply {
-                          layoutParams = LinearLayout.LayoutParams(
-                              LinearLayout.LayoutParams.MATCH_PARENT,
-                              LinearLayout.LayoutParams.WRAP_CONTENT
-                          ).apply {
-                              topMargin = dpToPx(2)
-                          }
-                          maxLines = 1
-                          text = "Durum: $currentVal"
+                          text = "$label\n${formatSettingValue(index, prefs)}"
                           textSize = 10f
-                          setTextColor(Color.parseColor("#38BDF8"))
+                          setTextColor(Color.WHITE)
+                          setOnClickListener {
+                              binding.tvSettingsHeaderStatus.text = "$label • ${formatSettingValue(index, prefs)}"
+                          }
                       }
-
-                      textCol.addView(labelTv)
-                      textCol.addView(valTv)
-                      tile.addView(iconTv)
-                      tile.addView(textCol)
                       binding.settingsListContainer.addView(tile)
-                  }
-              }
-
-              private fun applySettingToggle(
-                  index: Int,
-                  actionKey: String,
-                  label: String,
-                  prefs: SharedPreferences
-              ): String {
-                  return when (actionKey) {
-                      "playlist" -> {
-                          startActivity(Intent(this, LoginActivity::class.java))
-                          "$label • Giriş ekranı açıldı (${formatSettingValue(index, prefs)})"
-                      }
-                      "parental_lock" -> {
-                          val next = !prefs.getBoolean("parental_lock", false)
-                          prefs.edit().putBoolean("parental_lock", next).apply()
-                          "$label: ${if (next) "AÇIK" else "KAPALI"}"
-                      }
-                      "record_list" -> {
-                          val cur = prefs.getString("record_list", "Liste 1") ?: "Liste 1"
-                          val next = if (cur == "Liste 1") "Liste 2" else "Liste 1"
-                          prefs.edit().putString("record_list", next).apply()
-                          "$label: $next seçildi"
-                      }
-                      "lang" -> {
-                          val cur = prefs.getString("lang", "TR") ?: "TR"
-                          val next = when (cur) {
-                              "TR" -> "DE"
-                              "DE" -> "EN"
-                              else -> "TR"
-                          }
-                          prefs.edit().putString("lang", next).apply()
-                          "$label: $next seçildi"
-                      }
-                      "ui_layout" -> {
-                          val cur = prefs.getString("ui_layout", "Ana Vitrin") ?: "Ana Vitrin"
-                          val next = if (cur == "Ana Vitrin") "Geniş Kart Görünümü" else "Ana Vitrin"
-                          prefs.edit().putString("ui_layout", next).apply()
-                          "$label: $next"
-                      }
-                      "hide_live" -> {
-                          val next = !prefs.getBoolean("hide_live", false)
-                          prefs.edit().putBoolean("hide_live", next).apply()
-                          binding.navLiveTv.visibility = if (next) View.GONE else View.VISIBLE
-                          "$label: ${if (next) "GİZLİ (AÇIK)" else "GÖRÜNÜR (KAPALI)"}"
-                      }
-                      "hide_vod" -> {
-                          val next = !prefs.getBoolean("hide_vod", false)
-                          prefs.edit().putBoolean("hide_vod", next).apply()
-                          binding.navMovies.visibility = if (next) View.GONE else View.VISIBLE
-                          "$label: ${if (next) "GİZLİ (AÇIK)" else "GÖRÜNÜR (KAPALI)"}"
-                      }
-                      "hide_series" -> {
-                          val next = !prefs.getBoolean("hide_series", false)
-                          prefs.edit().putBoolean("hide_series", next).apply()
-                          binding.navSeries.visibility = if (next) View.GONE else View.VISIBLE
-                          "$label: ${if (next) "GİZLİ (AÇIK)" else "GÖRÜNÜR (KAPALI)"}"
-                      }
-                      "clear_ch" -> {
-                          prefs.edit().remove("history_channels").apply()
-                          "$label • Kanal geçmişi temizlendi"
-                      }
-                      "clear_mv" -> {
-                          prefs.edit().remove("history_movies").apply()
-                          "$label • Film geçmişi temizlendi"
-                      }
-                      "clear_sr" -> {
-                          prefs.edit().remove("history_series").apply()
-                          "$label • Dizi geçmişi temizlendi"
-                      }
-                      "sort_mode" -> {
-                          val cur = prefs.getString("sort_mode", "Varsayılan") ?: "Varsayılan"
-                          val next = when (cur) {
-                              "Varsayılan" -> "A-Z"
-                              "A-Z" -> "Z-A"
-                              else -> "Varsayılan"
-                          }
-                          prefs.edit().putString("sort_mode", next).apply()
-                          "$label: $next"
-                      }
-                      "stream_format" -> {
-                          val cur = prefs.getString("stream_format", "TS") ?: "TS"
-                          val next = when (cur) {
-                              "TS" -> "M3U8"
-                              "M3U8" -> "MP4"
-                              else -> "TS"
-                          }
-                          prefs.edit().putString("stream_format", next).apply()
-                          "$label: $next seçildi"
-                      }
-                      "player_engine" -> {
-                          val cur = prefs.getString("player_engine", "Dahili Oynatıcı") ?: "Dahili Oynatıcı"
-                          val next = if (cur == "Dahili Oynatıcı") "ExoPlayer Modu" else "Dahili Oynatıcı"
-                          prefs.edit().putString("player_engine", next).apply()
-                          "$label: $next"
-                      }
-                      "external_player" -> {
-                          val cur = prefs.getString("external_player", "Kapalı") ?: "Kapalı"
-                          val next = when (cur) {
-                              "Kapalı" -> "VLC"
-                              "VLC" -> "MX Player"
-                              else -> "Kapalı"
-                          }
-                          prefs.edit().putString("external_player", next).apply()
-                          "$label: $next"
-                      }
-                      "auto_mode" -> {
-                          val next = !prefs.getBoolean("auto_mode", true)
-                          prefs.edit().putBoolean("auto_mode", next).apply()
-                          "$label: ${if (next) "AÇIK" else "KAPALI"}"
-                      }
-                      "timezone" -> {
-                          val cur = prefs.getString("timezone", "UTC+3") ?: "UTC+3"
-                          val next = when (cur) {
-                              "UTC+3" -> "UTC+1"
-                              "UTC+1" -> "UTC+0"
-                              else -> "UTC+3"
-                          }
-                          prefs.edit().putString("timezone", next).apply()
-                          "$label: $next seçildi"
-                      }
-                      "subtitle_mode" -> {
-                          val cur = prefs.getString("subtitle_mode", "Orta") ?: "Orta"
-                          val next = when (cur) {
-                              "Orta" -> "Büyük"
-                              "Büyük" -> "Kapalı"
-                              else -> "Orta"
-                          }
-                          prefs.edit().putString("subtitle_mode", next).apply()
-                          "$label: $next"
-                      }
-                      "device_type" -> {
-                          val cur = prefs.getString("device_type", "Android TV") ?: "Android TV"
-                          val next = if (cur == "Android TV") "Mobil / Tablet" else "Android TV"
-                          prefs.edit().putString("device_type", next).apply()
-                          "$label: $next seçildi"
-                      }
-                      "update_now" -> {
-                          syncCatalogsFromAccount(forceRefresh = true)
-                          prefs.edit().putLong("last_sync_at", System.currentTimeMillis()).apply()
-                          "$label • Önbellek ve içerikler güncellendi"
-                      }
-                      else -> "$label • Güncellendi"
                   }
               }
 
               private fun renderThemesPanel() {
                   binding.themeButtonsGrid.removeAllViews()
-                  val columns = 3
-                  binding.themeButtonsGrid.columnCount = columns
-                  val screenWidthPx = resources.displayMetrics.widthPixels
-                  val areaWidthPx = (screenWidthPx - dpToPx(220)).coerceAtLeast(dpToPx(420))
-                  val tileWidthPx = ((areaWidthPx - dpToPx(24) - dpToPx(12 * columns)) / columns).coerceAtLeast(dpToPx(125))
-
+                  binding.themeButtonsGrid.columnCount = 3
                   val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val activeTheme = prefs.getString("selected_theme", "Pasastream Mor-Mavi") ?: "Pasastream Mor-Mavi"
-                  binding.tvThemeHeader.text = "Temalar • Aktif Tema: $activeTheme"
-
+                  val selected = prefs.getString("selected_theme", "Pasastream Mor-Mavi")
                   themePresets.forEach { (name, hex) ->
-                      val themeColor = Color.parseColor(hex)
                       val btn = Button(this).apply {
-                          layoutParams = GridLayout.LayoutParams().apply {
-                              width = tileWidthPx
-                              height = dpToPx(48)
+                          layoutParams = android.widget.GridLayout.LayoutParams().apply {
+                              width = 0
+                              height = dpToPx(56)
+                              columnSpec = android.widget.GridLayout.spec(android.widget.GridLayout.UNDEFINED, 1f)
                               setMargins(dpToPx(6), dpToPx(6), dpToPx(6), dpToPx(6))
                           }
-                          background = makeCardShape(
-                              if (name == activeTheme) "#26183E" else "#12141E",
-                              themeColor,
-                              if (name == activeTheme) 2.5f else 1.5f,
-                              10f
-                          )
+                          background = makeGradientCard(Color.parseColor(hex), Color.parseColor("#11101C"), Color.parseColor(hex), 12f)
                           isFocusable = true
-                          maxLines = 1
-                          ellipsize = android.text.TextUtils.TruncateAt.END
-                          text = if (name == activeTheme) "★ $name" else name
+                          text = name
                           textSize = 11f
-                          setTextColor(themeColor)
-                          setTypeface(typeface, android.graphics.Typeface.BOLD)
+                          setTextColor(Color.WHITE)
+                          isSelected = (name == selected)
                           setOnClickListener {
                               prefs.edit().putString("selected_theme", name).apply()
                               applyActiveTheme()
                               renderThemesPanel()
-                              showStatusMessage("Tema aktif edildi: $name")
                           }
                       }
                       binding.themeButtonsGrid.addView(btn)
                   }
               }
 
-              private fun openPlayer(title: String, streamId: Int, kind: String, bouquet: String, desc: String) {
+              private fun openPlayer(title: String, id: Int, kind: String, bouquet: String, description: String) {
                   val intent = Intent(this, PlayerActivity::class.java).apply {
-                      putStringArrayListExtra("channel_list", arrayListOf(title))
-                      putIntegerArrayListExtra("stream_ids", arrayListOf(streamId))
-                      putStringArrayListExtra("bouquet_list", arrayListOf(bouquet))
-                      putStringArrayListExtra("desc_list", arrayListOf(desc))
-                      putExtra("channel_index", 0)
-                      putExtra("media_kind", kind)
+                      putExtra("title", title)
+                      putExtra("id", id)
+                      putExtra("kind", kind)
+                      putExtra("bouquet", bouquet)
+                      putExtra("info", "$bouquet • $description")
                   }
                   startActivity(intent)
               }
           }
           EOF
 
-          cat << 'EOF' > app/src/main/java/com/pasastream/player/PlayerActivity.kt
-          package com.pasastream.player
-
-          import android.content.Context
-          import android.net.Uri
-          import android.os.Bundle
-          import android.view.KeyEvent
-          import android.view.View
-          import androidx.fragment.app.FragmentActivity
-          import com.pasastream.player.databinding.ActivityPlayerBinding
-
-          class PlayerActivity : FragmentActivity() {
-
-              private lateinit var binding: ActivityPlayerBinding
-              private var channelList: List<String> = listOf("TRT Spor HD")
-              private var streamIds: List<Int> = listOf(101)
-              private var bouquetList: List<String> = listOf("Pasastreamtv")
-              private var descList: List<String> = listOf("Canlı yayın akışı")
-              private var currentIndex = 0
-              private var mediaKind = "live"
-              private var seekSeconds = 0
-              private var isPlaying = true
-              private var isFavorite = false
-
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  binding = ActivityPlayerBinding.inflate(layoutInflater)
-                  setContentView(binding.root)
-
-                  val incomingList = intent.getStringArrayListExtra("channel_list")
-                  val incomingIds = intent.getIntegerArrayListExtra("stream_ids")
-                  val incomingBouquets = intent.getStringArrayListExtra("bouquet_list")
-                  val incomingDescs = intent.getStringArrayListExtra("desc_list")
-                  if (!incomingList.isNullOrEmpty()) channelList = incomingList
-                  if (!incomingIds.isNullOrEmpty()) streamIds = incomingIds
-                  if (!incomingBouquets.isNullOrEmpty()) bouquetList = incomingBouquets
-                  if (!incomingDescs.isNullOrEmpty()) descList = incomingDescs
-
-                  currentIndex = intent.getIntExtra("channel_index", 0).coerceIn(0, channelList.lastIndex)
-                  mediaKind = intent.getStringExtra("media_kind") ?: "live"
-
-                  loadChannelAt(currentIndex, resetSeek = true)
-
-                  binding.btnPrevChannel.setOnClickListener { stepChannel(-1) }
-                  binding.btnNextChannel.setOnClickListener { stepChannel(1) }
-                  binding.btnExitPlayer.setOnClickListener { finish() }
-
-                  binding.btnRewind10.setOnClickListener { seekBy(-10) }
-                  binding.btnForward10.setOnClickListener { seekBy(10) }
-
-                  binding.btnTogglePlay.setOnClickListener {
-                      isPlaying = !isPlaying
-                      if (isPlaying) {
-                          binding.videoViewPlayer.start()
-                          binding.btnTogglePlay.text = "Duraklat"
-                          binding.tvPlayerCenterStage.text = "YAYIN OYNATILIYOR"
-                      } else {
-                          binding.videoViewPlayer.pause()
-                          binding.btnTogglePlay.text = "Oynat"
-                          binding.tvPlayerCenterStage.text = "DURAKLATILDI"
-                      }
-                      updateOverlayText()
-                  }
-
-                  binding.btnFavorite.setOnClickListener {
-                      isFavorite = !isFavorite
-                      syncFavoriteState(saveChange = true)
-                  }
-
-                  binding.videoViewPlayer.setOnPreparedListener { mp ->
-                      mp.start()
-                      binding.layoutStreamStatus.visibility = View.GONE
-                      binding.tvPlayerCenterStage.text = "CANLI AKIŞ AKTİF"
-                  }
-
-                  binding.videoViewPlayer.setOnErrorListener { _, _, _ ->
-                      binding.layoutStreamStatus.visibility = View.VISIBLE
-                      binding.tvPlayerCenterStage.text = "AKIŞ YÜKLENİYOR / BAĞLANTI KONTROL EDİN"
-                      true
-                  }
-              }
-
-              private fun seekBy(deltaSec: Int) {
-                  seekSeconds = (seekSeconds + deltaSec).coerceAtLeast(0)
-                  val currentMs = binding.videoViewPlayer.currentPosition.coerceAtLeast(0)
-                  val targetMs = (currentMs + deltaSec * 1000).coerceAtLeast(0)
-                  binding.videoViewPlayer.seekTo(targetMs)
-                  updateOverlayText()
-              }
-
-              private fun stepChannel(delta: Int) {
-                  if (channelList.isEmpty()) return
-                  currentIndex = (currentIndex + delta + channelList.size) % channelList.size
-                  loadChannelAt(currentIndex, resetSeek = true)
-              }
-
-              private fun resolveStreamUri(streamId: Int): String {
-                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val mode = prefs.getString("login_mode", "XTREAM") ?: "XTREAM"
-                  val ext = when (prefs.getString("stream_format", "TS")) {
-                      "M3U8" -> "m3u8"
-                      "MP4" -> "mp4"
-                      else -> "ts"
-                  }
-                  return when (mode) {
-                      "M3U" -> prefs.getString("m3u_url", "")?.trim().orEmpty()
-                      "XTREAM" -> {
-                          val host = "https://pasatvapp.com"
-                          val u = prefs.getString("xtream_user", "")?.trim() ?: ""
-                          val p = prefs.getString("xtream_pass", "")?.trim() ?: ""
-                          if (u.isNotEmpty() && p.isNotEmpty() && streamId > 0) {
-                              val pathSeg = when (mediaKind) {
-                                  "movie" -> "movie/$u/$p/$streamId.mp4"
-                                  "series" -> "series/$u/$p/$streamId.mp4"
-                                  else -> "live/$u/$p/$streamId.$ext"
-                              }
-                              "$host/$pathSeg"
-                          } else {
-                              "$host/live/$streamId.$ext"
-                          }
-                      }
-                      else -> {
-                          val mac = prefs.getString("mac_address", null)?.trim()?.uppercase()
-                              ?: DeviceMacProvisioner.getOrCreateLocalMac(this)
-                          "https://pasatvapp.com/stalker_portal/c/?type=$mediaKind&mac=$mac&stream=$streamId"
-                      }
-                  }
-              }
-
-              private fun loadChannelAt(index: Int, resetSeek: Boolean) {
-                  val channel = channelList.getOrElse(index) { "TRT Spor HD" }
-                  val streamId = streamIds.getOrElse(index) { 101 }
-                  if (resetSeek) {
-                      seekSeconds = 0
-                  }
-                  isPlaying = true
-                  binding.btnTogglePlay.text = "Duraklat"
-                  binding.tvNowPlayingTitle.text = channel
-
-                  val url = resolveStreamUri(streamId)
-                  binding.layoutStreamStatus.visibility = View.VISIBLE
-                  binding.tvPlayerCenterStage.text = "YAYIN BAĞLANIYOR..."
-                  binding.tvStreamEndpoint.text = "Akış Hazırlanıyor..."
-                  binding.videoViewPlayer.setVideoURI(Uri.parse(url))
-                  binding.videoViewPlayer.start()
-
-                  val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val favSet = prefs.getStringSet("favorites", emptySet()) ?: emptySet()
-                  isFavorite = favSet.any { it.contains(channel) }
-                  syncFavoriteState(saveChange = false)
-                  updateOverlayText()
-              }
-
-              private fun syncFavoriteState(saveChange: Boolean) {
-                  val channel = channelList.getOrElse(currentIndex) { "TRT Spor HD" }
-                  if (saveChange) {
-                      val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                      val favSet = (prefs.getStringSet("favorites", mutableSetOf()) ?: emptySet()).toMutableSet()
-                      val existing = favSet.firstOrNull { it.contains(channel) }
-                      if (isFavorite) {
-                          if (existing == null) favSet.add(channel)
-                      } else if (existing != null) {
-                          favSet.remove(existing)
-                      }
-                      prefs.edit().putStringSet("favorites", favSet).apply()
-                  }
-                  binding.btnFavorite.text = if (isFavorite) "Favoride ★" else "Favori"
-              }
-
-              override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-                  return when (keyCode) {
-                      KeyEvent.KEYCODE_DPAD_LEFT -> {
-                          seekBy(-10)
-                          true
-                      }
-                      KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                          seekBy(10)
-                          true
-                      }
-                      KeyEvent.KEYCODE_DPAD_UP -> {
-                          stepChannel(-1)
-                          true
-                      }
-                      KeyEvent.KEYCODE_DPAD_DOWN -> {
-                          stepChannel(1)
-                          true
-                      }
-                      else -> super.onKeyDown(keyCode, event)
-                  }
-              }
-
-              private fun updateOverlayText() {
-                  val stateLabel = if (isPlaying) "Canlı / Aktif" else "Duraklatıldı"
-                  val bouquet = bouquetList.getOrElse(currentIndex) { "Pasastreamtv" }
-                  val desc = descList.getOrElse(currentIndex) { "" }
-                  binding.tvEpgInfo.text = "[$bouquet] $stateLabel • Konum: ${seekSeconds} sn${if (desc.isNotBlank()) " • $desc" else ""}"
-              }
-          }
-          EOF
-
-          cat << 'EOF' > app/src/main/AndroidManifest.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <uses-feature android:name="android.software.leanback" android:required="false" />
-              <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
-              <application
-                  android:allowBackup="true"
-                  android:banner="@drawable/tv_banner_pasastream"
-                  android:icon="@drawable/ic_pasastream_logo"
-                  android:label="@string/app_name"
-                  android:roundIcon="@drawable/ic_pasastream_logo"
-                  android:supportsRtl="true"
-                  android:theme="@style/Theme.PasastreamApp"
-                  android:usesCleartextTraffic="true">
-                  <activity
-                      android:name=".SplashActivity"
-                      android:exported="true"
-                      android:screenOrientation="sensorLandscape">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                          <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="false"
-                      android:screenOrientation="sensorLandscape" />
-                  <activity
-                      android:name=".LoginActivity"
-                      android:exported="false"
-                      android:screenOrientation="sensorLandscape" />
-                  <activity
-                      android:name=".PlayerActivity"
-                      android:exported="false"
-                      android:screenOrientation="sensorLandscape" />
-              </application>
-          </manifest>
-          EOF
-
       - name: Build Debug APK
-        run: gradle assembleDebug
+        run: |
+          gradle wrapper --gradle-version 8.9
+          ./gradlew assembleDebug --stacktrace
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: pasastream-debug-apk
+          name: Pasastream-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
