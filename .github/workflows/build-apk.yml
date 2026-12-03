@@ -238,6 +238,42 @@ jobs:
           </selector>
           EOF
 
+          cat << 'EOF' > app/src/main/res/drawable/bg_login_field_active.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#08141E" />
+              <corners android:radius="10dp" />
+              <stroke
+                  android:width="2dp"
+                  android:color="#14B8A6" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_login_field_idle.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#0B111C" />
+              <corners android:radius="10dp" />
+              <stroke
+                  android:width="1.5dp"
+                  android:color="#475569" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_login_submit_btn.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <gradient
+                  android:angle="0"
+                  android:endColor="#9333EA"
+                  android:startColor="#14B8A6" />
+              <corners android:radius="26dp" />
+          </shape>
+          EOF
+
           cat << 'EOF' > app/src/main/res/layout/activity_splash.xml
           <?xml version="1.0" encoding="utf-8"?>
           <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -294,46 +330,165 @@ jobs:
           <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
-              android:background="@drawable/bg_pasastream_screen"
+              android:background="#061017"
               android:fillViewport="true">
+
               <LinearLayout
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
+                  android:gravity="center_horizontal"
                   android:orientation="vertical"
-                  android:padding="24dp">
-                  <LinearLayout
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:gravity="center_vertical"
-                      android:orientation="horizontal">
-                      <ImageView
-                          android:layout_width="48dp"
-                          android:layout_height="48dp"
-                          android:layout_marginEnd="12dp"
-                          android:contentDescription="Pasastreamtv Logo"
-                          android:src="@drawable/ic_pasastream_logo" />
-                      <TextView
-                          android:id="@+id/tvLoginTitle"
-                          android:layout_width="0dp"
-                          android:layout_height="wrap_content"
-                          android:layout_weight="1"
-                          android:text="Pasastreamtv GİRİŞ"
-                          android:textColor="#E2E8F0"
-                          android:textSize="22sp"
-                          android:textStyle="bold" />
-                      <Button android:id="@+id/btnLangTr" android:layout_width="54dp" android:layout_height="40dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_card_dark" android:focusable="true" android:text="TR" android:textColor="#FFFFFF" />
-                      <Button android:id="@+id/btnLangDe" android:layout_width="54dp" android:layout_height="40dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_card_dark" android:focusable="true" android:text="DE" android:textColor="#FFFFFF" />
-                      <Button android:id="@+id/btnLangEn" android:layout_width="54dp" android:layout_height="40dp" android:background="@drawable/bg_card_dark" android:focusable="true" android:text="EN" android:textColor="#FFFFFF" />
-                  </LinearLayout>
+                  android:paddingHorizontal="28dp"
+                  android:paddingVertical="20dp">
 
                   <LinearLayout
                       android:layout_width="match_parent"
                       android:layout_height="wrap_content"
-                      android:layout_marginTop="16dp"
+                      android:gravity="end|center_vertical"
                       android:orientation="horizontal">
-                      <Button android:id="@+id/btnModeMac" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:background="@drawable/bg_card_dark" android:focusable="true" android:text="MAC KODU" android:textColor="#C084FC" android:textStyle="bold" />
-                      <Button android:id="@+id/btnModeXtream" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:background="@drawable/bg_card_dark" android:focusable="true" android:text="XTREAM KOD" android:textColor="#38BDF8" android:textStyle="bold" />
-                      <Button android:id="@+id/btnModeM3u" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="@drawable/bg_card_dark" android:focusable="true" android:text="M3U LİNK" android:textColor="#FFFFFF" android:textStyle="bold" />
+                      <Button android:id="@+id/btnModeMac" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_card_dark" android:focusable="true" android:paddingHorizontal="10dp" android:text="MAC" android:textColor="#C084FC" android:textSize="11sp" android:textStyle="bold" />
+                      <Button android:id="@+id/btnModeXtream" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_card_dark" android:focusable="true" android:paddingHorizontal="10dp" android:text="XTREAM" android:textColor="#38BDF8" android:textSize="11sp" android:textStyle="bold" />
+                      <Button android:id="@+id/btnModeM3u" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginEnd="10dp" android:background="@drawable/bg_card_dark" android:focusable="true" android:paddingHorizontal="10dp" android:text="M3U" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                      <Button android:id="@+id/btnLangTr" android:layout_width="40dp" android:layout_height="34dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_card_dark" android:focusable="true" android:text="TR" android:textColor="#FFFFFF" android:textSize="11sp" />
+                      <Button android:id="@+id/btnLangDe" android:layout_width="40dp" android:layout_height="34dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_card_dark" android:focusable="true" android:text="DE" android:textColor="#FFFFFF" android:textSize="11sp" />
+                      <Button android:id="@+id/btnLangEn" android:layout_width="40dp" android:layout_height="34dp" android:background="@drawable/bg_card_dark" android:focusable="true" android:text="EN" android:textColor="#FFFFFF" android:textSize="11sp" />
+                  </LinearLayout>
+
+                  <ImageView
+                      android:id="@+id/ivLoginLogo"
+                      android:layout_width="84dp"
+                      android:layout_height="84dp"
+                      android:layout_marginTop="4dp"
+                      android:contentDescription="Pasastreamtv Logo"
+                      android:src="@drawable/ic_pasastream_logo" />
+
+                  <TextView
+                      android:id="@+id/tvLoginTitle"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="8dp"
+                      android:text="Pasastreamtv"
+                      android:textColor="#FFFFFF"
+                      android:textSize="26sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/tvLoginBrandSub"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="2dp"
+                      android:text="Pasastreamtv"
+                      android:textColor="#2DD4BF"
+                      android:textSize="13sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/tvLoginSubtitle"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="2dp"
+                      android:text="Hesap bilgilerinizi girin"
+                      android:textColor="#94A3B8"
+                      android:textSize="12sp" />
+
+                  <LinearLayout
+                      android:id="@+id/panelXtream"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="16dp"
+                      android:orientation="vertical">
+
+                      <FrameLayout
+                          android:layout_width="match_parent"
+                          android:layout_height="62dp">
+
+                          <LinearLayout
+                              android:id="@+id/boxUsernameField"
+                              android:layout_width="match_parent"
+                              android:layout_height="52dp"
+                              android:layout_gravity="bottom"
+                              android:background="@drawable/bg_login_field_active"
+                              android:gravity="center_vertical"
+                              android:orientation="horizontal"
+                              android:paddingHorizontal="14dp">
+
+                              <TextView
+                                  android:layout_width="wrap_content"
+                                  android:layout_height="wrap_content"
+                                  android:layout_marginEnd="10dp"
+                                  android:text="👤"
+                                  android:textSize="16sp" />
+
+                              <EditText
+                                  android:id="@+id/etXtreamUser"
+                                  android:layout_width="0dp"
+                                  android:layout_height="match_parent"
+                                  android:layout_weight="1"
+                                  android:background="@android:color/transparent"
+                                  android:focusable="true"
+                                  android:focusableInTouchMode="true"
+                                  android:hint="Kullanıcı Adı"
+                                  android:inputType="text"
+                                  android:textColor="#FFFFFF"
+                                  android:textColorHint="#64748B"
+                                  android:textSize="14sp" />
+                          </LinearLayout>
+
+                          <TextView
+                              android:id="@+id/tvFloatingUserLabel"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:layout_marginStart="14dp"
+                              android:background="#061017"
+                              android:paddingHorizontal="6dp"
+                              android:text="Kullanıcı Adı"
+                              android:textColor="#2DD4BF"
+                              android:textSize="11sp"
+                              android:textStyle="bold" />
+                      </FrameLayout>
+
+                      <LinearLayout
+                          android:id="@+id/boxPasswordField"
+                          android:layout_width="match_parent"
+                          android:layout_height="52dp"
+                          android:layout_marginTop="12dp"
+                          android:background="@drawable/bg_login_field_idle"
+                          android:gravity="center_vertical"
+                          android:orientation="horizontal"
+                          android:paddingHorizontal="14dp">
+
+                          <TextView
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:layout_marginEnd="10dp"
+                              android:text="🔒"
+                              android:textSize="15sp" />
+
+                          <EditText
+                              android:id="@+id/etXtreamPass"
+                              android:layout_width="0dp"
+                              android:layout_height="match_parent"
+                              android:layout_weight="1"
+                              android:background="@android:color/transparent"
+                              android:focusable="true"
+                              android:focusableInTouchMode="true"
+                              android:hint="Şifre"
+                              android:inputType="textPassword"
+                              android:textColor="#FFFFFF"
+                              android:textColorHint="#64748B"
+                              android:textSize="14sp" />
+
+                          <TextView
+                              android:id="@+id/btnTogglePasswordVisibility"
+                              android:layout_width="36dp"
+                              android:layout_height="36dp"
+                              android:background="@drawable/bg_card_dark"
+                              android:clickable="true"
+                              android:focusable="true"
+                              android:gravity="center"
+                              android:text="👁"
+                              android:textSize="14sp" />
+                      </LinearLayout>
                   </LinearLayout>
 
                   <LinearLayout
@@ -341,58 +496,33 @@ jobs:
                       android:layout_width="match_parent"
                       android:layout_height="wrap_content"
                       android:layout_marginTop="16dp"
-                      android:orientation="vertical">
+                      android:orientation="vertical"
+                      android:visibility="gone">
+
                       <TextView
                           android:id="@+id/tvMacAssignedLabel"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
-                          android:layout_marginBottom="8dp"
-                          android:text="Cihaza Atanan MAC Kodu:"
-                          android:textColor="#38BDF8"
-                          android:textSize="13sp"
+                          android:layout_marginBottom="6dp"
+                          android:text="Cihaza Atanan MAC Kodu"
+                          android:textColor="#2DD4BF"
+                          android:textSize="12sp"
                           android:textStyle="bold" />
+
                       <EditText
                           android:id="@+id/etMacAddress"
                           android:layout_width="match_parent"
-                          android:layout_height="50dp"
-                          android:background="@drawable/bg_card_dark"
+                          android:layout_height="52dp"
+                          android:background="@drawable/bg_login_field_active"
+                          android:focusable="true"
+                          android:focusableInTouchMode="true"
                           android:hint="00:1A:79:XX:XX:XX"
                           android:inputType="textCapCharacters"
                           android:paddingHorizontal="14dp"
                           android:textColor="#FFFFFF"
-                          android:textColorHint="#7A84A6"
+                          android:textColorHint="#64748B"
                           android:textSize="15sp"
                           android:textStyle="bold" />
-                  </LinearLayout>
-
-                  <LinearLayout
-                      android:id="@+id/panelXtream"
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="16dp"
-                      android:orientation="vertical"
-                      android:visibility="gone">
-                      <EditText
-                          android:id="@+id/etXtreamUser"
-                          android:layout_width="match_parent"
-                          android:layout_height="48dp"
-                          android:background="@drawable/bg_card_dark"
-                          android:hint="Kullanıcı Adı"
-                          android:inputType="text"
-                          android:paddingHorizontal="14dp"
-                          android:textColor="#FFFFFF"
-                          android:textColorHint="#7A84A6" />
-                      <EditText
-                          android:id="@+id/etXtreamPass"
-                          android:layout_width="match_parent"
-                          android:layout_height="48dp"
-                          android:layout_marginTop="10dp"
-                          android:background="@drawable/bg_card_dark"
-                          android:hint="Şifre"
-                          android:inputType="textPassword"
-                          android:paddingHorizontal="14dp"
-                          android:textColor="#FFFFFF"
-                          android:textColorHint="#7A84A6" />
                   </LinearLayout>
 
                   <LinearLayout
@@ -402,27 +532,75 @@ jobs:
                       android:layout_marginTop="16dp"
                       android:orientation="vertical"
                       android:visibility="gone">
+
                       <EditText
                           android:id="@+id/etM3uUrl"
                           android:layout_width="match_parent"
-                          android:layout_height="48dp"
-                          android:background="@drawable/bg_card_dark"
+                          android:layout_height="52dp"
+                          android:background="@drawable/bg_login_field_active"
+                          android:focusable="true"
+                          android:focusableInTouchMode="true"
                           android:hint="M3U / M3U8 Playlist URL"
                           android:inputType="textUri"
                           android:paddingHorizontal="14dp"
                           android:textColor="#FFFFFF"
-                          android:textColorHint="#7A84A6" />
+                          android:textColorHint="#64748B"
+                          android:textSize="14sp" />
                   </LinearLayout>
 
                   <LinearLayout
                       android:layout_width="match_parent"
                       android:layout_height="wrap_content"
-                      android:layout_marginTop="20dp"
+                      android:layout_marginTop="12dp"
+                      android:gravity="center_vertical"
                       android:orientation="horizontal">
-                      <Button android:id="@+id/btnSaveLogin" android:layout_width="0dp" android:layout_height="52dp" android:layout_marginEnd="12dp" android:layout_weight="1" android:background="@drawable/bg_card_dark" android:focusable="true" android:text="Kaydet ve Yayın Yükle" android:textColor="#38BDF8" android:textStyle="bold" />
-                      <Button android:id="@+id/btnBackMain" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:background="@drawable/bg_card_dark" android:focusable="true" android:text="Ana Menü" android:textColor="#C084FC" android:textStyle="bold" />
+
+                      <CheckBox
+                          android:id="@+id/cbRememberMe"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_weight="1"
+                          android:buttonTint="#14B8A6"
+                          android:checked="true"
+                          android:focusable="true"
+                          android:text="Beni hatırla"
+                          android:textColor="#E2E8F0"
+                          android:textSize="13sp" />
+
+                      <Button
+                          android:id="@+id/btnBackMain"
+                          android:layout_width="wrap_content"
+                          android:layout_height="34dp"
+                          android:background="@drawable/bg_card_dark"
+                          android:focusable="true"
+                          android:paddingHorizontal="12dp"
+                          android:text="Ana Menü"
+                          android:textColor="#C084FC"
+                          android:textSize="11sp"
+                          android:textStyle="bold" />
                   </LinearLayout>
-                  <TextView android:id="@+id/tvLoginStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Cihaz MAC kodu hazırlanıyor..." android:textColor="#B0B8D4" android:textSize="13sp" />
+
+                  <Button
+                      android:id="@+id/btnSaveLogin"
+                      android:layout_width="match_parent"
+                      android:layout_height="50dp"
+                      android:layout_marginTop="14dp"
+                      android:background="@drawable/bg_login_submit_btn"
+                      android:focusable="true"
+                      android:text="Giriş Yap"
+                      android:textColor="#061017"
+                      android:textSize="15sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/tvLoginStatus"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="10dp"
+                      android:gravity="center"
+                      android:text="Pasastreamtv • Hesap bilgileri hazır"
+                      android:textColor="#94A3B8"
+                      android:textSize="12sp" />
               </LinearLayout>
           </ScrollView>
           EOF
@@ -757,6 +935,7 @@ jobs:
 
           import android.content.Context
           import android.os.Bundle
+          import android.text.InputType
           import android.view.View
           import androidx.fragment.app.FragmentActivity
           import com.pasastream.player.databinding.ActivityLoginBinding
@@ -764,7 +943,8 @@ jobs:
           class LoginActivity : FragmentActivity() {
 
               private lateinit var binding: ActivityLoginBinding
-              private var currentMode = "MAC"
+              private var currentMode = "XTREAM"
+              private var passwordVisible = false
               private val hiddenServerUrl = "https://pasatvapp.com/"
 
               override fun onCreate(savedInstanceState: Bundle?) {
@@ -773,26 +953,56 @@ jobs:
                   setContentView(binding.root)
 
                   val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  currentMode = prefs.getString("login_mode", "MAC") ?: "MAC"
+                  currentMode = prefs.getString("login_mode", "XTREAM") ?: "XTREAM"
+                  val remember = prefs.getBoolean("remember_login", true)
+                  binding.cbRememberMe.isChecked = remember
 
                   val assignedMac = DeviceMacProvisioner.getOrCreateLocalMac(this)
                   val savedMac = prefs.getString("mac_address", assignedMac)
                   binding.etMacAddress.setText(if (savedMac.isNullOrBlank()) assignedMac else savedMac)
 
-                  binding.etXtreamUser.setText(prefs.getString("xtream_user", ""))
-                  binding.etXtreamPass.setText(prefs.getString("xtream_pass", ""))
-                  binding.etM3uUrl.setText(prefs.getString("m3u_url", ""))
+                  if (remember) {
+                      binding.etXtreamUser.setText(prefs.getString("xtream_user", ""))
+                      binding.etXtreamPass.setText(prefs.getString("xtream_pass", ""))
+                      binding.etM3uUrl.setText(prefs.getString("m3u_url", ""))
+                  }
 
                   switchMode(currentMode)
                   var lang = prefs.getString("lang", "TR") ?: "TR"
                   updateLangTexts(lang)
+
+                  binding.etXtreamUser.setOnFocusChangeListener { _, hasFocus ->
+                      binding.boxUsernameField.setBackgroundResource(
+                          if (hasFocus) R.drawable.bg_login_field_active else R.drawable.bg_login_field_idle
+                      )
+                  }
+
+                  binding.etXtreamPass.setOnFocusChangeListener { _, hasFocus ->
+                      binding.boxPasswordField.setBackgroundResource(
+                          if (hasFocus) R.drawable.bg_login_field_active else R.drawable.bg_login_field_idle
+                      )
+                  }
+
+                  binding.btnTogglePasswordVisibility.setOnClickListener {
+                      passwordVisible = !passwordVisible
+                      if (passwordVisible) {
+                          binding.etXtreamPass.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                          binding.btnTogglePasswordVisibility.text = "🙈"
+                      } else {
+                          binding.etXtreamPass.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                          binding.btnTogglePasswordVisibility.text = "👁"
+                      }
+                      binding.etXtreamPass.setSelection(binding.etXtreamPass.text.length)
+                  }
 
                   DeviceMacProvisioner.ensureServerAssignedMac(this) { serverMac ->
                       runOnUiThread {
                           if (binding.etMacAddress.text.toString().isBlank()) {
                               binding.etMacAddress.setText(serverMac)
                           }
-                          binding.tvLoginStatus.text = "Cihaz MAC Kodu: $serverMac"
+                          if (currentMode == "MAC") {
+                              binding.tvLoginStatus.text = "Pasastreamtv • MAC: $serverMac"
+                          }
                       }
                   }
 
@@ -822,27 +1032,28 @@ jobs:
                       val xUser = binding.etXtreamUser.text.toString().trim()
                       val xPass = binding.etXtreamPass.text.toString().trim()
                       val m3uUrl = binding.etM3uUrl.text.toString().trim()
+                      val keepSaved = binding.cbRememberMe.isChecked
 
                       val displayUser = when (currentMode) {
-                          "XTREAM" -> if (xUser.isEmpty()) macAddr else xUser
+                          "MAC" -> macAddr
                           "M3U" -> if (m3uUrl.isEmpty()) macAddr else "M3U-Liste"
-                          else -> macAddr
+                          else -> if (xUser.isEmpty()) macAddr else xUser
                       }
 
                       prefs.edit()
                           .putString("login_mode", currentMode)
+                          .putBoolean("remember_login", keepSaved)
                           .putString("mac_portal", hiddenServerUrl)
                           .putString("xtream_host", hiddenServerUrl)
                           .putString("assigned_device_mac", macAddr)
                           .putString("mac_address", macAddr)
-                          .putString("xtream_user", xUser)
-                          .putString("xtream_pass", xPass)
-                          .putString("m3u_url", m3uUrl)
+                          .putString("xtream_user", if (keepSaved) xUser else "")
+                          .putString("xtream_pass", if (keepSaved) xPass else "")
+                          .putString("m3u_url", if (keepSaved) m3uUrl else "")
                           .putString("username", displayUser)
                           .putBoolean("is_logged_in", true)
                           .apply()
 
-                      binding.tvLoginStatus.text = "Kaydedildi • MAC: $macAddr"
                       finish()
                   }
 
@@ -853,34 +1064,56 @@ jobs:
 
               private fun switchMode(mode: String) {
                   currentMode = mode
-                  binding.panelMac.visibility = if (mode == "MAC") View.VISIBLE else View.GONE
                   binding.panelXtream.visibility = if (mode == "XTREAM") View.VISIBLE else View.GONE
+                  binding.panelMac.visibility = if (mode == "MAC") View.VISIBLE else View.GONE
                   binding.panelM3u.visibility = if (mode == "M3U") View.VISIBLE else View.GONE
-                  binding.btnModeMac.isSelected = (mode == "MAC")
                   binding.btnModeXtream.isSelected = (mode == "XTREAM")
+                  binding.btnModeMac.isSelected = (mode == "MAC")
                   binding.btnModeM3u.isSelected = (mode == "M3U")
                   val macNow = binding.etMacAddress.text.toString().trim().ifEmpty { DeviceMacProvisioner.getOrCreateLocalMac(this) }
-                  binding.tvLoginStatus.text = "Mod: $mode • Cihaz MAC: $macNow"
+                  binding.tvLoginStatus.text = if (mode == "MAC") {
+                      "Pasastreamtv • MAC: $macNow"
+                  } else {
+                      "Pasastreamtv • Hesap bilgilerinizi girin"
+                  }
               }
 
               private fun updateLangTexts(lang: String) {
                   when (lang) {
                       "DE" -> {
-                          binding.tvLoginTitle.text = "Pasastreamtv LOGIN"
-                          binding.tvMacAssignedLabel.text = "Zugewiesener Geräte-MAC-Code:"
-                          binding.btnSaveLogin.text = "Speichern & Laden"
-                          binding.btnBackMain.text = "Hauptmenü"
+                          binding.tvLoginTitle.text = "Pasastreamtv"
+                          binding.tvLoginBrandSub.text = "Pasastreamtv"
+                          binding.tvLoginSubtitle.text = "Kontodaten eingeben"
+                          binding.tvFloatingUserLabel.text = "Benutzername"
+                          binding.etXtreamUser.hint = "Benutzername"
+                          binding.etXtreamPass.hint = "Passwort"
+                          binding.tvMacAssignedLabel.text = "Zugewiesener Geräte-MAC-Code"
+                          binding.cbRememberMe.text = "Angemeldet bleiben"
+                          binding.btnSaveLogin.text = "Anmelden"
+                          binding.btnBackMain.text = "Menü"
                       }
                       "EN" -> {
-                          binding.tvLoginTitle.text = "Pasastreamtv LOGIN"
-                          binding.tvMacAssignedLabel.text = "Assigned Device MAC Code:"
-                          binding.btnSaveLogin.text = "Save & Load Streams"
-                          binding.btnBackMain.text = "Main Menu"
+                          binding.tvLoginTitle.text = "Pasastreamtv"
+                          binding.tvLoginBrandSub.text = "Pasastreamtv"
+                          binding.tvLoginSubtitle.text = "Enter your account details"
+                          binding.tvFloatingUserLabel.text = "Username"
+                          binding.etXtreamUser.hint = "Username"
+                          binding.etXtreamPass.hint = "Password"
+                          binding.tvMacAssignedLabel.text = "Assigned Device MAC Code"
+                          binding.cbRememberMe.text = "Remember me"
+                          binding.btnSaveLogin.text = "Sign In"
+                          binding.btnBackMain.text = "Menu"
                       }
                       else -> {
-                          binding.tvLoginTitle.text = "Pasastreamtv GİRİŞ"
-                          binding.tvMacAssignedLabel.text = "Cihaza Atanan MAC Kodu:"
-                          binding.btnSaveLogin.text = "Kaydet ve Yayın Yükle"
+                          binding.tvLoginTitle.text = "Pasastreamtv"
+                          binding.tvLoginBrandSub.text = "Pasastreamtv"
+                          binding.tvLoginSubtitle.text = "Hesap bilgilerinizi girin"
+                          binding.tvFloatingUserLabel.text = "Kullanıcı Adı"
+                          binding.etXtreamUser.hint = "Kullanıcı Adı"
+                          binding.etXtreamPass.hint = "Şifre"
+                          binding.tvMacAssignedLabel.text = "Cihaza Atanan MAC Kodu"
+                          binding.cbRememberMe.text = "Beni hatırla"
+                          binding.btnSaveLogin.text = "Giriş Yap"
                           binding.btnBackMain.text = "Ana Menü"
                       }
                   }
@@ -1537,7 +1770,7 @@ jobs:
 
               private fun resolveStreamUri(streamId: Int): String {
                   val prefs = getSharedPreferences("pasastream_prefs", Context.MODE_PRIVATE)
-                  val mode = prefs.getString("login_mode", "MAC") ?: "MAC"
+                  val mode = prefs.getString("login_mode", "XTREAM") ?: "XTREAM"
                   val ext = when (prefs.getString("stream_format", "TS")) {
                       "M3U8" -> "m3u8"
                       "MP4" -> "mp4"
@@ -1581,7 +1814,7 @@ jobs:
                   val url = resolveStreamUri(streamId)
                   binding.layoutStreamStatus.visibility = View.VISIBLE
                   binding.tvPlayerCenterStage.text = "YAYIN BAĞLANIYOR..."
-                  binding.tvStreamEndpoint.text = "MAC Akışı Hazırlanıyor..."
+                  binding.tvStreamEndpoint.text = "Akış Hazırlanıyor..."
                   binding.videoViewPlayer.setVideoURI(Uri.parse(url))
                   binding.videoViewPlayer.start()
 
