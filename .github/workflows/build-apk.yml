@@ -69,8 +69,8 @@ jobs:
                   applicationId = "com.pasastream.player"
                   minSdk = 24
                   targetSdk = 35
-                  versionCode = 4
-                  versionName = "4.0.0"
+                  versionCode = 6
+                  versionName = "6.0.0"
               }
 
               compileOptions {
@@ -93,6 +93,7 @@ jobs:
               implementation("androidx.fragment:fragment-ktx:1.8.4")
               implementation("androidx.leanback:leanback:1.0.0")
               implementation("com.google.android.material:material:1.12.0")
+              implementation("com.github.bumptech.glide:glide:4.16.0")
           }
           EOF
 
@@ -132,7 +133,7 @@ jobs:
           cat << 'EOF' > app/src/main/res/values/strings.xml
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <string name="app_name">PASA TV</string>
+              <string name="app_name">Pasastreamtv</string>
           </resources>
           EOF
 
@@ -140,29 +141,25 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
               <style name="Theme.PasastreamApp" parent="Theme.AppCompat.NoActionBar">
-                  <item name="colorPrimary">#1A1612</item>
-                  <item name="colorAccent">#D4AF37</item>
-                  <item name="android:windowBackground">@color/black_bg</item>
+                  <item name="colorPrimary">#7C3AED</item>
+                  <item name="colorAccent">#38BDF8</item>
               </style>
-              <color name="black_bg">#0D0D0D</color>
-              <color name="gold">#D4AF37</color>
-              <color name="dark_gray">#1A1A1A</color>
           </resources>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/bg_main_screen.xml
+          cat << 'EOF' > app/src/main/res/drawable/bg_pasastream_screen.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <solid android:color="#0D0D0D" />
+              <gradient android:angle="315" android:centerColor="#141118" android:endColor="#1D142B" android:startColor="#0E0D12" />
           </shape>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/bg_sidebar.xml
+          cat << 'EOF' > app/src/main/res/drawable/bg_sidebar_panel.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <solid android:color="#1A1A1A" />
-              <corners android:topRightRadius="20dp" android:bottomRightRadius="20dp" />
-              <stroke android:width="1dp" android:color="#333333" />
+              <solid android:color="#19161E" />
+              <corners android:bottomRightRadius="16dp" android:topRightRadius="16dp" />
+              <stroke android:width="1dp" android:color="#3B2E54" />
           </shape>
           EOF
 
@@ -171,52 +168,43 @@ jobs:
           <selector xmlns:android="http://schemas.android.com/apk/res/android">
               <item android:state_focused="true">
                   <shape android:shape="rectangle">
-                      <solid android:color="#332B1F" />
-                      <corners android:radius="12dp" />
-                      <stroke android:width="1.5dp" android:color="#D4AF37" />
+                      <solid android:color="#2E1B4E" />
+                      <corners android:radius="10dp" />
+                      <stroke android:width="2dp" android:color="#38BDF8" />
                   </shape>
               </item>
               <item android:state_selected="true">
                   <shape android:shape="rectangle">
-                      <solid android:color="#262015" />
-                      <corners android:radius="12dp" />
-                      <stroke android:width="1.5dp" android:color="#D4AF37" />
+                      <solid android:color="#24163D" />
+                      <corners android:radius="10dp" />
+                      <stroke android:width="1.5dp" android:color="#C084FC" />
                   </shape>
               </item>
               <item>
                   <shape android:shape="rectangle">
-                      <solid android:color="#00000000" />
-                      <corners android:radius="12dp" />
+                      <solid android:color="#211D28" />
+                      <corners android:radius="10dp" />
+                      <stroke android:width="1dp" android:color="#342E42" />
                   </shape>
               </item>
           </selector>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/bg_gradient_bottom.xml
+          cat << 'EOF' > app/src/main/res/drawable/bg_hero_card.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <gradient
-                  android:angle="90"
-                  android:startColor="#00000000"
-                  android:centerColor="#AA000000"
-                  android:endColor="#EE000000" />
+              <gradient android:angle="135" android:centerColor="#1E1338" android:endColor="#0F233A" android:startColor="#2C1347" />
+              <corners android:radius="16dp" />
+              <stroke android:width="1.5dp" android:color="#6D28D9" />
           </shape>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/btn_action_dark.xml
+          cat << 'EOF' > app/src/main/res/drawable/bg_glass_overlay.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <solid android:color="#262626" />
-              <corners android:radius="20dp" />
-              <stroke android:width="1dp" android:color="#333333" />
-          </shape>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/btn_action_gold.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <solid android:color="#E5C158" />
-              <corners android:radius="20dp" />
+              <solid android:color="#CC14111D" />
+              <corners android:radius="14dp" />
+              <stroke android:width="1dp" android:color="#80A855F7" />
           </shape>
           EOF
 
@@ -225,25 +213,68 @@ jobs:
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp" android:height="108dp"
               android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#1A1612" android:pathData="M0,0h108v108h-108z" />
-              <path android:fillColor="#D4AF37" android:strokeColor="#F3E5AB" android:strokeWidth="2"
-                  android:pathData="M54,10 L65,35 L92,35 L70,52 L78,78 L54,62 L30,78 L38,52 L16,35 L43,35 Z" />
-              <path android:fillColor="#1A1612" android:pathData="M40,40 L68,40 L68,70 L40,70 Z" />
-              <path android:fillColor="#D4AF37" android:pathData="M46,45 L62,55 L46,65 Z" />
+              <path android:fillColor="#050512" android:pathData="M0,0h108v108h-108z" />
+              <path android:fillColor="#9B30FF" android:strokeColor="#38BDF8" android:strokeWidth="2.5"
+                  android:pathData="M28,18 L66,18 C79,18 86,26 86,38 C86,50 79,58 66,58 L44,58 L44,90 L28,90 Z" />
+              <path android:fillColor="#050512" android:pathData="M44,30 L64,30 C69,30 72,33 72,38 C72,43 69,46 64,46 L44,46 Z" />
+              <path android:fillColor="#E9D5FF" android:pathData="M49,31 L65,38 L49,45 Z" />
           </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_card_dark.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <selector xmlns:android="http://schemas.android.com/apk/res/android">
+              <item android:state_focused="true">
+                  <shape android:shape="rectangle">
+                      <solid android:color="#241542" />
+                      <corners android:radius="10dp" />
+                      <stroke android:width="3dp" android:color="#38BDF8" />
+                  </shape>
+              </item>
+              <item android:state_selected="true">
+                  <shape android:shape="rectangle">
+                      <solid android:color="#191030" />
+                      <corners android:radius="10dp" />
+                      <stroke android:width="2dp" android:color="#C084FC" />
+                  </shape>
+              </item>
+              <item>
+                  <shape android:shape="rectangle">
+                      <solid android:color="#12141E" />
+                      <corners android:radius="10dp" />
+                      <stroke android:width="1.5dp" android:color="#4C1D95" />
+                  </shape>
+              </item>
+          </selector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_login_field_active.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#08141E" />
+              <corners android:radius="10dp" />
+              <stroke android:width="2dp" android:color="#38BDF8" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/bg_login_submit_btn.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <gradient android:angle="0" android:endColor="#9333EA" android:startColor="#38BDF8" />
+              <corners android:radius="26dp" />
+          </shape>
           EOF
 
           cat << 'EOF' > app/src/main/res/layout/activity_splash.xml
           <?xml version="1.0" encoding="utf-8"?>
           <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent" android:layout_height="match_parent"
-              android:background="#0D0D0D">
-              <LinearLayout android:id="@+id/layoutSplashCenter"
-                  android:layout_width="wrap_content" android:layout_height="wrap_content"
+              android:background="@drawable/bg_pasastream_screen">
+              <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
                   android:layout_gravity="center" android:gravity="center" android:orientation="vertical">
-                  <ImageView android:layout_width="140dp" android:layout_height="140dp" android:src="@drawable/ic_pasastream_logo" />
-                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"
-                      android:text="PASA TV" android:textColor="#D4AF37" android:textSize="36sp" android:textStyle="bold" android:letterSpacing="0.1" />
+                  <ImageView android:layout_width="112dp" android:layout_height="112dp" android:layout_marginBottom="12dp" android:src="@drawable/ic_pasastream_logo" />
+                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pasastreamtv" android:textColor="#E2E8F0" android:textSize="32sp" android:textStyle="bold" />
+                  <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="220dp" android:layout_height="4dp" android:layout_marginTop="24dp" android:indeterminate="true" android:indeterminateTint="#A855F7" />
               </LinearLayout>
           </FrameLayout>
           EOF
@@ -252,43 +283,26 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent" android:layout_height="match_parent"
-              android:background="#0D0D0D" android:fillViewport="true">
+              android:background="#061017" android:fillViewport="true">
               <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                   android:gravity="center_horizontal" android:orientation="vertical"
-                  android:paddingHorizontal="40dp" android:paddingVertical="60dp">
+                  android:paddingHorizontal="28dp" android:paddingVertical="40dp">
 
-                  <ImageView android:layout_width="120dp" android:layout_height="120dp" android:src="@drawable/ic_pasastream_logo" />
-                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp"
-                      android:text="PASA TV" android:textColor="#D4AF37" android:textSize="32sp" android:textStyle="bold" />
-                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="40dp"
-                      android:text="Lütfen hesap bilgilerinizi girin" android:textColor="#AAAAAA" android:textSize="14sp" />
+                  <ImageView android:layout_width="84dp" android:layout_height="84dp" android:src="@drawable/ic_pasastream_logo" />
+                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Pasastreamtv" android:textColor="#FFFFFF" android:textSize="26sp" android:textStyle="bold" />
+                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Hesap bilgilerinizi girin" android:textColor="#94A3B8" android:textSize="12sp" />
 
-                  <EditText android:id="@+id/etXtreamServer"
-                      android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginBottom="16dp"
-                      android:background="@drawable/btn_action_dark" android:hint="Sunucu URL (Örn: http://conimonitv.xyz:8080)"
-                      android:textColor="#FFFFFF" android:textColorHint="#777777" android:paddingHorizontal="20dp" android:inputType="textUri" />
+                  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:orientation="vertical">
+                      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:text="Sunucu URL (Xtream Codes)" android:textColor="#38BDF8" android:textSize="11sp" android:textStyle="bold" />
+                      <EditText android:id="@+id/etXtreamServer" android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_login_field_active" android:hint="http://conimonitv.xyz:8080" android:inputType="textUri" android:paddingHorizontal="14dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="13sp" />
+                      
+                      <EditText android:id="@+id/etXtreamUser" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="12dp" android:background="@drawable/bg_login_field_active" android:hint="Kullanıcı Adı" android:inputType="text" android:paddingHorizontal="14dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="14sp" />
+                      <EditText android:id="@+id/etXtreamPass" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="12dp" android:background="@drawable/bg_login_field_active" android:hint="Şifre" android:inputType="textPassword" android:paddingHorizontal="14dp" android:textColor="#FFFFFF" android:textColorHint="#64748B" android:textSize="14sp" />
+                  </LinearLayout>
 
-                  <EditText android:id="@+id/etXtreamUser"
-                      android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginBottom="16dp"
-                      android:background="@drawable/btn_action_dark" android:hint="Kullanıcı Adı"
-                      android:textColor="#FFFFFF" android:textColorHint="#777777" android:paddingHorizontal="20dp" android:inputType="text" />
-
-                  <EditText android:id="@+id/etXtreamPass"
-                      android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginBottom="24dp"
-                      android:background="@drawable/btn_action_dark" android:hint="Şifre"
-                      android:textColor="#FFFFFF" android:textColorHint="#777777" android:paddingHorizontal="20dp" android:inputType="textPassword" />
-
-                  <Button android:id="@+id/btnSaveLogin"
-                      android:layout_width="match_parent" android:layout_height="55dp"
-                      android:background="@drawable/btn_action_gold" android:text="GİRİŞ YAP"
-                      android:textColor="#000000" android:textSize="16sp" android:textStyle="bold" />
-
-                  <TextView android:id="@+id/tvLoginStatus"
-                      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
-                      android:gravity="center" android:textColor="#FF5555" android:textSize="13sp" />
-
-                  <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                      android:layout_marginTop="20dp" android:visibility="gone" android:indeterminateTint="#D4AF37" />
+                  <Button android:id="@+id/btnSaveLogin" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="24dp" android:background="@drawable/bg_login_submit_btn" android:text="Giriş Yap" android:textColor="#061017" android:textSize="15sp" android:textStyle="bold" />
+                  <TextView android:id="@+id/tvLoginStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center" android:textColor="#FF5555" android:textSize="12sp" />
+                  <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:visibility="gone" android:indeterminateTint="#38BDF8" />
               </LinearLayout>
           </ScrollView>
           EOF
@@ -296,139 +310,77 @@ jobs:
           cat << 'EOF' > app/src/main/res/layout/activity_main.xml
           <?xml version="1.0" encoding="utf-8"?>
           <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent" android:layout_height="match_parent"
-              android:background="#0D0D0D" android:orientation="horizontal">
+              android:id="@+id/rootMainLayout" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:background="@drawable/bg_pasastream_screen" android:orientation="horizontal">
 
               <!-- Sol Menü -->
-              <LinearLayout android:layout_width="240dp" android:layout_height="match_parent"
-                  android:background="@drawable/bg_sidebar" android:orientation="vertical" android:padding="16dp">
-                  
-                  <ImageView android:layout_width="90dp" android:layout_height="90dp" android:layout_gravity="center_horizontal"
-                      android:layout_marginBottom="30dp" android:layout_marginTop="10dp" android:src="@drawable/ic_pasastream_logo" />
-
-                  <Button android:id="@+id/navHome" style="@style/NavButton" android:text="🏠  Ana Sayfa" />
-                  <Button android:id="@+id/navLive" style="@style/NavButton" android:text="📺  Canlı TV" />
-                  <Button android:id="@+id/navMovies" style="@style/NavButton" android:text="🎬  Filmler" />
-                  <Button android:id="@+id/navSeries" style="@style/NavButton" android:text="🎞  Diziler" />
-                  <Button android:id="@+id/navSettings" style="@style/NavButton" android:text="⚙  Ayarlar" />
-                  <Button android:id="@+id/navHelp" style="@style/NavButton" android:text="💬  İletişim ve Yardım" />
-                  <Button android:id="@+id/navThemes" style="@style/NavButton" android:text="🎨  Temalar" />
-                  <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
-                  <Button android:id="@+id/navRefresh" style="@style/NavButton" android:text="🔄  Yayını Yenile" android:textColor="#D4AF37" />
-              </LinearLayout>
+              <ScrollView android:id="@+id/sidebarScrollView" android:layout_width="176dp" android:layout_height="match_parent" android:background="@drawable/bg_sidebar_panel" android:fillViewport="true">
+                  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:padding="10dp">
+                      <LinearLayout android:layout_width="match_parent" android:layout_height="68dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_hero_card" android:gravity="center" android:orientation="horizontal" android:padding="6dp">
+                          <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_pasastream_logo" />
+                          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="Pasastreamtv" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
+                      </LinearLayout>
+                      <Button android:id="@+id/navHome" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_nav_item" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="🏠  Ana Sayfa" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
+                      <Button android:id="@+id/navLiveTv" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_nav_item" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="📺  Canlı TV" android:textColor="#E2E8F0" android:textSize="12sp" />
+                      <Button android:id="@+id/navMovies" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_nav_item" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="🎬  Filmler" android:textColor="#E2E8F0" android:textSize="12sp" />
+                      <Button android:id="@+id/navSeries" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_nav_item" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="🎞  Diziler" android:textColor="#E2E8F0" android:textSize="12sp" />
+                      <Button android:id="@+id/navRefresh" android:layout_width="match_parent" android:layout_height="44dp" android:background="@drawable/bg_nav_item" android:gravity="start|center_vertical" android:paddingHorizontal="12dp" android:text="🔄  Yayını Yenile" android:textColor="#C084FC" android:textSize="12sp" android:textStyle="bold" />
+                  </LinearLayout>
+              </ScrollView>
 
               <!-- Sağ İçerik Alanı -->
-              <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+              <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:padding="14dp">
 
-                  <!-- ANA SAYFA (SLAYT) -->
-                  <FrameLayout android:id="@+id/viewHome" android:layout_width="match_parent" android:layout_height="match_parent">
+                  <!-- ANA SAYFA (Afiş ve Açıklamalı Slayt) -->
+                  <FrameLayout android:id="@+id/viewHomeShowcase" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_hero_card">
+                      <!-- Arkaplan Afişi -->
+                      <ImageView android:id="@+id/ivHeroImage" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/ic_pasastream_logo" />
+                      <!-- Okunabilirlik için Karartma -->
+                      <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_glass_overlay" />
                       
-                      <!-- Arkaplan Görseli -->
-                      <ImageView android:id="@+id/ivHeroImage" android:layout_width="match_parent" android:layout_height="match_parent"
-                          android:scaleType="centerCrop" android:src="@drawable/ic_pasastream_logo" />
-
-                      <!-- Karartma (Gradient) -->
-                      <View android:layout_width="match_parent" android:layout_height="match_parent"
-                          android:background="@drawable/bg_gradient_bottom" />
-
-                      <!-- İçerik Bilgileri -->
-                      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:layout_gravity="bottom" android:orientation="vertical" android:padding="40dp">
-
-                          <TextView android:id="@+id/tvHeroTag" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                              android:text="Son Eklenenler • YENİ" android:textColor="#D4AF37" android:textSize="14sp" android:textStyle="bold" />
-
-                          <TextView android:id="@+id/tvHeroTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-                              android:layout_marginTop="8dp" android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold" />
-
-                          <TextView android:id="@+id/tvHeroMeta" android:layout_width="match_parent" android:layout_height="wrap_content"
-                              android:layout_marginTop="8dp" android:textColor="#D4AF37" android:textSize="14sp" android:textStyle="bold" />
-
-                          <TextView android:id="@+id/tvHeroDesc" android:layout_width="match_parent" android:layout_height="wrap_content"
-                              android:layout_marginTop="8dp" android:maxLines="2" android:ellipsize="end"
-                              android:textColor="#CCCCCC" android:textSize="14sp" />
-
-                          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                              android:layout_marginTop="20dp" android:orientation="horizontal" android:gravity="center_vertical">
-
-                              <Button android:id="@+id/btnHeroPlay" android:layout_width="wrap_content" android:layout_height="45dp"
-                                  android:background="@drawable/btn_action_gold" android:text="Ayrıntılar" android:textColor="#000000" android:textStyle="bold" android:paddingHorizontal="20dp" />
-                              
-                              <Button android:layout_width="wrap_content" android:layout_height="45dp" android:layout_marginStart="12dp"
-                                  android:background="@drawable/btn_action_dark" android:text="Ara" android:textColor="#FFFFFF" android:paddingHorizontal="20dp" />
-
-                              <Button android:layout_width="wrap_content" android:layout_height="45dp" android:layout_marginStart="12dp"
-                                  android:background="@drawable/btn_action_dark" android:text="İzleme geçmişi" android:textColor="#FFFFFF" android:paddingHorizontal="20dp" />
-
+                      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:orientation="vertical" android:padding="24dp">
+                          <TextView android:id="@+id/tvHeroTag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Son Eklenenler • YENİ" android:textColor="#38BDF8" android:textSize="14sp" android:textStyle="bold" />
+                          <TextView android:id="@+id/tvHeroTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Yükleniyor..." android:textColor="#FFFFFF" android:textSize="28sp" android:textStyle="bold" />
+                          <TextView android:id="@+id/tvHeroMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#C084FC" android:textSize="14sp" android:textStyle="bold" />
+                          <TextView android:id="@+id/tvHeroDesc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:maxLines="3" android:ellipsize="end" android:lineSpacingExtra="4dp" android:textColor="#CBD5E1" android:textSize="13sp" />
+                          
+                          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:gravity="center_vertical" android:orientation="horizontal">
+                              <Button android:id="@+id/btnHeroPlay" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginEnd="16dp" android:background="@drawable/bg_login_submit_btn" android:paddingHorizontal="24dp" android:text="Ayrıntılar" android:textColor="#061017" android:textSize="13sp" android:textStyle="bold" />
                               <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
-
-                              <Button android:id="@+id/btnPrev" android:layout_width="45dp" android:layout_height="45dp"
-                                  android:background="@drawable/btn_action_dark" android:text="◀" android:textColor="#FFFFFF" />
-                              <TextView android:id="@+id/tvCounter" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                  android:layout_marginHorizontal="16dp" android:text="1 / 10" android:textColor="#FFFFFF" android:textSize="14sp" />
-                              <Button android:id="@+id/btnNext" android:layout_width="45dp" android:layout_height="45dp"
-                                  android:background="@drawable/btn_action_dark" android:text="▶" android:textColor="#FFFFFF" />
+                              <Button android:id="@+id/btnSlidePrev" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="8dp" android:background="@drawable/bg_card_dark" android:text="◀" android:textColor="#FFFFFF" />
+                              <TextView android:id="@+id/tvSlideCounter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="1 / 10" android:textColor="#E2E8F0" android:textSize="14sp" android:textStyle="bold" />
+                              <Button android:id="@+id/btnSlideNext" android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/bg_card_dark" android:text="▶" android:textColor="#FFFFFF" />
                           </LinearLayout>
                       </LinearLayout>
                   </FrameLayout>
 
-                  <!-- CANLI TV -->
-                  <LinearLayout android:id="@+id/viewLive" android:layout_width="match_parent" android:layout_height="match_parent"
-                      android:orientation="vertical" android:padding="20dp" android:visibility="gone">
-                      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                          android:text="Canlı TV Kanalları" android:textColor="#FFFFFF" android:textSize="24sp" android:layout_marginBottom="16dp" />
-                      <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
-                          <LinearLayout android:id="@+id/listLive" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                  <!-- CANLI TV LİSTESİ -->
+                  <LinearLayout android:id="@+id/viewLiveTv" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
+                      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Canlı TV Yayınları" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                      <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_card_dark" android:padding="8dp">
+                          <LinearLayout android:id="@+id/liveChannelColumn" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                       </ScrollView>
                   </LinearLayout>
 
-                  <!-- FİLMLER / DİZİLER -->
-                  <LinearLayout android:id="@+id/viewVod" android:layout_width="match_parent" android:layout_height="match_parent"
-                      android:orientation="vertical" android:padding="20dp" android:visibility="gone">
-                      <TextView android:id="@+id/tvVodTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                          android:text="Filmler" android:textColor="#FFFFFF" android:textSize="24sp" android:layout_marginBottom="16dp" />
-                      <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
-                          <LinearLayout android:id="@+id/listVod" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                  <!-- FİLM / DİZİ LİSTESİ -->
+                  <LinearLayout android:id="@+id/viewVodGrid" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
+                      <TextView android:id="@+id/tvVodGridHeading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Filmler" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                      <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_card_dark" android:padding="8dp">
+                          <LinearLayout android:id="@+id/vodPosterGrid" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
                       </ScrollView>
                   </LinearLayout>
-
-                  <!-- DİĞER SEKMELER (Basit Placeholder) -->
-                  <TextView android:id="@+id/viewPlaceholder" android:layout_width="match_parent" android:layout_height="match_parent"
-                      android:gravity="center" android:textColor="#FFFFFF" android:textSize="18sp" android:visibility="gone" />
 
               </FrameLayout>
           </LinearLayout>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/values/styles_nav.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <style name="NavButton">
-                  <item name="android:layout_width">match_parent</item>
-                  <item name="android:layout_height">50dp</item>
-                  <item name="android:layout_marginBottom">4dp</item>
-                  <item name="android:background">@drawable/bg_nav_item</item>
-                  <item name="android:gravity">start|center_vertical</item>
-                  <item name="android:paddingStart">16dp</item>
-                  <item name="android:textColor">#DDDDDD</item>
-                  <item name="android:textSize">14sp</item>
-                  <item name="android:textAllCaps">false</item>
-                  <item name="android:stateListAnimator">@null</item>
-              </style>
-          </resources>
           EOF
 
           cat << 'EOF' > app/src/main/res/layout/activity_player.xml
           <?xml version="1.0" encoding="utf-8"?>
           <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent" android:layout_height="match_parent" android:background="#000000">
-              <TextView android:id="@+id/tvPlayerTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:layout_gravity="top" android:padding="20dp" android:textColor="#FFFFFF" android:textSize="16sp" />
-              <TextView android:id="@+id/tvPlayerUrl" android:layout_width="match_parent" android:layout_height="wrap_content"
-                  android:layout_gravity="center" android:gravity="center" android:textColor="#AAAAAA" android:textSize="12sp" />
-              <Button android:id="@+id/btnPlayerClose" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                  android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="40dp"
-                  android:text="Kapat" android:background="@drawable/btn_action_gold" android:textColor="#000000" android:paddingHorizontal="30dp" />
+              <TextView android:id="@+id/tvPlayerTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="top" android:padding="20dp" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" />
+              <TextView android:id="@+id/tvPlayerUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:textColor="#AAAAAA" android:textSize="12sp" />
+              <Button android:id="@+id/btnPlayerClose" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="40dp" android:text="Kapat" android:background="@drawable/bg_login_submit_btn" android:textColor="#061017" android:paddingHorizontal="30dp" />
           </FrameLayout>
           EOF
 
@@ -595,9 +547,10 @@ jobs:
           import android.os.Looper
           import android.view.View
           import android.widget.Button
+          import android.widget.ImageView
           import android.widget.LinearLayout
-          import android.widget.TextView
           import androidx.fragment.app.FragmentActivity
+          import com.bumptech.glide.Glide
           import com.pasastream.player.databinding.ActivityMainBinding
           import org.json.JSONArray
           import java.net.HttpURLConnection
@@ -612,7 +565,8 @@ jobs:
               val bouquet: String,
               val rating: String,
               val desc: String,
-              val added: Long
+              val added: Long,
+              val posterUrl: String
           )
 
           class MainActivity : FragmentActivity() {
@@ -657,9 +611,7 @@ jobs:
 
               private fun setupNavigation() {
                   val navs = listOf(
-                      binding.navHome to "home", binding.navLive to "live", binding.navMovies to "movie",
-                      binding.navSeries to "series", binding.navSettings to "settings",
-                      binding.navHelp to "help", binding.navThemes to "themes"
+                      binding.navHome to "home", binding.navLiveTv to "live", binding.navMovies to "movie", binding.navSeries to "series"
                   )
                   navs.forEach { (btn, section) ->
                       btn.setOnClickListener {
@@ -672,16 +624,20 @@ jobs:
                   binding.navHome.isSelected = true
                   binding.navRefresh.setOnClickListener { loadDataFromAPI() }
 
-                  binding.btnPrev.setOnClickListener { 
+                  binding.btnSlidePrev.setOnClickListener { 
                       if(recentItems.isNotEmpty()) {
                           slideIndex = if(slideIndex > 0) slideIndex - 1 else recentItems.size - 1
                           updateHeroUI()
+                          slideHandler.removeCallbacks(slideRunnable)
+                          slideHandler.postDelayed(slideRunnable, 5000)
                       }
                   }
-                  binding.btnNext.setOnClickListener { 
+                  binding.btnSlideNext.setOnClickListener { 
                       if(recentItems.isNotEmpty()) {
                           slideIndex = (slideIndex + 1) % recentItems.size
                           updateHeroUI()
+                          slideHandler.removeCallbacks(slideRunnable)
+                          slideHandler.postDelayed(slideRunnable, 5000)
                       }
                   }
                   binding.btnHeroPlay.setOnClickListener {
@@ -691,21 +647,18 @@ jobs:
               }
 
               private fun switchSection(section: String) {
-                  binding.viewHome.visibility = if (section == "home") View.VISIBLE else View.GONE
-                  binding.viewLive.visibility = if (section == "live") View.VISIBLE else View.GONE
-                  binding.viewVod.visibility = if (section == "movie" || section == "series") View.VISIBLE else View.GONE
-                  binding.viewPlaceholder.visibility = if (section == "settings" || section == "help" || section == "themes") View.VISIBLE else View.GONE
+                  binding.viewHomeShowcase.visibility = if (section == "home") View.VISIBLE else View.GONE
+                  binding.viewLiveTv.visibility = if (section == "live") View.VISIBLE else View.GONE
+                  binding.viewVodGrid.visibility = if (section == "movie" || section == "series") View.VISIBLE else View.GONE
 
                   if (section == "movie") {
-                      binding.tvVodTitle.text = "Filmler"
-                      renderList(binding.listVod, movies)
+                      binding.tvVodGridHeading.text = "Filmler (Son Eklenenler En Üstte)"
+                      renderList(binding.vodPosterGrid, movies)
                   } else if (section == "series") {
-                      binding.tvVodTitle.text = "Diziler"
-                      renderList(binding.listVod, series)
+                      binding.tvVodGridHeading.text = "Diziler (Son Eklenenler En Üstte)"
+                      renderList(binding.vodPosterGrid, series)
                   } else if (section == "live") {
-                      renderList(binding.listLive, liveChannels)
-                  } else if (section == "settings" || section == "help" || section == "themes") {
-                      binding.viewPlaceholder.text = "Bu bölüm yapım aşamasındadır."
+                      renderList(binding.liveChannelColumn, liveChannels)
                   }
               }
 
@@ -722,11 +675,20 @@ jobs:
                               liveChannels.clear()
                               for (i in 0 until arr.length()) {
                                   val o = arr.getJSONObject(i)
-                                  liveChannels.add(MediaItem(o.getInt("stream_id"), o.getString("name"), "Canlı TV", "Kanal", "0", "", 0))
+                                  liveChannels.add(MediaItem(
+                                      o.getInt("stream_id"), 
+                                      o.getString("name"), 
+                                      "Canlı TV", 
+                                      o.optString("category_name", "Genel"), 
+                                      "0", 
+                                      "", 
+                                      0,
+                                      o.optString("stream_icon", "")
+                                  ))
                               }
                           }
 
-                          // 2. Filmler (En son eklenen en üstte)
+                          // 2. Filmler
                           val vodJson = fetch("$serverUrl/player_api.php?username=$encU&password=$encP&action=get_vod_streams")
                           if (vodJson != null) {
                               val arr = JSONArray(vodJson)
@@ -734,15 +696,20 @@ jobs:
                               for (i in 0 until arr.length()) {
                                   val o = arr.getJSONObject(i)
                                   movies.add(MediaItem(
-                                      o.getInt("stream_id"), o.getString("name"), "Filmler",
-                                      o.optString("category_name", "Genel"), o.optString("rating", "0"),
-                                      o.optString("plot", ""), o.optLong("added", 0)
+                                      o.getInt("stream_id"), 
+                                      o.getString("name"), 
+                                      "Filmler",
+                                      o.optString("category_name", "Genel"), 
+                                      o.optString("rating", "0"),
+                                      o.optString("plot", "Açıklama yok."), 
+                                      o.optLong("added", 0),
+                                      o.optString("stream_icon", "")
                                   ))
                               }
                               movies.sortByDescending { it.added }
                           }
 
-                          // 3. Diziler (En son eklenen en üstte)
+                          // 3. Diziler
                           val seriesJson = fetch("$serverUrl/player_api.php?username=$encU&password=$encP&action=get_series")
                           if (seriesJson != null) {
                               val arr = JSONArray(seriesJson)
@@ -750,9 +717,14 @@ jobs:
                               for (i in 0 until arr.length()) {
                                   val o = arr.getJSONObject(i)
                                   series.add(MediaItem(
-                                      o.getInt("series_id"), o.getString("name"), "Diziler",
-                                      o.optString("category_name", "Genel"), o.optString("rating", "0"),
-                                      o.optString("plot", ""), o.optLong("last_modified", 0)
+                                      o.getInt("series_id"), 
+                                      o.getString("name"), 
+                                      "Diziler",
+                                      o.optString("category_name", "Genel"), 
+                                      o.optString("rating", "0"),
+                                      o.optString("plot", "Açıklama yok."), 
+                                      o.optLong("last_modified", 0),
+                                      o.optString("cover", "")
                                   ))
                               }
                               series.sortByDescending { it.added }
@@ -766,15 +738,15 @@ jobs:
 
                           runOnUiThread {
                               if (currentSection == "home") updateHeroUI()
-                              if (currentSection == "movie") renderList(binding.listVod, movies)
-                              if (currentSection == "series") renderList(binding.listVod, series)
-                              if (currentSection == "live") renderList(binding.listLive, liveChannels)
+                              if (currentSection == "movie") renderList(binding.vodPosterGrid, movies)
+                              if (currentSection == "series") renderList(binding.vodPosterGrid, series)
+                              if (currentSection == "live") renderList(binding.liveChannelColumn, liveChannels)
                               
                               // Slaytı başlat
                               slideHandler.removeCallbacks(slideRunnable)
                               slideIndex = 0
                               updateHeroUI()
-                              slideHandler.postDelayed(slideRunnable, 5000)
+                              if (recentItems.isNotEmpty()) slideHandler.postDelayed(slideRunnable, 5000)
                           }
                       } catch (e: Exception) {
                           runOnUiThread { 
@@ -792,8 +764,16 @@ jobs:
                   binding.tvHeroTag.text = "Son Eklenenler • YENİ"
                   binding.tvHeroTitle.text = item.title
                   binding.tvHeroMeta.text = "Kategori: ${item.category}  •  ★ ${item.rating}  •  Buket: ${item.bouquet}"
-                  binding.tvHeroDesc.text = item.desc.ifEmpty { "Açıklama bulunmuyor." }
-                  binding.tvCounter.text = "${slideIndex + 1} / ${recentItems.size}"
+                  binding.tvHeroDesc.text = item.desc
+                  binding.tvSlideCounter.text = "${slideIndex + 1} / ${recentItems.size}"
+                  
+                  // Afiş Resmini Yükle (Glide ile)
+                  Glide.with(this)
+                      .load(item.posterUrl)
+                      .placeholder(R.drawable.ic_pasastream_logo)
+                      .error(R.drawable.ic_pasastream_logo)
+                      .centerCrop()
+                      .into(binding.ivHeroImage)
                   
                   // Yumuşak geçiş animasyonu (Alpha)
                   binding.ivHeroImage.alpha = 0f
@@ -803,17 +783,52 @@ jobs:
               private fun renderList(container: LinearLayout, list: List<MediaItem>) {
                   container.removeAllViews()
                   list.forEach { item ->
-                      val btn = Button(this).apply {
-                          layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 80)
-                          background = getDrawable(R.drawable.bg_nav_item)
-                          text = "${item.title}\n(${item.bouquet})"
-                          setTextColor(Color.WHITE)
-                          gravity = android.view.Gravity.START or android.view.Gravity.CENTER_VERTICAL
-                          setPadding(20, 0, 20, 0)
-                          isAllCaps = false
+                      // Liste öğesi için yatay düzen
+                      val row = LinearLayout(this).apply {
+                          orientation = LinearLayout.HORIZONTAL
+                          layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 120)
+                          background = getDrawable(R.drawable.bg_card_dark)
+                          setPadding(16, 16, 16, 16)
                           setOnClickListener { openPlayer(item) }
                       }
-                      container.addView(btn)
+
+                      // Küçük Afiş Resmi
+                      val img = ImageView(this).apply {
+                          layoutParams = LinearLayout.LayoutParams(80, 120)
+                          scaleType = ImageView.ScaleType.CENTER_CROP
+                      }
+                      Glide.with(this)
+                          .load(item.posterUrl)
+                          .placeholder(R.drawable.ic_pasastream_logo)
+                          .into(img)
+
+                      // Metinler (Başlık ve Buket)
+                      val textContainer = LinearLayout(this).apply {
+                          orientation = LinearLayout.VERTICAL
+                          layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
+                          setPadding(16, 0, 0, 0)
+                          gravity = android.view.Gravity.CENTER_VERTICAL
+                      }
+
+                      val titleTv = android.widget.TextView(this).apply {
+                          text = item.title
+                          setTextColor(Color.WHITE)
+                          textSize = 15f
+                          setTypeface(typeface, android.graphics.Typeface.BOLD)
+                      }
+                      val subTv = android.widget.TextView(this).apply {
+                          text = "${item.bouquet} • ★ ${item.rating}"
+                          setTextColor(Color.parseColor("#38BDF8"))
+                          textSize = 12f
+                      }
+
+                      textContainer.addView(titleTv)
+                      textContainer.addView(subTv)
+
+                      row.addView(img)
+                      row.addView(textContainer)
+                      container.addView(row)
+                      
                       // Boşluk
                       val space = View(this)
                       space.layoutParams = LinearLayout.LayoutParams(1, 10)
